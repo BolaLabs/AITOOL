@@ -4,9 +4,9 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 2.23.x  | Yes       |
 | 2.22.x  | Yes       |
-| 2.21.x  | Yes       |
-| < 2.21  | No        |
+| < 2.22  | No        |
 
 This table is verified by `scripts/checks/Test-VersionCoherence.ps1`, which fails when the
 version stamped in `Properties/AssemblyInfo.cs` is not listed here.
@@ -33,6 +33,27 @@ If you discover a security issue, please report it privately:
 - **Assessment**: We will assess the vulnerability within 7 days
 - **Resolution**: Critical vulnerabilities will be prioritized and patched as soon as possible
 - **Credit**: You will be credited for responsible disclosure (unless you prefer anonymity)
+
+### How a report is handled
+
+1. **Triage within 7 days.** The report is reproduced on a test company. Severity is rated
+   with CVSS, and the supported versions it affects are listed.
+2. **Fix and release.** The fix ships in a patch release of the current version. The
+   installer updates any supported version in place. The CHANGELOG says what changed, in
+   words a user can act on.
+3. **Advisory.** A GitHub Security Advisory is published on `BolaLabs/AITOOL` once the fix
+   is out, with a CVE when one applies, the affected and fixed versions, and the reporter's
+   credit. The default disclosure window is 90 days from the report, or earlier once a fix
+   is available, agreed with the reporter.
+4. **Actively exploited vulnerabilities and severe incidents.** These are notified under
+   the EU Cyber Resilience Act (Article 14), through ENISA's Single Reporting Platform, to
+   the Portuguese CSIRT (CERT.PT). The deadlines are:
+   - an early warning within 24 hours of becoming aware;
+   - a notification within 72 hours;
+   - a final report within 14 days of the fix being available (one month for a severe
+     incident).
+
+   Affected users are told what to do through the GitHub release and the advisory.
 
 ## Security practices
 

@@ -19,6 +19,7 @@ the [CHANGELOG](CHANGELOG.md) what each version added.
 
 | Version | What it brought |
 | --- | --- |
+| 2.23 | An animated "A abrir no ERP" card while the assistant opens an ERP window, and a Consulta de Pendentes that no longer stays half built; a document that does not exist is reported instead of opened blank; printing to PDF no longer hangs on a waiting ERP window |
 | 2.22 | Requests from the user guide reach the right tool on the first message; articles found by name in editor lines and warehouses by the company's codes; keep typing while it answers; a clearer confirmation card; serial-number articles and unknown codes stopped before the ERP's own error dialogs |
 | 2.21 | The chat keeps working while an ERP window blocks the rest; variant grids and the "Fórmula" dialog filled from one sentence |
 | 2.19 | Approval of supplier invoices for payment (APR); the settlement editor filled and distributed |

@@ -138,16 +138,16 @@ o addon a um login SQL só de leitura. Detalhes: [Segurança e privacidade](docs
 - Paga ao fornecedor diretamente. O painel da sessão mostra tokens e custo por pedido; um modelo económico
   como o `gpt-6-luna` faz o trabalho do dia a dia no ERP por uma fração de um modelo topo de gama.
 
-## Novidades da 2.22
+## Novidades da 2.23
 
-<img src="docs/assets/release-2-22.png" alt="O assistente ancorado depois de 'Faz uma fatura à SOFRIO com 2 A0002': o cliente e o artigo que encontrou e o cartão de confirmação com os totais do ERP e o botão dourado Gravar documento" width="560">
+<img src="docs/assets/release-2-23.png" alt="O assistente ancorado coberto pelo cartão escuro 'A abrir no ERP', com 'Consulta de pendentes · SOFRIO' por baixo, uma animação dourada em órbita e uma barra de progresso" width="560">
 
 | | |
 | --- | --- |
-| **Artigos pelo nome, armazéns pelo código** | "Põe 2 do processador Intel" põe esse artigo na linha e "armazém 2" passa a A2; quando servem vários, pergunta em vez de escrever |
-| **Os pedidos do guia chegam à ferramenta certa** | "Faz uma proposta à SOFRIO…" e "Quais os pendentes da SOFRIO?" vão às ferramentas de documentos e de pendentes, não ao SQL; "Põe 1 A0007 branco" escolhe a variante e "jmf" encontra a J.M.F. |
-| **Continue a escrever enquanto responde** | A caixa de mensagem fica aberta durante a resposta; um pedido enviado com Enter segue quando a resposta acaba, e o Esc para-a |
-| **A gravação acontece no cartão** | Gravar maior, bem distinto do "Não gravar", o progresso e o número do ERP no próprio cartão, e as linhas que o ERP acrescenta sozinho listadas antes de gravar |
+| **"A abrir no ERP"** | Enquanto o assistente abre uma Consulta de Pendentes, um extrato, uma ficha ou um documento, um cartão animado cobre o chat e sai quando a janela está pronta; a Consulta de Pendentes já não fica a meio |
+| **Documentos que não existem** | "Abre a fatura FA A/99999" responde que a fatura não existe em vez de abrir uma em branco com uma fila de erros do ERP |
+| **Imprimir em PDF não fica preso** | Se o ERP tiver uma janela à espera de resposta, o assistente diz isso ao fim de 15 segundos e não imprime nada |
+| **O cliente certo** | "Abre a ficha do cliente 0031 e muda o telefone…" abre o 0031, e a ficha seguida do extrato no mesmo pedido abre as duas |
 
 Todas as versões: [CHANGELOG.md](CHANGELOG.md).
 

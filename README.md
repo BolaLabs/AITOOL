@@ -138,16 +138,16 @@ read-only SQL login. Details: [Security and privacy](docs/SECURITY-AND-PRIVACY.m
 - You pay your provider directly. The session panel shows tokens and cost per request; a low-cost
   model such as `gpt-6-luna` handles day-to-day ERP work for a fraction of a flagship model.
 
-## New in 2.22
+## New in 2.23
 
-<img src="docs/assets/release-2-22.png" alt="The docked assistant after 'Faz uma fatura à SOFRIO com 2 A0002': the customer and article it found, then the confirmation card with the ERP's totals and a gold Gravar documento button" width="560">
+<img src="docs/assets/release-2-23.png" alt="The docked assistant covered by the dark 'A abrir no ERP' card, with 'Consulta de pendentes · SOFRIO' under it, a gold orbit animation and a progress bar" width="560">
 
 | | |
 | --- | --- |
-| **Articles by name, warehouses by their codes** | "Põe 2 do processador Intel" puts that article on the line and "armazém 2" becomes A2; when more than one fits, it asks instead of writing |
-| **Requests from the guide reach the right tool** | "Faz uma proposta à SOFRIO…" and "Quais os pendentes da SOFRIO?" go to the document and pending-items tools, not to SQL; "Põe 1 A0007 branco" picks the variant and "jmf" finds J.M.F. |
-| **Keep typing while it answers** | The message box stays open during an answer; a request sent with Enter goes when the answer ends, and Esc stops it |
-| **Saving happens on the card** | A larger Gravar that stands apart from "Não gravar", the progress and the ERP's number on the card itself, and the lines the ERP adds by itself listed before you save |
+| **"A abrir no ERP"** | While the assistant opens a Consulta de Pendentes, an extrato, a ficha or a document, an animated card covers the chat and lifts when the window is ready; the Consulta de Pendentes no longer stays half built |
+| **Documents that do not exist** | "Abre a fatura FA A/99999" answers that the invoice does not exist instead of opening a blank one with a row of ERP errors |
+| **Printing to PDF does not hang** | If the ERP has a window waiting for an answer, the assistant says so after 15 seconds and prints nothing |
+| **The right client** | "Abre a ficha do cliente 0031 e muda o telefone…" opens 0031, and a ficha followed by its extrato in one request opens both |
 
 Every release: [CHANGELOG.md](CHANGELOG.md).
 

@@ -63,11 +63,14 @@ and ERP PRIMAVERA v10.
 
 #### Verification
 
-There are no test projects, and that is deliberate: almost every code path either drives the
-ERP object model or the WinForms/WebView2 UI, neither of which is meaningfully testable
-outside a running PRIMAVERA. Verification is three steps instead:
+Almost every code path either drives the ERP object model or the WinForms/WebView2 UI,
+neither of which is meaningfully testable outside a running PRIMAVERA. Verification is four
+steps:
 
 - A clean build with 0 errors.
+- The unit tests in `tests/AITOOL.Tests` for the parts that need no ERP (the SQL guard's
+  stripper, the write-confirmation token, the retry policy):
+  `dotnet test tests\AITOOL.Tests\AITOOL.Tests.csproj`. They also run in CI.
 - The static guards in `scripts/checks/`. Four reflect over a compiled assembly to assert the
   SQL guard shape and the audit matrix — two of them take a mandatory `-BuildOutput`. Three
   run on the source tree instead, covering the `Lib/` closure, the EN/PT mirrors and version

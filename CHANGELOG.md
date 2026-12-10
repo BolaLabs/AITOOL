@@ -8,6 +8,61 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.23.0] - 2026-12-10
+
+### Highlights
+
+- While the assistant opens a window in the ERP (a Consulta de Pendentes, an extrato, a ficha,
+  a document), the chat shows an animated card, "A abrir no ERP", and comes back when the
+  window is ready. The Consulta de Pendentes no longer stays half built.
+- "Abre a fatura FA A/99999" for a document that does not exist now gets "a fatura FA A/99999
+  não existe nas vendas" instead of a blank invoice and a row of ERP errors.
+- "Imprime a fatura FA A/1 em PDF" no longer hangs when the ERP has a window waiting for an
+  answer: after 15 seconds without the ERP starting, the assistant says so and prints nothing.
+- "Abre a ficha do cliente 0031 e muda o telefone…" opens client 0031, not a client named
+  after the whole sentence.
+
+### Added
+
+- An animated card over the chat while the assistant opens an ERP window ("A abrir no ERP",
+  with what it is opening, then "Janela aberta no ERP"). It appears only when the open takes
+  more than a moment, keeps one card for two opens in a row ("Abre a ficha da SOFRIO e depois
+  o extrato dela"), and after 6 s a click on it brings the conversation back.
+
+### Fixed
+
+- A second Consulta de Pendentes or extrato in the same session could stay half built until
+  the chat was closed. In the ERP, four fresh pendentes explorations in one session opened in
+  1 to 4 s, with the chat docked and in its own window.
+- A ficha followed by its extrato in one request no longer fails with "Já está uma janela do
+  ERP a abrir": the second open waits for the first.
+- Opening a document makes the document panel of another extension take the panel tab; the
+  assistant's panel now comes back to the front by itself when the document is open.
+- "Abre a fatura ..." for a number that does not exist says so and opens nothing.
+- The follow-up suggestions no longer flash as raw text (`["Mostra os pendentes…"]`) while an
+  answer is still arriving; they appear only as buttons.
+- Printing a document to PDF while the ERP has a window waiting for an answer no longer leaves
+  the turn hanging: if the ERP does not start the reads within 15 seconds, the assistant says
+  the ERP did not answer and prints nothing, rather than a PDF without the document's
+  certification and QR code. Once the ERP starts them, a slow read is waited for, not cut off. "Parar resposta" (Esc) stops it at once.
+  Two documents printed at the same time no longer wait for each other while the company
+  details are read.
+- "Abre a ficha do cliente 0031 e muda o telefone para 912345678" no longer opens a client
+  called "0031 e muda o telefone…". A request learned as "Abre a ficha do cliente …" matched
+  the longer one and was replayed with the rest of the sentence as the code, so the second
+  half was dropped. A learned request is now replayed only when each value is one word; the
+  rest goes to the model.
+- A slow SQL Server no longer turns off sharing what the assistant learned about ERP windows
+  for the rest of the session, and no longer writes "Operação cancelada pelo utilizador" to the
+  log as an error. The next exchange tries again.
+- With the ERP open twice on the same PC (two companies, or Evolution and Executive), each one
+  now writes its own log file (`AITOOL_<date>_<process>.log`). Before, both wrote to the same file
+  and lines could be lost. Log files older than 7 days are removed when the
+  ERP starts.
+- The confirm button on a write card now authorises exactly the values the card shows,
+  even when a value contains quotes or line breaks. Before, a value written in a particular way
+  could match a different set of values.
+
 ## [2.22.2] - 2026-10-21
 
 ### Highlights
