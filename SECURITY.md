@@ -4,9 +4,9 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 2.25.x  | Yes       |
 | 2.24.x  | Yes       |
-| 2.23.x  | Yes       |
-| < 2.23  | No        |
+| < 2.24  | No        |
 
 This table is verified by `scripts/checks/Test-VersionCoherence.ps1`, which fails when the
 version stamped in `Properties/AssemblyInfo.cs` is not listed here.

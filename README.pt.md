@@ -138,14 +138,14 @@ o addon a um login SQL só de leitura. Detalhes: [Segurança e privacidade](docs
 - Paga ao fornecedor diretamente. O painel da sessão mostra tokens e custo por pedido; um modelo económico
   como o `gpt-6-luna` faz o trabalho do dia a dia no ERP por uma fração de um modelo topo de gama.
 
-## Novidades da 2.24
+## Novidades da 2.25
 
 | | |
 | --- | --- |
-| **O tipo de documento que pede** | "Abre uma fatura de compra nova (VFA) do fornecedor F0002" começa o editor como VFA, com a série e o número, e depois põe o fornecedor; um editor que já tem dados mantém o tipo |
-| **Linhas de compras não ficam presas** | "Põe 3 do artigo A0002" num documento de compra ou interno acaba a linha em vez de deixar o ERP preso |
-| **Várias ações, por ordem** | "Abre a última fatura da SOFRIO e imprime-a" abre-a e depois imprime-a |
-| **Nomes mal escritos** | "Quanto vendi ao cliente SOFRO em 2024?" responde pela SOFRIO e diz isso, em vez de "0 vendas" |
+| **Uma fatura nova, mesmo com uma gravada aberta** | "Abre uma fatura nova para o cliente SOFRIO" abre um editor novo e preenche-o, mesmo com uma fatura gravada ainda no editor de vendas |
+| **Pergunta qual o artigo** | "Põe agora 1 monitor" com dois monitores na empresa (B0001, B0003) leva a pergunta de qual |
+| **Tipos pelo nome** | "uma Fatura" ou "V/ Fatura" é entendido como FA ou VFA |
+| **Pedidos aprendidos, feitos por inteiro** | Um pedido que o assistente já fez só a meio deixa de ser repetido a meio |
 
 Todas as versões: [CHANGELOG.md](CHANGELOG.md).
 

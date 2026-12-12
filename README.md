@@ -138,14 +138,14 @@ read-only SQL login. Details: [Security and privacy](docs/SECURITY-AND-PRIVACY.m
 - You pay your provider directly. The session panel shows tokens and cost per request; a low-cost
   model such as `gpt-6-luna` handles day-to-day ERP work for a fraction of a flagship model.
 
-## New in 2.24
+## New in 2.25
 
 | | |
 | --- | --- |
-| **The document type you ask for** | "Abre uma fatura de compra nova (VFA) do fornecedor F0002" starts the editor as a VFA, with its series and number, then fills the supplier; an editor that already has data keeps its type |
-| **Purchase lines do not hang** | "Põe 3 do artigo A0002" in a purchase or internal document finishes the line instead of leaving the ERP stuck |
-| **Several actions, in order** | "Abre a última fatura da SOFRIO e imprime-a" opens it and then prints it |
-| **Misspelt names** | "Quanto vendi ao cliente SOFRO em 2024?" answers for SOFRIO and says so, instead of "0 sales" |
+| **A new invoice, even over a saved one** | "Abre uma fatura nova para o cliente SOFRIO" opens a new editor and fills it, even with a saved invoice still in the sales editor |
+| **It asks which article** | "Põe agora 1 monitor" with two monitors in the company (B0001, B0003) gets the question of which one |
+| **Types by their name** | "uma Fatura" or "V/ Fatura" is understood like FA or VFA |
+| **Learned requests, done in full** | A request the assistant once did only halfway is no longer repeated halfway |
 
 Every release: [CHANGELOG.md](CHANGELOG.md).
 

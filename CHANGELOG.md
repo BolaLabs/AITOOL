@@ -8,6 +8,36 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.25.0] - 2026-12-12
+
+### Highlights
+
+- "Abre uma fatura nova para o cliente SOFRIO" opens a new editor and fills it, even with a saved
+  invoice still in the sales editor.
+- "Põe agora 1 monitor" with two monitors in the company (B0001 and B0003) gets the question of
+  which one, instead of the first one in the line.
+- A document type named by its description ("uma Fatura", "V/ Fatura") is understood like its
+  code.
+- A request the assistant once did only halfway is no longer repeated halfway: it keeps the
+  complete way instead.
+
+### Fixed
+
+- A request the assistant once did only halfway is no longer repeated halfway. It had kept
+  "Abre uma fatura de compra nova (VFA)" as "open the editor and look at it", and the next time
+  it opened the editor and stopped. Learned steps that end by only looking at a window are no
+  longer kept, and when the assistant does more than the steps it had learned, it keeps the
+  complete way instead.
+- "Põe agora 1 monitor" in a document, with two monitors in the company (B0001 and B0003), now
+  gets the question of which one. Before, the assistant could put the first one in the line
+  without asking.
+- A document type named by its description ("uma Fatura", "V/ Fatura") is now understood like
+  its code. Before, the assistant could answer that the type could not be chosen, even with the
+  editor already on that type.
+- "Abre uma fatura nova para o cliente SOFRIO" with a saved invoice still in the sales editor now
+  opens a new editor and fills it. Before, the assistant could stop and answer that a new editor
+  was needed.
+
 ## [2.24.0] - 2026-12-12
 
 ### Highlights
