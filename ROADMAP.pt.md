@@ -19,6 +19,7 @@ existe, e o [CHANGELOG](CHANGELOG.md) o que cada versão acrescentou.
 
 | Versão | O que trouxe |
 | --- | --- |
+| 2.24 | O tipo de documento escolhido num editor novo (VFA, ECL…); linhas de compras e de documentos internos que já não deixam o ERP preso; pedidos com várias ações feitos por ordem; clientes com o nome mal escrito encontrados e usados |
 | 2.23 | Um cartão animado "A abrir no ERP" enquanto o assistente abre uma janela do ERP, e a Consulta de Pendentes já não fica a meio; um documento que não existe é dito em vez de aberto em branco; imprimir em PDF já não fica preso numa janela do ERP à espera |
 | 2.22 | Os pedidos do guia chegam à ferramenta certa à primeira; artigos encontrados pelo nome nas linhas do editor e armazéns pelo código da empresa; continuar a escrever enquanto responde; um cartão de confirmação mais claro; artigos com números de série e códigos inexistentes parados antes das janelas de erro do ERP |
 | 2.21 | O chat continua a funcionar quando uma janela do ERP bloqueia o resto; grelhas de variantes e a janela "Fórmula" preenchidas a partir de uma frase |

@@ -138,16 +138,14 @@ o addon a um login SQL só de leitura. Detalhes: [Segurança e privacidade](docs
 - Paga ao fornecedor diretamente. O painel da sessão mostra tokens e custo por pedido; um modelo económico
   como o `gpt-6-luna` faz o trabalho do dia a dia no ERP por uma fração de um modelo topo de gama.
 
-## Novidades da 2.23
-
-<img src="docs/assets/release-2-23.png" alt="O assistente ancorado coberto pelo cartão escuro 'A abrir no ERP', com 'Consulta de pendentes · SOFRIO' por baixo, uma animação dourada em órbita e uma barra de progresso" width="560">
+## Novidades da 2.24
 
 | | |
 | --- | --- |
-| **"A abrir no ERP"** | Enquanto o assistente abre uma Consulta de Pendentes, um extrato, uma ficha ou um documento, um cartão animado cobre o chat e sai quando a janela está pronta; a Consulta de Pendentes já não fica a meio |
-| **Documentos que não existem** | "Abre a fatura FA A/99999" responde que a fatura não existe em vez de abrir uma em branco com uma fila de erros do ERP |
-| **Imprimir em PDF não fica preso** | Se o ERP tiver uma janela à espera de resposta, o assistente diz isso ao fim de 15 segundos e não imprime nada |
-| **O cliente certo** | "Abre a ficha do cliente 0031 e muda o telefone…" abre o 0031, e a ficha seguida do extrato no mesmo pedido abre as duas |
+| **O tipo de documento que pede** | "Abre uma fatura de compra nova (VFA) do fornecedor F0002" começa o editor como VFA, com a série e o número, e depois põe o fornecedor; um editor que já tem dados mantém o tipo |
+| **Linhas de compras não ficam presas** | "Põe 3 do artigo A0002" num documento de compra ou interno acaba a linha em vez de deixar o ERP preso |
+| **Várias ações, por ordem** | "Abre a última fatura da SOFRIO e imprime-a" abre-a e depois imprime-a |
+| **Nomes mal escritos** | "Quanto vendi ao cliente SOFRO em 2024?" responde pela SOFRIO e diz isso, em vez de "0 vendas" |
 
 Todas as versões: [CHANGELOG.md](CHANGELOG.md).
 

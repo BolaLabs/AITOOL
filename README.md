@@ -138,16 +138,14 @@ read-only SQL login. Details: [Security and privacy](docs/SECURITY-AND-PRIVACY.m
 - You pay your provider directly. The session panel shows tokens and cost per request; a low-cost
   model such as `gpt-6-luna` handles day-to-day ERP work for a fraction of a flagship model.
 
-## New in 2.23
-
-<img src="docs/assets/release-2-23.png" alt="The docked assistant covered by the dark 'A abrir no ERP' card, with 'Consulta de pendentes · SOFRIO' under it, a gold orbit animation and a progress bar" width="560">
+## New in 2.24
 
 | | |
 | --- | --- |
-| **"A abrir no ERP"** | While the assistant opens a Consulta de Pendentes, an extrato, a ficha or a document, an animated card covers the chat and lifts when the window is ready; the Consulta de Pendentes no longer stays half built |
-| **Documents that do not exist** | "Abre a fatura FA A/99999" answers that the invoice does not exist instead of opening a blank one with a row of ERP errors |
-| **Printing to PDF does not hang** | If the ERP has a window waiting for an answer, the assistant says so after 15 seconds and prints nothing |
-| **The right client** | "Abre a ficha do cliente 0031 e muda o telefone…" opens 0031, and a ficha followed by its extrato in one request opens both |
+| **The document type you ask for** | "Abre uma fatura de compra nova (VFA) do fornecedor F0002" starts the editor as a VFA, with its series and number, then fills the supplier; an editor that already has data keeps its type |
+| **Purchase lines do not hang** | "Põe 3 do artigo A0002" in a purchase or internal document finishes the line instead of leaving the ERP stuck |
+| **Several actions, in order** | "Abre a última fatura da SOFRIO e imprime-a" opens it and then prints it |
+| **Misspelt names** | "Quanto vendi ao cliente SOFRO em 2024?" answers for SOFRIO and says so, instead of "0 sales" |
 
 Every release: [CHANGELOG.md](CHANGELOG.md).
 

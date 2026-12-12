@@ -8,6 +8,113 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.24.0] - 2026-12-12
+
+### Highlights
+
+- The assistant now chooses the document type in a new editor: "Abre uma fatura de compra nova
+  (VFA) do fornecedor F0002" or "Abre uma encomenda de cliente nova (ECL) para a SOFRIO" starts
+  the document with that type, its series and number, then fills the entity and the lines.
+- Putting an article in a purchase or internal document ("Põe 3 do artigo A0002" in a VFA) no
+  longer leaves the ERP stuck with the line half done.
+- A request with several actions ("Abre a última fatura da SOFRIO e imprime-a") runs every one
+  of them, in order.
+- A misspelt customer ("Quanto vendi ao cliente SOFRO em 2024?") is found and used instead of
+  an answer of "0 sales", and a data question gets its answer from the data even with an ERP
+  window open.
+- An article the document does not accept ("Põe 1 do CB-S300" in an invoice) is refused before
+  anything is written, with the reason in plain words.
+
+### Added
+
+- The assistant now chooses the document type in a new editor: "Abre uma fatura de compra nova
+  (VFA) do fornecedor F0002" or "Abre uma encomenda de cliente nova para a SOFRIO" starts the
+  document with that type, its series and number, before the entity and the lines. Once the
+  editor has an entity or lines it does not change the type, because the ERP would clear them;
+  it says so instead.
+
+### Changed
+
+- A data question asked while an ERP window is open ("Quanto vendi à SOFRIO em 2024?" with an
+  explorer in front) is now answered from the data, without filling or reading that window.
+  The open window still counts when the request refers to it ("filtra isto", "atualiza").
+
+- When the answer comes with a table ("Quais as compras de 2024 por fornecedor?"), the text
+  now starts with the main fact, such as who leads and by how much, instead of only pointing at
+  the table.
+- When a misspelt name or code has one clearly closest match ("SOFRO" for SOFRIO, not SOFRIO2),
+  the assistant uses it and says which one it used, instead of asking. With two equally close
+  matches it still asks.
+- The first print of a session is faster: the report engine starts in the background with the
+  first message of a conversation, so the first PDF no longer pays for it.
+- A request with several actions ("Abre a última fatura da SOFRIO e imprime-a") now runs every
+  one of them, in order; before, the assistant could print the invoice without opening it.
+- "Quais as compras de 2024 por fornecedor?" now gives the purchases as positive amounts, net
+  of supplier credit notes, instead of the ERP's negative totals. "A que fornecedor devo mais?"
+  counts every open item, opening balances included.
+- Asked about a year with no documents ("Quanto vendi em 2017?"), the assistant now says
+  straight away that there are no sales that year and names the latest year with data, instead
+  of querying the database year by year. At the start of each conversation it reads which years
+  have sales and purchase documents.
+- When a database query names a column that does not exist, the assistant now gets that
+  table's real columns with the error and fixes the query on the next try, instead of
+  spending another query to find them.
+- "Abre a última fatura da SOFRIO" now opens it in one step: the assistant finds the customer's
+  latest document that is not cancelled and opens it, without listing the documents first.
+- Putting an article in a document line that the ERP does not accept for that document type
+  ("Põe 1 do CB-S300" in an invoice, where Produto Intermédio is not allowed) is now refused
+  before anything is written, with the reason in plain words. Before, the ERP showed its own
+  notice and the line stopped there.
+
+### Fixed
+
+- Putting an article in a purchase document or internal document ("Poe 3 do artigo A0002" in
+  a VFA) no longer leaves the ERP stuck for seconds or minutes with the line half done. The
+  editor's own refresh waited on the chat's surface; when a line is slow, the chat is now
+  covered for that moment, as when a window opens, and the line finishes.
+
+- "Abre uma entrada de stock nova" now opens the Documentos Internos editor. Before, the
+  assistant opened the Monitor de Receções and could not write the line.
+
+- "Abre uma fatura nova para a SOFRIO" with an editor still showing a saved invoice now opens a
+  new editor. Before, the assistant could write the date and the customer over the saved
+  invoice on screen (nothing was saved). Saved proposals, quotes and orders can still be changed;
+  saved transport guides, invoices and credit notes are not changed by the assistant, the user
+  does that in the ERP.
+- A notice that only warns ("O preço de venda do artigo A0002 é inferior ao seu custo") no
+  longer stops the line: the assistant closes it, keeps the article and the quantity, and tells
+  the user what the ERP said. Only a notice that really refuses the value stops the line.
+
+- "Abre a última fatura da SOFRIO e imprime-a" no longer ends with "abri a fatura" when only the
+  PDF was made: an answer that says something was opened, when nothing was, goes back to the
+  assistant once, and it does the opening.
+- With an ERP window open, a question that window cannot answer ("Quais os 3 melhores clientes
+  de 2024?" with the Explorador on one customer) is now worked out from the data, instead of
+  the assistant asking whether it may do the calculation.
+- A record still locked by an earlier ERP session of the same user on the same computer (an ERP
+  closed by force with the record open) is now explained as such, instead of only naming who holds
+  the lock.
+- When the ERP refuses a value in a line or a field ("O artigo CB-S300 do tipo Produto Intermédio
+  não é permitido no documento Fatura"), the assistant closes the ERP's notice and the card shows
+  that sentence. Before, the notice stayed open and the card showed instructions meant for the
+  assistant.
+- An ERP session left open past midnight no longer loses its logs: at the turn of the day the
+  log kept only 7 files and deleted the rest, including the day that had just ended. Logs now
+  stay for 7 days, as the support bundle expects.
+- Asked for the stock of an article code that does not exist ("Qual o stock do artigo A001?"),
+  the assistant no longer answers "stock 0": it says the article does not exist, looks for
+  similar codes or names, and checks the stock of the one it finds.
+- Asked for an article's sale price without naming a customer ("Qual o preço de venda do A0002?"),
+  the assistant now gives the article's list price (PVP1) instead of saying it has no price.
+- Asked about sales to a customer with a misspelt code ("Quanto vendi ao cliente SOFRO em 2024?"),
+  the assistant no longer answers "0 sales": the search tolerates a wrong last letter or two,
+  finds the customer (SOFRIO) and answers for it, or shows the options when more than one fits.
+- Opening a record, a document or an account statement in the ERP starts up to half a second
+  sooner: the assistant no longer waits for the ERP's screen to answer before it starts.
+- "Quais os 3 melhores clientes de 2024?" no longer lists the same customer twice when its
+  documents were issued under different names; the top articles likewise count each article
+  once, whatever description its lines carry.
+
 ## [2.23.0] - 2026-12-10
 
 ### Highlights
