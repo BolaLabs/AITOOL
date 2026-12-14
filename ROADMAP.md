@@ -19,6 +19,7 @@ the [CHANGELOG](CHANGELOG.md) what each version added.
 
 | Version | What it brought |
 | --- | --- |
+| 2.26 | Credit notes and returns, by lines or for a whole invoice, with origin and reason; current-account documents without articles (NCF, NCC); new series from a card; another date and a credit-limit warning on the card; one model round less per sales document and quicker opening of ERP functions |
 | 2.25 | A new invoice opens in a new editor even with a saved one on screen; a question when an article name fits several; document types named by their description; learned requests kept complete |
 | 2.24 | The document type chosen in a new editor (VFA, ECL…); purchase and internal document lines that no longer leave the ERP stuck; requests with several actions run in order; misspelt customers found and used |
 | 2.23 | An animated "A abrir no ERP" card while the assistant opens an ERP window, and a Consulta de Pendentes that no longer stays half built; a document that does not exist is reported instead of opened blank; printing to PDF no longer hangs on a waiting ERP window |

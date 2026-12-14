@@ -138,14 +138,17 @@ o addon a um login SQL só de leitura. Detalhes: [Segurança e privacidade](docs
 - Paga ao fornecedor diretamente. O painel da sessão mostra tokens e custo por pedido; um modelo económico
   como o `gpt-6-luna` faz o trabalho do dia a dia no ERP por uma fração de um modelo topo de gama.
 
-## Novidades da 2.25
+## Novidades da 2.26
+
+<img src="docs/assets/release-2-26.png" alt="O pedido 'Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida' e o cartão do assistente para NC/2026: origem FA C/1, motivo 001 Devolução dos Artigos, 1 x GAR027, total 72,36 EUR, à espera do clique do utilizador" width="560">
 
 | | |
 | --- | --- |
-| **Uma fatura nova, mesmo com uma gravada aberta** | "Abre uma fatura nova para o cliente SOFRIO" abre um editor novo e preenche-o, mesmo com uma fatura gravada ainda no editor de vendas |
-| **Pergunta qual o artigo** | "Põe agora 1 monitor" com dois monitores na empresa (B0001, B0003) leva a pergunta de qual |
-| **Tipos pelo nome** | "uma Fatura" ou "V/ Fatura" é entendido como FA ou VFA |
-| **Pedidos aprendidos, feitos por inteiro** | Um pedido que o assistente já fez só a meio deixa de ser repetido a meio |
+| **Notas de crédito e devoluções** | "Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida" leva um cartão com a fatura de origem e o motivo; "Credita a fatura … por inteiro" copia as linhas da fatura |
+| **Documentos de conta corrente** | "Regista na conta corrente do fornecedor F0001 a nota de crédito número 77, de 100 euros mais IVA" leva um cartão de NCF, sem artigos |
+| **Séries novas** | "Cria uma série nova 2026 para as notas de crédito" cria-a a partir de um cartão |
+| **Data e limite de crédito** | Um documento pode ter outra data; uma fatura acima do limite de crédito do cliente leva um aviso no cartão |
+| **Mais rápido** | Menos uma ida ao modelo por documento de venda; abrir uma função do ERP leva 2,6 s em média em vez de 3,6 s |
 
 Todas as versões: [CHANGELOG.md](CHANGELOG.md).
 
@@ -190,6 +193,7 @@ Instalação silenciosa e passos manuais: [INSTALL.pt.md](INSTALL.pt.md).
 | `create_sales_document` | Cria um documento de venda com os totais do ERP, gravado a partir do cartão |
 | `create_purchase_document` | Cria uma fatura ou encomenda de fornecedor, gravada a partir do cartão |
 | `create_settlement` | Recibos, pagamentos a fornecedores, aprovações para pagamento e encontros de contas, a partir do cartão |
+| `create_account_document` | Notas de crédito e de débito de conta corrente, só com valores e IVA (a nota de crédito de um fornecedor), a partir do cartão |
 | `update_entity` | Altera campos de uma ficha de cliente ou fornecedor, gravada a partir do cartão |
 | `create_article` | Cria um artigo com unidade, código de IVA e preço; o código de IVA nunca é adivinhado |
 | `update_sales_series` | Prolonga ou reativa uma série de vendas que acabou (administradores e técnicos) |

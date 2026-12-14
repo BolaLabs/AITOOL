@@ -73,9 +73,9 @@ parar e perguntar.
 
 ## O que uma skill não pode fazer
 
-- Saltar a confirmação de uma gravação. As oito ferramentas que escrevem (`create_entity`,
+- Saltar a confirmação de uma gravação. As nove ferramentas que escrevem (`create_entity`,
   `update_entity`, `create_article`, `create_sales_document`, `create_purchase_document`,
-  `create_settlement`, `create_opportunity` e `update_sales_series`) pré-visualizam sempre, e
+  `create_settlement`, `create_account_document`, `create_opportunity` e `update_sales_series`) pré-visualizam sempre, e
   a confirmação é sempre o cartão: a gravação precisa de um token de uso único que a aplicação emite ao
   desenhar esse cartão e que o clique do utilizador devolve. Uma skill que mande o assistente
   gravar diretamente, ou aceitar um "sim" escrito, não muda nada — a chamada é recusada e

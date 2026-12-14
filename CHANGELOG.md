@@ -8,6 +8,139 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.26.0] - 2026-12-14
+
+### Highlights
+
+- Credit notes and returns reach the card: "Prepara uma nota de crédito ao cliente SOFRIO de 1
+  do artigo GAR027 da fatura FA C/1, porque veio partida", or a whole invoice with "Credita a
+  fatura FA 2023/2 do SOFRIO2 por inteiro", with the original invoice and the reason the ERP requires.
+- Current-account documents without articles: "Regista na conta corrente do fornecedor F0001 a
+  nota de crédito número 77 que ele nos enviou, de 100 euros mais IVA" gets a card for a NCF.
+- "Cria uma série nova 2026 para as notas de crédito" creates the series from a card.
+- A document can carry another date, and an invoice over the customer's credit limit gets a
+  warning on the card.
+- Quicker: a sales document needs one model round less, and opening an ERP function takes 2,6 s
+  on average instead of 3,6 s.
+
+### Added
+
+- Current-account documents with values and no articles: "Regista na conta corrente do
+  fornecedor F0001 a nota de crédito número 77 que ele nos enviou, de 100 euros mais IVA com o
+  código 23" gets a card for a V/Nota Crédito (NCF) with the supplier's number, the due date,
+  the line and the VAT. Credit notes and returns to customers stay certified sales documents,
+  and a supplier's credit note with articles goes to purchases (VNC). The VAT is taken by code;
+  a rate shared by several codes (23 % has five in DEMOV10) is asked. Saved this way in DEMOV10:
+  NCF A/1 (F0001, 123,00) and NCC A/2 (SOFRIO2, -12,30), each stored with the sign of its type.
+- A credit note for a whole invoice: "Credita a fatura FA 2023/2 do SOFRIO2 por inteiro, o
+  cliente devolveu tudo" gets a card with the invoice's own lines, built by the ERP's reversal,
+  in the credit-note series valid today. An invoice that already has credit notes is not
+  credited again; the assistant names them and offers to credit only what is left. NC 2026/2
+  (FA 2023/3, 10,80) saved this way in DEMOV10.
+- A sales document can carry a date other than today: "Prepara uma fatura para o cliente
+  SOFRIO com 1 do artigo A0002 a 10 euros, com data de 1 de dezembro de 2026" gets a card with
+  "Data 01/12/2026", and the due date follows from that date and the customer's payment terms.
+  The series is checked against that date, not against today. Verified in the preview and on
+  the card in DEMOV10; the document was not saved.
+- Credit notes: "Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 a 67
+  euros, da fatura FA C/1, porque veio partida" picks the credit-note type and puts the
+  original invoice and the reason on the document, which the ERP requires; the card shows
+  "Documento de origem" and "Motivo". The invoice has to exist and belong to the same customer.
+  Saved from the card in DEMOV10: NC 2026/1 for SOFRIO (1 bottle of GAR027 returned from
+  FA C/1), with the origin, the reason and a negative pending amount, as the ERP itself does;
+  a cash refund (DV 2026/1) was saved the same way and the ERP generated its payment.
+- An invoice that takes the customer over the credit limit gets a warning on the card with the
+  limit, what is already pending and what it comes to with the new document (SOFRIO2 in
+  DEMOV10: limit 1,00 EUR, 1.101,60 EUR pending). The assistant warns; it does not refuse.
+- New series: "Cria uma série nova 2026 para as notas de crédito" gets a card "Criar série
+  NC/2026" with the dates (the whole year unless told otherwise), whether it becomes the default
+  and the series it was copied from. The copy comes from a series the program itself numbers,
+  never from a series for copies of hand-written documents. The card warns that a series with
+  AT communication has to be communicated before the first document. Created this way in DEMOV10:
+  NC/2026 and DV/2026.
+- The reason of a credit note comes from the ERP's own list (001 Devolução dos Artigos, 002 Erro
+  nas quantidades/preços, ...); the user's words ("veio partida") stay as its description.
+
+### Changed
+
+- Opening an ERP function is quicker: the list of the ERP's menu commands is read once per
+  company instead of every minute, and the pointer's move to the menu is shorter. Measured on
+  the golden set in DEMOV10: 2,6 s on average per opening, from 3,6 s; most of what is left is
+  the ERP building the editor.
+- Sales documents need one model round less. The company's active sales document types go with
+  the first message of a conversation, so "Faz uma fatura ao SOFRIO de 2 do A0001" goes from
+  the customer search straight to the card, without a lookup of the types first, and the
+  series lookup only happens when you name a series. Measured on the 82 scenarios of the
+  golden set in DEMOV10: 2,22 model requests per turn, down from 2,68; the types lookup went
+  from 24 calls to none.
+- The list of sales document types tells credit notes and returns apart from invoices and
+  delivery notes, using the ERP's own marking, and says whether a type stays in the current
+  account or is settled on the spot (a cash refund against a credit note). It used to call a
+  credit note an invoice, and only the description told them apart.
+- When the ERP refuses a document type, the alternatives offered are of the same kind, the
+  same direction and settled the same way: a cash refund is not offered in place of a credit
+  note, nor a debit note in place of an invoice.
+- A document asked for in a series that has run out: the assistant says which series ended and
+  when, and offers both ways out by name before touching anything. Example in DEMOV10: "Cria
+  uma fatura na série 2023 para o cliente SOFRIO com 1 do artigo A0002" now gets "a série 2023
+  terminou em 31/12/2023 … posso preparar a fatura na série C, válida hoje, ou prolongar a série
+  2023". It used to offer only the extension, and once asked the ERP for it before the user
+  chose.
+
+### Fixed
+
+- A write request ("Faz uma fatura ao SOFRIO de 2 do artigo A0001") shows the confirmation card
+  right under the question. The customer, article and document lists the assistant looked up on
+  the way (the customer's invoices, for a credit note) no longer appear above it and push the
+  card out of view.
+- The text after a table or card is folded to its first lines instead of hidden whole, so the
+  main fact ("0031 lidera com 560 805,24 EUR") reads without opening it. Short text has no
+  "Mostrar menos" button; after a save or a cancel the preview's text folds away completely.
+- "Quantos documentos e qual o total faturado no ano passado?" could run the same query four
+  times before answering. The same query asked again in one request is now refused with a note
+  to use the rows already read, so the answer comes after one look.
+- Answers no longer end with an empty box: some models add invisible citation marks, which are
+  now removed before the answer is shown or saved.
+- "Quem me deve mais dinheiro?" names the customer who really owes the most. It sometimes
+  inverted the sign of customer balances, as is right only for suppliers, and named the one with
+  the largest credit instead (in DEMOV10, a customer owing 8.586,89 EUR instead of the one owing
+  636.984,11 EUR).
+- Asking which ERP functions have a word ("Que funcionalidades do ERP têm a palavra
+  processamento?") reached only the first 300 of about 1200 menu paths, so later areas such as
+  Salários were never found. The list is now searched by word and returns every match.
+- "Abre os parâmetros de vendas" opened the user's Preferências instead. The assistant now says
+  that the company and module parameters are in the Primavera Administrador, a separate
+  application, and opens nothing.
+- A credit or return no longer stops to ask about the series. When the assistant
+  took the invoice's own series ("C" from FA C/1, "2023" from FA 2023/2) and that series has
+  closed, the card uses the credit-note series valid that day and says so in a warning. A series you name
+  for a new invoice still gets the explanation and the choice.
+- "Regista a nota de crédito do fornecedor F0001 número 78 …" was previewed as a supplier
+  invoice (VFA). A supplier credit now takes the company's credit type (VNC).
+- A credit or return request no longer opens the invoice in the ERP on the side: the assistant
+  reads it itself and goes straight to the card.
+- "Faz uma devolução de 1 A0001 da fatura FA 2023/2" and "Credita a fatura …" did not reach the
+  document tools: the assistant opened the invoice and said it could not issue the credit note.
+  They now get a card.
+- A credit note by lines for an article with no price in the tables came out at 0,00. It now
+  takes the price and discount of that article on the invoice it corrects, and refuses an
+  article the invoice does not have or more than is left to credit.
+- Cash sales, invoice-receipts and cash refunds (VD, FR, DV) were refused in the preview with
+  "Os Tipos de Lançamento definidos nas séries não correspondem". They now reach the card.
+- A return of an article whose record does not allow returns (GAR009 in DEMOV10) failed only when
+  saving ("239001 - O Artigo GAR009 não permite devoluções"). The assistant now says so before
+  the card.
+- A credit note whose reason was free text failed when saving. The reason is now matched to the
+  ERP's list, and an unknown one is answered with that list.
+- A price the user already gave in the request is no longer asked again when the article has no
+  price in the ERP.
+- Pending items: an overdue credit note or advance was counted as overdue debt and lowered the
+  overdue total. Credits are now left out of "vencido".
+- With the chat detached, asking for a new invoice while a saved one was open in the sales
+  editor ("Abre uma fatura nova para o cliente SOFRIO" after "Abre a fatura FA C/1") made the
+  ERP show "Ocorreu um erro inesperado" when the assistant closed the old editor, and the
+  request stopped there. The editor now closes cleanly and the new invoice opens.
+
 ## [2.25.0] - 2026-12-12
 
 ### Highlights

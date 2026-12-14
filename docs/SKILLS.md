@@ -72,9 +72,9 @@ which tool answers each step, what to do with the result, where to stop and ask.
 
 ## What a skill cannot do
 
-- Skip the confirmation of a save. The eight tools that write (`create_entity`,
+- Skip the confirmation of a save. The nine tools that write (`create_entity`,
   `update_entity`, `create_article`, `create_sales_document`, `create_purchase_document`,
-  `create_settlement`, `create_opportunity` and `update_sales_series`) always preview first,
+  `create_settlement`, `create_account_document`, `create_opportunity` and `update_sales_series`) always preview first,
   and the confirmation is always the card: the commit needs a single-use token the application issues when it draws
   that card and the user's click returns. A skill that tells the assistant to save directly,
   or to accept a typed "sim", changes nothing — the call is refused and audited.

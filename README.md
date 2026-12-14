@@ -138,14 +138,17 @@ read-only SQL login. Details: [Security and privacy](docs/SECURITY-AND-PRIVACY.m
 - You pay your provider directly. The session panel shows tokens and cost per request; a low-cost
   model such as `gpt-6-luna` handles day-to-day ERP work for a fraction of a flagship model.
 
-## New in 2.25
+## New in 2.26
+
+<img src="docs/assets/release-2-26.png" alt="The request 'Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida' and the assistant's card for NC/2026: origin FA C/1, reason 001 Devolução dos Artigos, 1 x GAR027, total 72,36 EUR, waiting for the user's click" width="560">
 
 | | |
 | --- | --- |
-| **A new invoice, even over a saved one** | "Abre uma fatura nova para o cliente SOFRIO" opens a new editor and fills it, even with a saved invoice still in the sales editor |
-| **It asks which article** | "Põe agora 1 monitor" with two monitors in the company (B0001, B0003) gets the question of which one |
-| **Types by their name** | "uma Fatura" or "V/ Fatura" is understood like FA or VFA |
-| **Learned requests, done in full** | A request the assistant once did only halfway is no longer repeated halfway |
+| **Credit notes and returns** | "Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida" gets a card with the original invoice and the reason; "Credita a fatura … por inteiro" copies the invoice's lines |
+| **Current-account documents** | "Regista na conta corrente do fornecedor F0001 a nota de crédito número 77, de 100 euros mais IVA" gets a card for a NCF, without articles |
+| **New series** | "Cria uma série nova 2026 para as notas de crédito" creates it from a card |
+| **Date and credit limit** | A document can carry another date; an invoice over the customer's credit limit gets a warning on the card |
+| **Quicker** | One model round less per sales document; opening an ERP function takes 2,6 s on average instead of 3,6 s |
 
 Every release: [CHANGELOG.md](CHANGELOG.md).
 
@@ -190,6 +193,7 @@ Silent deployment and manual steps: [INSTALL.md](INSTALL.md).
 | `create_sales_document` | Creates a sales document with the ERP's totals, saved from the confirmation card |
 | `create_purchase_document` | Creates a supplier invoice or order, saved from the confirmation card |
 | `create_settlement` | Receipts, supplier payments, payment approvals and encontros de contas, saved from the card |
+| `create_account_document` | Current-account credit and debit notes with values and VAT, no articles (a supplier's credit note), saved from the card |
 | `update_entity` | Updates fields of a customer or supplier record, saved from the confirmation card |
 | `create_article` | Creates an article with unit, VAT code and price; the VAT code is never guessed |
 | `update_sales_series` | Extends or reactivates a sales series that ran out (administrators and technicians) |
