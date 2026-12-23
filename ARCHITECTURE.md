@@ -11,6 +11,7 @@ This repository hosts a WinForms extension for ERP PRIMAVERA v10 targeting .NET 
   - `/Common` - Shared utilities (Extensions, Helpers, Utils, Models, Results, Data)
   - `/UI` - User interface (Forms, Dialogs, Resources, Views, Messaging, Services)
   - `/Infrastructure` - DI (ServiceProviderFactory, ServiceConfigurator)
+- **AITOOL.Core** (class library): what the assistant knows without the ERP, the UI or a provider: tool names, kinds and the `[Tool]` attribute, the retry policy and the recipe and automation-knowledge store contracts. It references no Primavera, DevExpress or WinForms assembly (a unit test checks), so the standalone assistant can build on it
 - **Shared.Config** (class library): TelemetryService (NLog backend), TelemetryInitializer (Sentry), UnifiedConfig, ConfigurationService, ProviderPresets, ModelCapabilities
 - **OpenAI.SDK** (class library): Standalone Betalgo OpenAI client (no dependency on AITOOL)
 - **ReportEngine** (class library): Crystal Reports wrapper behind the official document PDFs
@@ -82,7 +83,7 @@ This repository hosts a WinForms extension for ERP PRIMAVERA v10 targeting .NET 
 
 ## Packaging/deploy
 
-- Costura.Fody (6.2) embeds most NuGet dependencies into AITOOL.dll (~17 MB) and removes their loose copies from the output; DevExpress*, Shared.Config, ReportEngine and a few runtime libraries are excluded and ship loose
+- Costura.Fody (6.2) embeds most NuGet dependencies into AITOOL.dll (~17 MB) and removes their loose copies from the output; DevExpress*, AITOOL.Core, Shared.Config, ReportEngine and a few runtime libraries are excluded and ship loose
 - Deploys must mirror the FULL build output folder into `…\SG100\Config\<EV|LE|LP>\Extensions\AITOOL` (one folder per installed edition, including `UI\Resources\Chat`), removing files that are no longer produced — a stale loose DLL shadows its embedded replacement because the CLR probes the app-base folder first
 
 ## Anatomy of a turn
@@ -102,9 +103,14 @@ tool calls up to the configured iteration cap (1-15), replays the tool transcrip
 continuations, and owns per-turn cancellation. Providers sit behind an `IAiProvider`
 abstraction — one implementation for OpenAI-compatible endpoints and a native Anthropic
 adapter (`/v1/messages`, thinking with effort levels, prompt caching). Tools implement
-`IErpTool`, are marked with `[Tool]`, and are discovered by reflection at startup.
+`IErpTool`, are marked with `[Tool]`, and are discovered by reflection at startup. The
+attribute declares each tool's kind (read, network, opens a window, acts in a window, steps,
+output, confirmed write) and its recipe, batch and on-demand flags; `ToolCatalog` serves them
+by name, so the confirmation card, the audit, the retry policy, recipes and tool scope
+decide by kind instead of by lists of names.
 
-Five projects make up the solution: **AITOOL** (the addon), **OpenAI.SDK** (vendored
+Six projects make up the solution: **AITOOL** (the addon), **AITOOL.Core** (tool metadata,
+retry policy and store contracts, with no ERP or UI reference), **OpenAI.SDK** (vendored
 Betalgo-based client — streaming and tool calling, no dependency on AITOOL),
 **Shared.Config** (unified configuration + telemetry), **ReportEngine** (Crystal Reports
 wrapper used for the official document PDFs) and **Installer** (drives the Inno Setup
@@ -153,6 +159,7 @@ Este repositório contém uma extensão WinForms para o ERP PRIMAVERA v10 direci
   - `/Common` - Utilitários partilhados (Extensions, Helpers, Utils, Models, Results, Data)
   - `/UI` - Interface de utilizador (Forms, Dialogs, Resources, Views, Messaging, Services)
   - `/Infrastructure` - DI (ServiceProviderFactory, ServiceConfigurator)
+- **AITOOL.Core** (biblioteca): o que o assistente sabe sem o ERP, a UI ou um fornecedor: nomes, naturezas e o atributo `[Tool]` das tools, a política de repetição e os contratos dos repositórios de receitas e de conhecimento da automação. Não referencia Primavera, DevExpress nem WinForms (um teste unitário confirma), para que o assistente standalone possa assentar nele
 - **Shared.Config** (biblioteca): TelemetryService (NLog), TelemetryInitializer (Sentry), UnifiedConfig, ConfigurationService, ProviderPresets, ModelCapabilities
 - **OpenAI.SDK** (biblioteca): Cliente Betalgo OpenAI standalone (sem dependência do AITOOL)
 - **ReportEngine** (biblioteca): Wrapper de Crystal Reports por trás dos PDFs oficiais
@@ -224,7 +231,7 @@ Este repositório contém uma extensão WinForms para o ERP PRIMAVERA v10 direci
 
 ## Empacotamento/deploy
 
-- O Costura.Fody (6.2) embebe a maioria das dependências NuGet no AITOOL.dll (~17 MB) e remove as cópias soltas do output; DevExpress*, Shared.Config, ReportEngine e algumas bibliotecas de runtime estão excluídos e seguem soltos
+- O Costura.Fody (6.2) embebe a maioria das dependências NuGet no AITOOL.dll (~17 MB) e remove as cópias soltas do output; DevExpress*, AITOOL.Core, Shared.Config, ReportEngine e algumas bibliotecas de runtime estão excluídos e seguem soltos
 - O deploy tem de espelhar a pasta de output COMPLETA para `…\SG100\Config\<EV|LE|LP>\Extensions\AITOOL` (uma pasta por edição instalada, incluindo `UI\Resources\Chat`), removendo ficheiros que já não são produzidos — um DLL solto obsoleto faz shadowing da cópia embebida porque o CLR sonda primeiro a pasta base
 
 ## Anatomia de um turno
@@ -245,9 +252,14 @@ continuações e é dono do cancelamento por turno. Os fornecedores estão atrá
 abstração `IAiProvider` — uma implementação para endpoints compatíveis com OpenAI e um
 adaptador Anthropic nativo (`/v1/messages`, thinking com níveis de esforço, prompt caching).
 As tools implementam `IErpTool`, são marcadas com `[Tool]` e são descobertas por reflexão no
-arranque.
+arranque. O atributo declara a natureza de cada tool (leitura, rede, abre janela, age numa
+janela, passos, saída, escrita confirmada) e as marcas de receita, lote e envio a pedido; o
+`ToolCatalog` serve-as pelo nome, e o cartão de confirmação, a auditoria, a política de
+repetição, as receitas e o `ToolScope` decidem pela natureza e não por listas de nomes.
 
-Cinco projetos compõem a solução: **AITOOL** (o addon), **OpenAI.SDK** (cliente vendored
+Seis projetos compõem a solução: **AITOOL** (o addon), **AITOOL.Core** (metadados das tools,
+política de repetição e contratos dos repositórios, sem referências ao ERP nem à UI),
+**OpenAI.SDK** (cliente vendored
 baseado no Betalgo — streaming e tool calling, sem dependência do AITOOL), **Shared.Config**
 (configuração unificada + telemetria), **ReportEngine** (wrapper de Crystal Reports usado
 para os PDFs oficiais de documentos) e **Installer** (conduz a construção do Inno Setup).

@@ -154,10 +154,15 @@ first use. There is no separate database and no migration step.
 | `AI_AutomationKnowledge` | What the window automation learned, shared by the workstations: the wording of a request, the window, the caption and control name of the field, column or ERP function it meant, the captions a user rejected, a use count, the date and the user who last changed it. Names and captions only, never the values typed |
 | `AI_Recipes` | Learned request templates shared by the workstations: the wording with placeholders for the values, the steps to run, a use count, the date and the user who last changed it |
 
-**There is no retention policy and no purge job.** Sessions can be deleted individually from
-the UI; nothing expires, and the data survives uninstalling the addon. For a deployment
-subject to GDPR retention or erasure obligations, that is a policy you have to add — a
-scheduled delete against the first three tables is the whole of it. `AI_AutomationKnowledge`
+**By default nothing expires.** Each user can choose how long their own conversations are kept
+(Definições › Avançado › Histórico: 30 days, 3 months, 6 months or 1 year, counted from the
+last message). Older ones are deleted from `AI_ChatSessions` and `AI_ChatMessages` when the
+assistant opens, in the company that is open; pinned conversations stay. The choice
+belongs to the ERP user who made it, on that workstation, and never reaches the conversations of
+another ERP user; nothing is deleted for a user who never opens the assistant.
+`AI_AuditLog` never expires, sessions can also be deleted one by one, and the data survives
+uninstalling the addon. For a policy that covers every user, or the audit log, schedule a
+delete against the first three tables. `AI_AutomationKnowledge`
 and `AI_Recipes` hold no personal data beyond the user code of whoever last changed a row.
 
 Required permissions: whatever the ERP connection already has, plus `CREATE TABLE` on the
@@ -262,8 +267,8 @@ touches the network.
       confirmation card a person has to click)
 - [ ] Decide whether `run_query` is enabled, and whether to point the addon at a read-only
       SQL login
-- [ ] Accept that five tables are created in the company database, with no retention policy
-      (or schedule your own purge)
+- [ ] Accept that five tables are created in the company database, and decide how long
+      conversations are kept (default: always; the audit log never expires)
 - [ ] Decide the Sentry DSN (default: none)
 - [ ] Know the removal path: delete the folder, remove the Extensibility row; the five
       tables survive by design

@@ -19,6 +19,7 @@ the [CHANGELOG](CHANGELOG.md) what each version added.
 
 | Version | What it brought |
 | --- | --- |
+| 2.27 | A daily summary on the start screen; the origin of the data under each answer, with the amounts that are not in it; tables saved as Excel files; the right overdue amount for suppliers; a period for keeping conversations, chosen by each user |
 | 2.26 | Credit notes and returns, by lines or for a whole invoice, with origin and reason; current-account documents without articles (NCF, NCC); new series from a card; another date and a credit-limit warning on the card; one model round less per sales document and quicker opening of ERP functions |
 | 2.25 | A new invoice opens in a new editor even with a saved one on screen; a question when an article name fits several; document types named by their description; learned requests kept complete |
 | 2.24 | The document type chosen in a new editor (VFA, ECL…); purchase and internal document lines that no longer leave the ERP stuck; requests with several actions run in order; misspelt customers found and used |
@@ -82,26 +83,21 @@ the ERP, with the query behind each chart. Nothing is uploaded to make them.
 against the ERP itself: gaps in numbering, ATCUD, exemption codes, tax ids, totals. Sending it
 stays with the ERP or the AT portal.
 
-### "How did it get this number?"
-
-Behind every figure, on request: the query, the filters and the records that produced it, so
-a total can be checked before it is used in a decision.
-
 ### A business memory you can see
 
 Default series, a customer's usual terms, house rules: the assistant remembers what you teach
 it, in your company's own SQL Server, with where each fact came from. A panel shows everything
 it learned, and anything there can be corrected or deleted.
 
-### Every table to Excel, every document by e-mail
+### Every document by e-mail
 
-A button on every result table that saves it as an Excel file, and e-mails that carry the
-document's official PDF as an attachment, ready for you to review and send.
+E-mails that carry the document's official PDF as an attachment, ready for you to review and
+send.
 
-### Your own retention rules
+### One retention rule for the whole company
 
-Choose how long conversations and audit entries stay in your database; older ones are removed
-from AITOOL's own tables, company by company. Today nothing expires.
+Each user already chooses how long their own conversations are kept. Next: one rule set by the
+administrator, for every user and for the audit entries.
 
 ### Every answer cheaper and quicker
 
@@ -111,8 +107,8 @@ provider, so this is money you keep.
 
 ## Exploring
 
-- **Morning briefing.** When the ERP opens: overdue items, yesterday's sales, articles below
-  minimum stock and documents waiting for approval, in one card.
+- **A fuller daily summary.** Yesterday's sales and documents waiting for approval, next to the
+  overdue items, low stock and ending series the start screen already shows.
 - **From opportunity to sale.** Move a CRM opportunity to its next stage, log the first contact
   and open it by its code, with the company's own sales cycle.
 - **Saved views.** Keep an answer as a view that refreshes with the ERP's data.
@@ -120,7 +116,6 @@ provider, so this is money you keep.
   authority to confirm them.
 - **A public skills collection.** Skills reviewed publicly, by pull request, and installed from
   Settings.
-- **Long conversations.** The conversation summarised automatically before the model's limit.
 - **Bank reconciliation.** Bank statements (ISO 20022 camt.053 files first, open banking later,
   under your own contract) matched against pending items, with each receipt on a card.
 - **Supplier payment files.** The approved payments as a SEPA file for you to upload to your

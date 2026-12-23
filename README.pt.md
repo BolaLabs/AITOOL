@@ -138,17 +138,17 @@ o addon a um login SQL só de leitura. Detalhes: [Segurança e privacidade](docs
 - Paga ao fornecedor diretamente. O painel da sessão mostra tokens e custo por pedido; um modelo económico
   como o `gpt-6-luna` faz o trabalho do dia a dia no ERP por uma fração de um modelo topo de gama.
 
-## Novidades da 2.26
+## Novidades da 2.27
 
-<img src="docs/assets/release-2-26.png" alt="O pedido 'Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida' e o cartão do assistente para NC/2026: origem FA C/1, motivo 001 Devolução dos Artigos, 1 x GAR027, total 72,36 EUR, à espera do clique do utilizador" width="560">
+<img src="docs/assets/release-2-27.png" alt="O ecrã inicial do assistente com o resumo do dia: vencido de clientes, vencido a fornecedores, artigos abaixo do stock mínimo e séries de venda a terminar" width="560">
 
 | | |
 | --- | --- |
-| **Notas de crédito e devoluções** | "Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida" leva um cartão com a fatura de origem e o motivo; "Credita a fatura … por inteiro" copia as linhas da fatura |
-| **Documentos de conta corrente** | "Regista na conta corrente do fornecedor F0001 a nota de crédito número 77, de 100 euros mais IVA" leva um cartão de NCF, sem artigos |
-| **Séries novas** | "Cria uma série nova 2026 para as notas de crédito" cria-a a partir de um cartão |
-| **Data e limite de crédito** | Um documento pode ter outra data; uma fatura acima do limite de crédito do cliente leva um aviso no cartão |
-| **Mais rápido** | Menos uma ida ao modelo por documento de venda; abrir uma função do ERP leva 2,6 s em média em vez de 3,6 s |
+| **Resumo do dia** | O ecrã inicial mostra o que está vencido de clientes e a fornecedores, os artigos abaixo do stock mínimo e as séries de venda a terminar; um clique pede o detalhe |
+| **De onde vêm os números** | "Origem dos dados" em cada resposta: o que foi lido, com que filtros, o SQL quando existe, e os valores da resposta que não estão nesses dados |
+| **Excel** | Um botão nas tabelas, nos pendentes e nas listas de documentos; valores e datas chegam como números e datas |
+| **Vencido a fornecedores** | "Quais são os documentos vencidos?" soma as faturas por pagar; as versões anteriores somavam as notas de crédito |
+| **O seu prazo de retenção** | Cada utilizador escolhe durante quanto tempo guarda as suas conversas, de 30 dias a sempre |
 
 Todas as versões: [CHANGELOG.md](CHANGELOG.md).
 
@@ -211,7 +211,6 @@ Cada ferramenta desliga-se individualmente em Definições → Ferramentas; `Erp
 
 - Não faz lançamentos de contabilidade, nem anula ou apaga documentos.
 - Ainda não lança faturas de fornecedor a partir de um PDF ou de uma foto: é o primeiro ponto do [roadmap](ROADMAP.pt.md).
-- Não exporta tabelas para Excel: as tabelas permitem copiar, as conversas exportam para Markdown, HTML ou texto.
 - Não corre sem supervisão: cada turno tem um limite de passos e cada escrita espera pelo seu clique.
 - Precisa de chamada de ferramentas: abaixo de cerca de 8B parâmetros a 4 bits, os modelos locais deixam de ser fiáveis.
 - A interface é em português (pt-PT); o assistente responde na língua em que escreve.

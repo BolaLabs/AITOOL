@@ -163,11 +163,16 @@ migração.
 | `AI_AutomationKnowledge` | O que a automação das janelas aprendeu, partilhado pelos postos: o texto do pedido, a janela, a etiqueta e o nome do controlo do campo, coluna ou funcionalidade do ERP que ele quis dizer, as etiquetas que um utilizador rejeitou, um contador de utilizações, a data e o utilizador que alterou por último. Só nomes e etiquetas, nunca os valores escritos |
 | `AI_Recipes` | Os modelos de pedido aprendidos, partilhados pelos postos: o texto com marcadores no lugar dos valores, os passos a executar, um contador de utilizações, a data e o utilizador que alterou por último |
 
-**Não há política de retenção nem job de purga.** As sessões podem ser apagadas
-individualmente na UI; nada expira, e os dados sobrevivem à desinstalação do addon. Para
-uma implementação sujeita a obrigações de retenção ou apagamento do RGPD, essa é uma
-política que tem de ser acrescentada por si — um delete agendado contra as três primeiras
-tabelas é tudo o que é preciso. A `AI_AutomationKnowledge` e a `AI_Recipes` não guardam dados
+**Por omissão nada expira.** Cada utilizador pode escolher durante quanto tempo guarda as suas
+conversas (Definições › Avançado › Histórico: 30 dias, 3 meses, 6 meses ou 1 ano, a contar
+da última mensagem). As mais antigas são apagadas da `AI_ChatSessions` e da `AI_ChatMessages`
+quando o assistente abre, na empresa que está aberta; as conversas fixadas ficam. A escolha é
+do utilizador do ERP que a fez, nesse posto, e nunca chega às conversas de outro utilizador do
+ERP; nada é apagado a quem nunca abre o assistente.
+A `AI_AuditLog` nunca expira, as sessões também podem ser apagadas uma a uma, e os dados
+sobrevivem à desinstalação do addon. Para uma política que abranja todos os utilizadores, ou o
+registo de auditoria, agende um delete contra as três primeiras
+tabelas. A `AI_AutomationKnowledge` e a `AI_Recipes` não guardam dados
 pessoais além do código do utilizador que alterou a linha por último.
 
 Permissões necessárias: as que a ligação do ERP já tem, mais `CREATE TABLE` na base de dados
@@ -275,8 +280,8 @@ que nunca toca na rede.
       cartão de confirmação que alguém tem de carregar)
 - [ ] Decidir se o `run_query` fica ativo, e se o addon deve apontar para um login SQL só
       de leitura
-- [ ] Aceitar que cinco tabelas são criadas na base de dados de empresa, sem política de
-      retenção (ou agendar a sua própria purga)
+- [ ] Aceitar que cinco tabelas são criadas na base de dados de empresa, e decidir durante
+      quanto tempo se guardam as conversas (predefinição: sempre; a auditoria nunca expira)
 - [ ] Decidir o DSN do Sentry (predefinição: nenhum)
 - [ ] Conhecer o caminho de remoção: apagar a pasta, remover a linha de Extensibilidade;
       as cinco tabelas sobrevivem por design

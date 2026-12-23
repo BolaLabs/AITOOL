@@ -4,9 +4,9 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 2.27.x  | Yes       |
 | 2.26.x  | Yes       |
-| 2.25.x  | Yes       |
-| < 2.25  | No        |
+| < 2.26  | No        |
 
 This table is verified by `scripts/checks/Test-VersionCoherence.ps1`, which fails when the
 version stamped in `Properties/AssemblyInfo.cs` is not listed here.
@@ -129,9 +129,11 @@ window automation learned: names and captions, never values) and `AI_Recipes` (l
 templates, with placeholders instead of values). Message content is stored in plain
 text and contains whatever the conversation contained, including ERP data returned by tools.
 The audit detail holds the serialized tool arguments with key/token/secret/password values
-redacted, truncated at 2000 characters. **There is no retention policy and no purge job** —
-sessions can be deleted individually from the UI, nothing expires, and the data survives
-uninstalling the addon.
+redacted, truncated at 2000 characters. **By default nothing expires.** Each user can choose
+how long their own conversations are kept (Definições › Avançado › Histórico: 30 days to
+1 year); older ones, except the pinned, are deleted when the assistant opens. The audit log
+never expires, sessions can also be deleted one by one, and the data survives uninstalling
+the addon.
 
 ### Prompt injection
 

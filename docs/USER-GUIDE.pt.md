@@ -30,6 +30,8 @@ O que grava espera sempre pelo seu clique no cartão ([secção 6](#6-o-cartão-
 O friso tem um separador **BOLA LABS** com o botão **Assistente de IA**. O chat abre ancorado à
 direita do ERP; o botão no topo do painel solta-o numa janela própria. `Ctrl+N` começa uma
 conversa nova, `Ctrl+B` abre a lista de conversas, `Ctrl+,` as definições.
+As conversas ficam guardadas sempre, a não ser que escolha um prazo em Definições › Avançado ›
+Histórico; as fixadas ficam em qualquer caso.
 
 Da primeira vez, as definições pedem uma chave de IA (OpenAI, Anthropic, OpenRouter, um
 endpoint compatível ou um servidor local). Não há mais nada para configurar.
@@ -48,8 +50,22 @@ quando o ERP tem uma consulta sua (os pendentes, por exemplo), dessa consulta.
 | *Quais os 10 melhores clientes do ano passado?* | Um ranking com os totais |
 
 Cada linha de uma tabela tem um menu: abrir a ficha no ERP, gerar o PDF, ver os pendentes.
-**Copiar** copia a tabela para colar no Excel. *Imprime a fatura FA C/4* gera o PDF com o mapa
+**Copiar** copia a tabela e **Excel** guarda-a num ficheiro, com valores e datas a sério. *Imprime a fatura FA C/4* gera o PDF com o mapa
 da série, ATCUD e QR, e o cartão tem Ver, Imprimir e Guardar como.
+
+### Resumo do dia
+
+O ecrã inicial mostra o que está vencido de clientes e a fornecedores, os
+artigos abaixo do stock mínimo e as séries de venda por defeito a terminar. Clique numa linha
+para pedir o detalhe. Estes números vão do ERP para o ecrã e não seguem para o modelo de IA;
+só seguem os dados lidos para responder quando pergunta. **Ocultar** desliga o resumo nesse posto.
+
+### Origem dos dados
+
+Por baixo de cada resposta feita com dados do ERP, **Origem dos dados** mostra o que foi lido,
+com que filtros, quantas linhas e a consulta SQL, se houve uma. Compara também os valores
+escritos na resposta com os dados lidos e indica os que o assistente calculou ou arredondou.
+Só existe na conversa em curso: ao reabrir uma conversa antiga, os dados lidos já não estão lá.
 
 ### Sabe o que tem aberto
 

@@ -14,7 +14,7 @@ What you ship (the build output for `AITOOL`):
 
 - `AITOOL.dll` (your code + embedded chat UI + embedded OSS deps).
 - `ReportEngine.dll`, which is excluded from the Costura bundle and always ships loose.
-- The loose, Costura-excluded dependencies that sit next to it: `Shared.Config.dll`, `OpenAI.dll`,
+- The loose, Costura-excluded dependencies that sit next to it: `AITOOL.Core.dll`, `Shared.Config.dll`, `OpenAI.dll`,
   `FluentResults.dll`, `NLog.dll`, `Dapper.dll`, `System.Data.SqlClient.dll`,
   `System.Text.Json.dll`, `System.Text.Encodings.Web.dll`,
   `Microsoft.Bcl.AsyncInterfaces.dll`, `System.Threading.Tasks.Extensions.dll`,

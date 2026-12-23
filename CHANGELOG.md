@@ -8,6 +8,97 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.27.0] - 2026-12-23
+
+### Highlights
+
+- "Resumo do dia" on the start screen: what customers owe past its due date, what is overdue to
+  suppliers, articles below their minimum stock and sales series about to end. One click asks
+  for the detail.
+- "Origem dos dados" under each answer: what was read in the ERP, with which filters, and which
+  amounts of the answer are not in that data.
+- "Excel" on tables, pending items and document lists, with real numbers and dates.
+- What is overdue to suppliers is now right: the earlier versions added up their credit notes
+  and left out the invoices to pay.
+- Each user can choose how long their conversations are kept (Definições › Avançado).
+
+### Added
+
+- "Resumo do dia" on the start screen: what customers owe past its due date, what is overdue to
+  suppliers, articles below their minimum stock, and default sales series about to end. Each
+  line asks the assistant for the detail with one click. The numbers go from the ERP to the
+  screen and are not sent to the AI model. "Ocultar" turns it off on that workstation, and a tool
+  switched off in Definições › Ferramentas takes its line away.
+- "Origem dos dados" under each answer built on ERP data: what was read, with which filters, how
+  many rows, and the SQL when there was one. It also compares the amounts written in the answer
+  with the data that was read, and lists the ones the assistant worked out or rounded by itself.
+- "Excel" on result tables, pending items, document lists and tables inside an answer. Amounts
+  and dates arrive in Excel as numbers and dates, and customer codes keep their zeros. When the
+  assistant read only part of the rows, it says so before saving.
+- "Guardar as minhas conversas" (Definições › Avançado): always, 1 year, 6 months, 3 months or
+  30 days after the last message. Older conversations of that user, in the open company, are
+  deleted for good when the assistant opens. Pinned ones stay, and so does the record of what
+  was written in the ERP. It starts at "Sempre": nothing is deleted without that choice, and
+  the choice of one ERP user never touches the conversations of another.
+
+### Changed
+
+- The chat reads better: stronger contrast in light and dark, larger small print, amounts always
+  grouped the same way ("6 172,84"), and a fade on the edge of a table that continues to the
+  right. A page of 15 results fits without a second scrollbar.
+- Keyboard and screen readers: links to records and documents open with Enter, the technical
+  block of each tool opens and closes with Enter or Space, focus returns to where it was when
+  Definições closes, and the page has headings and named regions.
+
+- An exported conversation says that the assistant's answers were produced by an AI model, for
+  the reader and for programs. The reader sees the notice at the top and "Assistente (IA)" on
+  each answer. Programs find it in the file's metadata: the HTML `generator`, `keywords` and
+  `description` tags and the Markdown front matter (`ai_generated: true`). This is the
+  machine-readable marking that article 50 of the AI Act asks for.
+
+- The assistant no longer works on the Primavera window's own thread while it answers, so the
+  ERP stays responsive while text streams in and between steps. Text still arrives in order and
+  the stop button still ends a turn at once, both docked and in the chat's own window. While an
+  answer is being written, deleting a conversation now waits for the answer to end, as opening
+  another conversation already did.
+
+### Fixed
+
+- The overdue amount of suppliers was wrong in "Quais são os documentos vencidos?": it added up
+  their credit notes and left out the invoices to pay (in DEMOV10, 369,50 EUR instead of
+  79.585,69 EUR). Customers were always right. A credit note past its date now reads "Crédito"
+  in the list, not "Vencido". With customers and suppliers in one list, the figures on top show
+  what is to receive and what is to pay apart, instead of one sum of both,
+  and the list opens on the columns that matter, with the pending amount in view. A question about
+  suppliers lists suppliers only.
+- Columns hidden in a list of pending items also disappeared from every other table of the
+  conversation, without a sign.
+- Document lists: the documents of one customer show the name once, above the list, so the total
+  fits in the docked panel. Cancelled documents are marked "Anulado" and left out of the total. When only
+  the most recent ones were read, the list says that there are more, and so does a query that
+  stopped at its row limit (it used to state one row more than it had read as the total).
+- "Abre os parâmetros de vendas" could open the user's Preferências instead of saying that the
+  parameters are set in the Primavera Administrador.
+- Saving a file from the chat (Excel, PDF, conversation) no longer makes the assistant jump to a
+  window of its own while the save dialog is open.
+- The text under a table is folded only when it is long; a short answer shows whole.
+- Security: with the technical tool blocks on, an AI endpoint that sent a crafted tool-call
+  identifier could run script in the chat page when the header of the block was clicked. The
+  identifier is no longer part of any script.
+- With long lists the assistant now always sees the totals. They came after the rows and were cut
+  off, so it worked them out again, sometimes with another result.
+- A period in a question about pending documents ("Que faturas vencem em janeiro?") is now applied,
+  on the due date. The ERP ignored it and returned everything.
+- Bold text and headings in the chat looked regular on computers with the IBM Plex Sans font
+  installed.
+- "Tamanho máximo da resposta" (Definições › Avançado) now does what it says. The value was saved
+  and never sent to the model. Left empty it is automatic. With OpenRouter each request now asks
+  for a smaller ceiling, so the account's credit is no longer held for 65,536 tokens per request.
+- An answer that reaches the maximum size says so at its end, instead of looking finished.
+- Executive (LE): "Abre uma fatura nova para o cliente SOFRIO" no longer sends today's date to
+  the "Data" check box of the sales editor. The date now goes to "Data Doc.", the field that
+  can hold it.
+
 ## [2.26.0] - 2026-12-14
 
 ### Highlights

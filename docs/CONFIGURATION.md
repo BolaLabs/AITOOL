@@ -27,10 +27,11 @@ the sections below.
 | `Provider:<id>:BaseUrl` | Endpoint, editable for OpenAI-compatible providers | preset |
 | `Provider:<id>:ReasoningEffort` | `Off` / `Low` / `Medium` / `High` / `Max` — Desligado, Rápido, Equilibrado, Profundo, Máximo in the interface — where the model supports it. What each level sends is read from the provider's catalogue for that model (`none`, `minimal`, `xhigh`, `max` where they exist), and the choice is remembered per model. On OpenAI direct a reasoning model with ERP tools runs on the Responses API, so the effort applies to those requests too. Also changed from the chip beside the message box | `Off` |
 | API keys | Set in-app; DPAPI-encrypted per user. Env fallbacks: `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY` | — |
-| `Assistant:MaxTokens` | Max tokens per response (256-128000) | `4096` |
+| `Assistant:MaxTokens` | Max tokens per response, thinking included (256-128000). `4096` means automatic: nothing is sent, except to OpenRouter, which gets 16384 (32768 with high or maximum reasoning) | `4096` |
 | `Assistant:Temperature` | 0-2; gated off for reasoning models | `0.7` |
 | `Assistant:MaxToolIterations` | Tool-call rounds per turn (1-15) | `15` |
 | `Assistant:StreamingEnabled` | Server-sent streaming | on |
+| `Assistant:ChatRetention` | How long each ERP user keeps their conversations, as `login=days,login=days` with `30`, `90`, `180` or `365` days after the last message. A login that is not there, or any other value, keeps everything. Pinned conversations and the audit log are not touched | empty |
 | Per-tool toggles | Enable/disable each of the 29 tools (`Assistant:DisabledTools`) | all on |
 | `ErpTools:Enabled` | Kill switch for the entire tool layer | on |
 | Web search | Providers (`tavily`, `brave`, `serper`, `exa`, self-hosted `searxng`) + keys in the encrypted store; fan-out or fallback mode | `tavily` |

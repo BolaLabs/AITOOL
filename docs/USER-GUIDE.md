@@ -30,7 +30,8 @@ Anything that saves waits for your click on the card ([section 6](#6-the-confirm
 The ribbon has a **BOLA LABS** tab with an **Assistente de IA** button. The chat opens docked at
 the right of the ERP; the button at the top of the panel pops it out into its own window.
 `Ctrl+N` starts a new conversation, `Ctrl+B` opens the list of conversations, `Ctrl+,` the
-settings.
+settings. Conversations are kept for good unless you choose a period in Definições › Avançado ›
+Histórico; pinned ones always stay.
 
 The first time, the settings ask for an AI key (OpenAI, Anthropic, OpenRouter, a compatible
 endpoint, or a local server). Nothing else needs configuring.
@@ -49,9 +50,24 @@ and, where the ERP has a query of its own (pending items, for instance), from th
 | *Quais os 10 melhores clientes do ano passado?* | A ranking with the totals |
 
 Each row of a table has a menu: open the record in the ERP, generate the PDF, show the
-pending items. **Copiar** copies the table so it pastes into Excel. *Imprime a fatura FA C/4*
+pending items. **Copiar** copies the table and **Excel** saves it as a file, with real amounts and dates. *Imprime a fatura FA C/4*
 makes the PDF from the series' report, with ATCUD and QR, and the card offers Ver, Imprimir
 and Guardar como.
+
+### Summary of the day
+
+The start screen shows what is overdue from customers and to suppliers, the
+articles below their minimum stock, and the default sales series about to end. Click a line to
+ask for the detail. These numbers go from the ERP to the screen and are not sent to the AI
+model; only the data read to answer you is sent, when you ask. **Ocultar** turns the summary off
+on that workstation.
+
+### Where the data came from
+
+Under each answer built on ERP data, **Origem dos dados** shows what was read, with which
+filters, how many rows, and the SQL query if there was one. It also compares the amounts written
+in the answer with the data read, and names the ones the assistant worked out or rounded. It
+exists only in the current conversation: a reopened one no longer holds the data that was read.
 
 ### It knows what you have open
 

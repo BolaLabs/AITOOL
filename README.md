@@ -138,17 +138,17 @@ read-only SQL login. Details: [Security and privacy](docs/SECURITY-AND-PRIVACY.m
 - You pay your provider directly. The session panel shows tokens and cost per request; a low-cost
   model such as `gpt-6-luna` handles day-to-day ERP work for a fraction of a flagship model.
 
-## New in 2.26
+## New in 2.27
 
-<img src="docs/assets/release-2-26.png" alt="The request 'Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida' and the assistant's card for NC/2026: origin FA C/1, reason 001 Devolução dos Artigos, 1 x GAR027, total 72,36 EUR, waiting for the user's click" width="560">
+<img src="docs/assets/release-2-27.png" alt="The start screen of the assistant with the daily summary: overdue from customers, overdue to suppliers, articles below minimum stock and sales series about to end" width="560">
 
 | | |
 | --- | --- |
-| **Credit notes and returns** | "Prepara uma nota de crédito ao cliente SOFRIO de 1 do artigo GAR027 da fatura FA C/1, porque veio partida" gets a card with the original invoice and the reason; "Credita a fatura … por inteiro" copies the invoice's lines |
-| **Current-account documents** | "Regista na conta corrente do fornecedor F0001 a nota de crédito número 77, de 100 euros mais IVA" gets a card for a NCF, without articles |
-| **New series** | "Cria uma série nova 2026 para as notas de crédito" creates it from a card |
-| **Date and credit limit** | A document can carry another date; an invoice over the customer's credit limit gets a warning on the card |
-| **Quicker** | One model round less per sales document; opening an ERP function takes 2,6 s on average instead of 3,6 s |
+| **Daily summary** | The start screen shows what is overdue from customers and to suppliers, articles below minimum stock and sales series about to end; one click asks for the detail |
+| **Where the numbers come from** | "Origem dos dados" under each answer: what was read, with which filters, the SQL when there was one, and the amounts of the answer that are not in that data |
+| **Excel** | A button on tables, pending items and document lists; amounts and dates arrive as numbers and dates |
+| **Overdue to suppliers** | "Quais são os documentos vencidos?" adds up the invoices to pay; earlier versions added up the credit notes |
+| **Your own retention period** | Each user chooses how long their conversations are kept, from 30 days to always |
 
 Every release: [CHANGELOG.md](CHANGELOG.md).
 
@@ -211,7 +211,6 @@ Each tool switches off individually in Definições (Settings) → Ferramentas; 
 
 - No accounting postings, no voiding or deleting documents.
 - No supplier invoices from a PDF or a photo yet: it is the first item on the [roadmap](ROADMAP.md).
-- No Excel export of result tables: tables offer copy, conversations export to Markdown, HTML or text.
 - No unattended runs: every turn has a step limit and every write waits for your click.
 - Tool calling is required: below roughly 8B parameters at 4-bit, local models stop being reliable.
 - The interface is Portuguese (pt-PT); the assistant answers in the language you write in.

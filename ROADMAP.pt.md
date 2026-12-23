@@ -19,6 +19,7 @@ existe, e o [CHANGELOG](CHANGELOG.md) o que cada versão acrescentou.
 
 | Versão | O que trouxe |
 | --- | --- |
+| 2.27 | Um resumo do dia no ecrã inicial; a origem dos dados em cada resposta, com os valores que não estão neles; tabelas guardadas em Excel; o valor vencido a fornecedores certo; um prazo para guardar as conversas, escolhido por cada utilizador |
 | 2.26 | Notas de crédito e devoluções, por linhas ou da fatura inteira, com origem e motivo; documentos de conta corrente sem artigos (NCF, NCC); séries novas a partir de um cartão; outra data e aviso de limite de crédito no cartão; menos uma ida ao modelo por documento de venda e funções do ERP abertas mais depressa |
 | 2.25 | Uma fatura nova abre num editor novo mesmo com uma gravada no ecrã; uma pergunta quando o nome de um artigo serve a vários; tipos de documento pela descrição; pedidos aprendidos guardados completos |
 | 2.24 | O tipo de documento escolhido num editor novo (VFA, ECL…); linhas de compras e de documentos internos que já não deixam o ERP preso; pedidos com várias ações feitos por ordem; clientes com o nome mal escrito encontrados e usados |
@@ -81,26 +82,20 @@ leu no ERP, com a consulta por trás de cada gráfico. Nada é enviado para os f
 e com o próprio ERP: falhas na numeração, ATCUD, códigos de isenção, NIF, totais. O envio
 continua a ser feito pelo ERP ou no Portal das Finanças.
 
-### "Como chegou a este número?"
-
-Por trás de cada valor, quando pedir: a consulta, os filtros e os registos que o produziram,
-para um total poder ser verificado antes de servir uma decisão.
-
 ### Uma memória do negócio que se vê
 
 Séries por omissão, as condições habituais de um cliente, regras da casa: o assistente lembra o
 que lhe ensinar, no SQL Server da sua empresa, com a origem de cada facto. Um painel mostra tudo
 o que aprendeu, e qualquer coisa ali pode ser corrigida ou apagada.
 
-### Qualquer tabela em Excel, qualquer documento por e-mail
+### Qualquer documento por e-mail
 
-Um botão em cada tabela de resultados que a guarda como ficheiro Excel, e e-mails que levam o
-PDF oficial do documento em anexo, prontos para rever e enviar.
+E-mails que levam o PDF oficial do documento em anexo, prontos para rever e enviar.
 
-### Os seus prazos de retenção
+### Um prazo de retenção para toda a empresa
 
-Escolha quanto tempo as conversas e os registos de auditoria ficam na sua base de dados; os mais
-antigos saem das tabelas do próprio AITOOL, empresa a empresa. Hoje nada expira.
+Cada utilizador já escolhe durante quanto tempo guarda as suas conversas. A seguir: um prazo
+definido pelo administrador, para todos os utilizadores e para os registos de auditoria.
 
 ### Cada resposta mais barata e mais rápida
 
@@ -110,8 +105,8 @@ fornecedor de IA, por isso é dinheiro que fica consigo.
 
 ## Em estudo
 
-- **Resumo da manhã.** Quando o ERP abre: pendentes vencidos, vendas de ontem, artigos abaixo do
-  stock mínimo e documentos à espera de aprovação, num só cartão.
+- **Um resumo do dia mais completo.** As vendas de ontem e os documentos à espera de aprovação,
+  ao lado dos vencidos, do stock baixo e das séries a terminar que o ecrã inicial já mostra.
 - **Da oportunidade à venda.** Avançar uma oportunidade do CRM para a fase seguinte, registar o
   primeiro contacto e abri-la pelo código, com o ciclo de vendas da empresa.
 - **Vistas guardadas.** Guardar uma resposta como uma vista que se atualiza com os dados do ERP.
@@ -119,7 +114,6 @@ fornecedor de IA, por isso é dinheiro que fica consigo.
   autoridade para as confirmar.
 - **Uma coleção pública de skills.** Skills revistas publicamente, por pull request, e
   instaladas a partir das Definições.
-- **Conversas longas.** A conversa resumida automaticamente antes do limite do modelo.
 - **Reconciliação bancária.** Extratos bancários (primeiro ficheiros ISO 20022 camt.053, depois
   open banking, com o seu próprio contrato) cruzados com os pendentes, com cada recibo num cartão.
 - **Ficheiros de pagamento a fornecedores.** Os pagamentos aprovados num ficheiro SEPA para
