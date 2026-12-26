@@ -33,7 +33,8 @@ de uma partilha Windows. O AITOOL é uma extensão dentro dessa pasta, por isso:
   que encontrar e regista o addon no ecrã de Extensibilidade do ERP.
 - **Os postos não precisam de mais nada.** Apanham o assistente no arranque seguinte. O
   único requisito local é o runtime Microsoft Edge WebView2, que o Windows 10 e 11 já
-  trazem.
+  trazem. Onde só correm programas aprovados (AppLocker, WDAC), autorize o
+  `AITOOL.Reader.exe`, na pasta do AITOOL: é ele que abre os documentos de fornecedores.
 - **As chaves são por utilizador.** Cada pessoa introduz a sua chave de fornecedor nas
   definições do assistente; fica cifrada com o perfil DPAPI desse utilizador Windows, nesse
   posto. Uma empresa que queira uma chave partilhada, ou um modelo local num servidor,
@@ -77,7 +78,8 @@ Para departamentos de IT: `/VERYSILENT /INSTANCES=ALL /EDITIONS=ALL /SQLSERVER=S
 `/VERYSILENT /DIR="<SG100>\Config\LE\Extensions\AITOOL"` para uma pasta exata. Em modo
 silencioso a pré-verificação também corre e aborta com a lista dos pontos bloqueantes.
 
-Depois inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador **BOLA LABS**.
+Depois inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador **BOLA LABS**
+(**ELEVATING SOLUTIONS** numa cópia da Elevating Solutions).
 
 ### Cópia manual, em alternativa
 
@@ -102,7 +104,8 @@ instaladores.
    instância que deva ter o assistente.
 3. Registe a extensão à mão no ecrã de Extensibilidade do ERP — o passo que o instalador
    faria por si.
-4. Inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador **BOLA LABS**.
+4. Inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador **BOLA LABS**
+   (**ELEVATING SOLUTIONS** numa cópia da Elevating Solutions).
 
 ## Primeira execução — configurar um fornecedor
 
@@ -115,9 +118,9 @@ instaladores.
 4. Comece a conversar. As definições (fornecedor, modelo, chave) persistem entre
    reinícios.
 
-Na primeira execução o addon cria cinco tabelas `AI_*` na base de dados do ERP, para o
-histórico de conversas, o trilho de auditoria e o que o assistente aprendeu. O que guardam, e o script pronto para
-instalações onde o addon não pode fazer `CREATE TABLE`, estão em
+Na primeira execução o addon cria nove tabelas `AI_*` na base de dados do ERP, para o
+histórico de conversas, o trilho de auditoria, o que o assistente aprendeu e os documentos de
+fornecedor recebidos. O que guardam, e o script pronto para instalações onde o addon não pode fazer `CREATE TABLE`, estão em
 [docs/SECURITY-AND-PRIVACY.pt.md, secção 6](docs/SECURITY-AND-PRIVACY.pt.md#6-o-que-fica-guardado-na-sua-base-de-dados).
 
 ## Onde obter uma chave

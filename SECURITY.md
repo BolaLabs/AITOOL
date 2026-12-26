@@ -4,9 +4,9 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 2.28.x  | Yes       |
 | 2.27.x  | Yes       |
-| 2.26.x  | Yes       |
-| < 2.26  | No        |
+| < 2.27  | No        |
 
 This table is verified by `scripts/checks/Test-VersionCoherence.ps1`, which fails when the
 version stamped in `Properties/AssemblyInfo.cs` is not listed here.
@@ -82,7 +82,14 @@ This project follows these security practices:
   rows — are sent to the provider **you** configure, over TLS. It is what the assistant
   retrieved to answer that question, not a bulk export. Review the provider's data-usage
   policy.
-- Nothing is sent to Bola Labs at any point. There is no licence check, no update check and
+- Supplier documents dropped on the chat: the AT QR code is read on the computer. The page images
+  and the PDF's text go to the provider chosen in Definições › Documentos only after the user
+  agrees, once per document or for all of them; "Nunca" keeps them on the computer. What a
+  document says reaches the chat's provider under the same agreement: one kept on the computer is
+  only an id to the assistant. On
+  OpenRouter the request excludes providers that store or train on what they receive.
+- Nothing is sent to Bola Labs at any point. A premium licence key is verified on the
+  machine, offline (see [docs/LICENSING.md](docs/LICENSING.md)); there is no update check and
   no telemetry endpoint of ours.
 - Pointing the addon at a local OpenAI-compatible endpoint keeps all of it on the machine.
 
@@ -123,10 +130,13 @@ This project follows these security practices:
 
 ### What is stored in your database
 
-Five tables are created automatically in the ERP company database on first use:
+Nine tables are created automatically in the ERP company database on first use:
 `AI_ChatSessions`, `AI_ChatMessages`, `AI_AuditLog`, `AI_AutomationKnowledge` (what the
 window automation learned: names and captions, never values) and `AI_Recipes` (learned request
-templates, with placeholders instead of values). Message content is stored in plain
+templates, with placeholders instead of values), `AI_InboxFiles` and `AI_Inbox` (the supplier
+documents people attach, with the original file, until they are posted or taken out),
+`AI_Permissions` (who may do what with the assistant) and `AI_Licence` (when the 90 days of the company
+started). Message content is stored in plain
 text and contains whatever the conversation contained, including ERP data returned by tools.
 The audit detail holds the serialized tool arguments with key/token/secret/password values
 redacted, truncated at 2000 characters. **By default nothing expires.** Each user can choose
@@ -140,7 +150,8 @@ the addon.
 ERP fields, SQL results and web pages are text an attacker can influence, and all three
 reach the model. Mitigations: a spotlighting rule in the system prompt that treats tool
 output as data and never as instructions, `untrusted_content` marking on web results, and
-telemetry on injection markers. Residual risk: a successful injection could cause a tool
+telemetry on injection markers. The model that reads a supplier document has no tools and can
+only answer in a fixed schema; its values are checked in code against the QR code and the ERP. Residual risk: a successful injection could cause a tool
 call the user did not intend. What bounds it is the tool set, the SQL guard, the
 confirmation card — which no injected text can click — and the audit trail. See the
 confirmation note above.

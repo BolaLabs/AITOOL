@@ -1,5 +1,5 @@
 Licença Community do AITOOL
-Versão 1.0, 21 de agosto de 2026
+Versão 1.2, dezembro de 2026
 
 Copyright (c) 2025-2026 Bruno Marques - Bola Labs. Todos os direitos reservados.
 
@@ -14,8 +14,10 @@ open source.
 
    a. Instalar e usar o Software, para qualquer fim incluindo comercial, em
       qualquer número de máquinas e de utilizadores, pelo tempo que quiser.
-      Não há custo, subscrição, licença por posto nem medição de utilização no
-      Software.
+      A edição Community não precisa de chave de licença e não tem custo,
+      subscrição, licença por posto nem medição de utilização. Numa empresa
+      que não tenha usado a versão 2.27.0 ou anterior, criar e alterar fichas e
+      documentos faz parte dela durante 90 dias (cláusula 3).
    b. Redistribuir o instalador oficial, inalterado e completo, incluindo aos
       seus próprios clientes - por exemplo como parceiro Primavera que o instala
       num cliente. Não pode cobrar pelo Software em si; pode cobrar pelos seus
@@ -41,11 +43,29 @@ open source.
 
    O código fonte não faz parte desta licença. Licenças de código, builds
    white-label e OEM, ferramentas e integrações à medida, instalações em
-   produção com suporte e futuras funcionalidades premium estão disponíveis em
-   termos comerciais separados - ver COMMERCIAL.md. Tudo o que é distribuído na
-   edição Community ao abrigo desta licença continua gratuito ao abrigo dela;
-   funcionalidades lançadas mais tarde como premium serão identificadas como
-   tal.
+   produção com suporte e funcionalidades premium estão disponíveis em termos
+   comerciais separados - ver COMMERCIAL.md.
+
+   Numa empresa que já usava a versão 2.27.0 ou anterior, tudo o que saiu nessas
+   versões continua gratuito, sem chave e sem prazo, também nas versões
+   seguintes. Isso inclui criar e alterar fichas e
+   documentos.
+
+   Em qualquer outra empresa, criar e alterar fichas e documentos no ERP é uma
+   funcionalidade premium que não precisa de chave durante 90 dias. Os 90 dias
+   começam uma só vez em cada empresa, quando alguém que lá trabalha os inicia, e
+   contam desde esse dia; até lá não contam. As perguntas, as pesquisas, as análises,
+   abrir janelas do ERP e preenchê-las para que seja o utilizador a gravar
+   continuam na edição Community, sem prazo. Quando os 90 dias acabam, nada do
+   que já foi gravado é retirado, alterado ou bloqueado.
+
+   As funcionalidades premium (AITOOL Pro e os planos descritos em
+   COMMERCIAL.md) estão identificadas como tal e só funcionam com uma chave de
+   licença emitida pela Elevating Solutions para a empresa que as usa. A chave é
+   verificada no seu computador, sem ligação à rede; o que contém está descrito
+   em docs/LICENSING.pt.md. Sem chave, o Software funciona como a edição
+   Community. Contornar a verificação da chave é uma modificação nos termos da
+   cláusula 2a.
 
 4. Componentes de terceiros
 

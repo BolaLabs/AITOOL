@@ -1,0 +1,34 @@
+name: Licence or billing
+description: A premium key that does not activate, a plan, an invoice or a renewal.
+title: "[licence] "
+labels: ["licence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your licence key (`ait_lic_…`) in an issue: issues are public.**
+        Questions about an invoice, a payment or anything personal go to bruno@bolalabs.pt.
+        [docs/LICENSING.md](https://github.com/BolaLabs/AITOOL/blob/main/docs/LICENSING.md) explains how keys work.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about
+      options:
+        - The key does not activate
+        - The key shows as another company or expired
+        - A plan or a trial
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What Definições › Licença shows
+      description: The message under "Ativar chave" and the state of the key, without the key itself.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AITOOL version
+      placeholder: "2.23.0"

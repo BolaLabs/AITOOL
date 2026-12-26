@@ -8,6 +8,495 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.28.0] - 2026-12-26
+
+### Highlights
+
+- Supplier invoices (AITOOL Pro) from a PDF, a photo, an e-mail or an electronic invoice: drop them on the chat,
+  and the assistant reads the AT QR code and the lines, checks the sums against the ERP and prepares
+  the purchase document. Most digital invoices are read on the computer itself: no AI, no cost, nothing sent.
+- A shared inbox for supplier documents, with more than twenty checks before anything reaches the ERP:
+  wrong sums, an invoice already posted, another company's invoice, a changed IBAN. Any colleague can go on
+  from where it was left.
+- Permissions for each user, about sixty short lessons in "Aprender", and the user guide inside the
+  assistant.
+- AITOOL Pro keys, in Definições › Licença. A company that already used AITOOL 2.27.0 or earlier keeps
+  creating records and documents free, with no key and no time limit. In any other company it is free for 90 days, from
+  the moment somebody starts them.
+- Privacy: earlier versions left what was typed in the chat in plain text in the user's Windows profile.
+  This version erases it and no longer keeps it. Update every ERP that has AITOOL.
+
+### Added
+
+- Definições › Licença: paste an AITOOL Pro key and see the plan, the company it belongs to and
+  until when it is valid. The key is checked on this computer, with no network connection,
+  against the NIF of the company that is open. A renewal replaces the key before it, a key
+  pasted with the line breaks of the e-mail is accepted, and after the paid period there are 7
+  days with a warning. A company that already used AITOOL needs no key for what it had. Reading
+  supplier invoices is the first AITOOL Pro feature: without a key, "Faturas recebidas" and the clip
+  say so before a file is chosen and open the tab, and the documents already in the inbox, posted ones too,
+  can still be opened. The panel shows the state in words and colour, the
+  plan, the days left and the NIF to give when asking for a key. A line above the message box says when
+  a licence has to be renewed or has ended; closed, it does not come back. A key added in one ERP window
+  counts in the others, and `AITOOL_LICENSE_KEYS` installs one for every user of a computer. Tried in the
+  ERP with valid, renewed, expired, altered and another company's keys.
+- Permissions for each user of the assistant, in Definições › Permissões. An ERP supervisor allows or
+  blocks eleven things, for everyone, for an ERP profile or for one user: creating sales documents,
+  purchases, receipts and payments, or records; filling in ERP windows; opening them; free queries;
+  the document inbox; printing, exporting and e-mail; pages sent to a model on the internet; and
+  internet search. Each line says what applies, where it comes from, who chose it and when. A change
+  reaches the other computers in less than a minute, and stops a save that was already waiting on a
+  card. Everyone else sees their own permissions. Nothing is restricted until a supervisor chooses.
+- **AITOOL Pro.** Supplier invoices (Portuguese or foreign), credit notes, till receipts and scans, as PDF, JPG,
+  PNG or TIFF: drop them on the chat, paste a picture or use the clip next to the message box.
+  Each one becomes a card with the page beside the values. The QR code of the AT gives the
+  supplier, number, date and totals in under a second, on the computer itself, with no AI.
+- E-mails and packages open by themselves: drop the supplier's e-mail (`.eml`, `.msg`), a ZIP or a
+  signed file (`.p7m`), and each document inside becomes a card. Logos and signatures of the e-mail
+  stay out, and what could not be opened is named.
+- Documents from Word, Excel and LibreOffice, web pages and plain text, and photos in HEIC (iPhone),
+  WebP or AVIF, are read like a PDF. Nothing they point to on the internet is fetched.
+- Electronic invoices (UBL and CII, as in CIUS-PT, Peppol, Factur-X and ZUGFeRD) give their values
+  straight from the file, lines included, with no AI. They count only when the page says the same
+  number, total and tax number, and a PDF with its XML goes in as one document.
+- A PDF, Word or Excel file with a password asks for it. When it is the company's own tax number, as
+  many suppliers do, it opens without asking. The password is not kept.
+- The assistant no longer changes what comes from the QR code, nor what stopped a document: that is for
+  the user, on the card. Anything else it changes is marked as changed by the assistant.
+- An e-mail or ZIP with more than 10 files goes to the shared inbox instead of filling the
+  conversation, and says how many documents it brought.
+- Bad copies read better: photographs taken at an angle, pale prints, shadows and noise are cleaned
+  and levelled on the computer before the text is recognised, and what each attempt saw is joined.
+- Every document opens in a small program of its own, `AITOOL.Reader.exe`, outside the ERP. A damaged
+  file, or one made to do harm, closes that program and never the ERP, and "Parar" works at once.
+- A damaged file says what is wrong with it ("O PDF está danificado na página 2"), and a blank page is
+  not sent to any model.
+- The lines, the due date and the IBAN are read on the computer first, from the text of the PDF or
+  with the text recognition of Windows on a scan, and count only when they add up to the QR code to
+  the cent, for each VAT rate. The card then says "Lido neste computador · sem custo, sem enviar
+  nada".
+- When that is not enough, an AI model that sees the page reads it. The assistant asks first and
+  says which provider receives it; "Enviar sem perguntar" stops the question, and with a model on
+  your own network nothing leaves it. A document you keep on the computer ("Usar só o QR") is not
+  told to the assistant either. When several documents wait, "Ler os N documentos" answers for all
+  of them.
+- A second opinion: when the lines do not add up, or the first model fails, another model of your
+  choice reads the page, and its answer stays only if the sums close. On a document read on the
+  computer, "Ler também com ..." asks the model for a reading as well.
+- A PDF with several invoices, as a power bill or a month of tolls, becomes one card per invoice,
+  in the order of the file ("2.º de 3 no mesmo ficheiro"), up to 20 per file. A document in the file
+  without a readable QR code gets a card of its own too, and each card shows only its own pages.
+- A supplier created from the card is born in the currency of the document, and when a similar record
+  exists the card offers it first, so the same supplier does not end up with two records.
+- The supplier on the card can be chosen or changed ("Fornecedor no ERP"): when the tax number is not
+  readable, or when two records share it, the card shows both and waits for your choice.
+- "+ Acrescentar linha" adds a line the reading missed, and the kind of document (invoice, credit
+  note, invoice-receipt) can be corrected on the card.
+- An invoice in another currency goes to the ERP in that currency, at the rate the ERP has for its
+  date. The confirmation card shows the currency and the rate.
+- When you changed lines by hand, reading the document again asks first. The articles you had
+  confirmed stay on the lines that come back the same.
+- When the document in the ERP was cancelled after it was posted, "Voltar a lançar" on the card opens
+  it again for work.
+- "Deixar o assistente ver" gives the assistant a document you had kept on the computer. Until then
+  it only knows the document is there. The same goes when one provider reads the document and the chat
+  uses another: leave given to one is not leave for the other.
+- Insurance premium receipts go in like an invoice, with the stamp duty as part of the price.
+- What is not an invoice (receipt, pro-forma, quote, statement, proof of payment) stops, and the
+  card says what it is and which document to ask for.
+- Every value is checked before the ERP sees it: quantity, price and discount of each line, the
+  lines against the net amount, each VAT rate, tax numbers, IBAN, dates, the text inside the PDF,
+  and in the ERP the supplier, the IBAN on its record and whether the invoice is already there.
+  When the invoice withholds tax and the ERP would not, the card says it before you save.
+- Articles are suggested from what was bought from that supplier before, by the supplier's own
+  reference or by name. A suggestion waits for "Aceitar". An invoice can also go in with one line
+  per VAT rate.
+- "Preparar no ERP" shows the purchase document with the ERP's own totals next to the total of
+  the invoice, and says the difference when there is one. Only "Gravar documento" saves it, and
+  the original file is then attached to the document in the ERP.
+- "Caixa de entrada": every document you attach is kept in the company's database and is still there
+  after closing the ERP. The tray button at the top of the chat (`Ctrl+I`, `/entrada`) shows how many
+  wait, grouped by "Prontas a lançar", "Falta confirmar" and "Por ler", what is due first on top.
+- The team works on the same list. A document says who has it open, "Assumir" moves it to you, and
+  the card on the other workstation closes with a note. While a colleague is saving it in the ERP
+  nobody else can take it, so the same invoice is not posted twice. A workstation that closed without
+  warning frees its documents after 10 minutes.
+- Files dropped on the inbox itself, up to 30 at a time, are kept without opening a card. "Ler os N"
+  reads the ones that wait, naming first who receives the pages.
+- "Deixar para depois" closes a card and keeps the work; "Seguinte na caixa" opens the next one after
+  saving; "Retirar" can be undone for 30 days.
+- The same file does not go in twice, and the same invoice in another file is flagged even when a
+  colleague brought the first one.
+- The day's summary counts the supplier invoices that wait and the ones about to fall due. Ask "O que
+  há na caixa de entrada?": the assistant opens the list and says how many there are.
+- Definições › Documentos lets a workstation keep nothing. The two new tables are created on first
+  use, or by `sql/AI_Schema.sql` where the ERP login may not create tables.
+- Ask about what you dropped: "O que falta nesta fatura?", "Põe o artigo A0001 na linha 2",
+  "Acrescenta uma linha de portes de 12 euros", "O fornecedor é o F0003".
+- Questions about purchase documents: "Faturas de compra do F0003 este mês" lists them with the
+  supplier's own number, and the list opens in Excel like the sales one. A list with more than one
+  currency has a total for each.
+- The price of each article is compared with the last purchase from the same supplier ("Preço
+  43,8 % acima da última compra"), and the due date with the terms on the supplier's record.
+- Definições › Documentos shows the three steps of the reading and lets you choose who does each:
+  the chat's model, OpenRouter, Mistral, Google Gemini, OpenAI, Anthropic, Ollama, LM Studio or
+  another server that speaks like OpenAI. The models that see images are listed live, with the
+  price, and the ones we tested with how many of 18 made-up invoices they read without an error,
+  the time and the cost. "Testar leitura" tries your choice on a sample invoice.
+- An address outside your network has to start with https://, so an invoice never travels in the
+  clear. The key of a server of your own goes only to that server.
+- Your permission is for the place the card names. When the settings change after that, the card
+  asks again, and with "Nunca enviar" no button on any card sends a page out.
+- When the invoice prints several bank accounts, a foreign one or a direct debit, all of them are
+  compared with the supplier's record, and the card warns when none is the one you have
+  and names the ones you do not have.
+- Long invoices show the first 12 lines, with how many of the others wait for you.
+- `create_purchase_document` takes the date and due date of the supplier's document and the VAT
+  rate of each line: "Lança a fatura FT 2026/123 do F0003 com data de 4 de dezembro".
+- "Aprender", in the menu next to the message box, on the start screen and with `/tutorial`: about sixty short
+  lessons on everything the assistant does, each with its steps. "Experimentar" puts the example in the
+  message box, with the name to change already selected, and never sends it. "Mostrar-me onde" shows the
+  button on the screen, opening the settings when it is there. The search finds words with or without
+  accents, and what you have done stays ticked on that computer.
+- The user guide is inside the assistant, in the tab "Manual" of the same panel, with contents and
+  search. It needs no internet, and most lessons open their section.
+- A guided visit of five stops the first time someone with no conversations opens the assistant. One
+  click or Esc leaves it, and "Repetir a visita guiada" in the panel brings it back.
+- Two new lessons in Aprender: using a local model with LM Studio, and choosing how long your conversations
+  are kept. The guide explains both step by step.
+
+### Changed
+
+- In a new, blank record, the assistant also writes the code when the company does not have it yet ("Preenche a ficha
+  do artigo AIT9991, 'Cabo de teste 2 m', unidade UN, IVA 23"), and the saving stays with you. A code that
+  already exists is not written, because the ERP would open that record over what is filled in: the
+  assistant says so. Before, it left the code out and blamed a record that was not open.
+- The user guide covers everything the assistant does today, in Portuguese and English: the first
+  steps, the start screen, conversations, charts and PDF, each kind of document and record, every
+  setting, skills and recipes. A new last section, "Problemas frequentes", lists the messages the
+  assistant shows and what to do about each one.
+- `/ajuda` (or `F1`) is shorter and in groups: what to ask, commands and shortcuts. Its examples work
+  in any company, where the old ones used a customer code that did not exist ("CLI001"), and it points
+  to `/tutorial` and to the manual.
+- AITOOL can now also come from Elevating Solutions. In that copy the ribbon tab is
+  "ELEVATING SOLUTIONS" and "Portal" opens their site. The assistant is the same.
+- The foot of Definições says who supplies your copy, next to the version, and how the company stands:
+  "AITOOL Community." or "Licença ativa.".
+- The diagnostics report and the support package name who supplies the copy and where to ask for help.
+- The licence is now the AITOOL Community License 1.2. Premium features, marked as such, need a key
+  issued for the company. In a company that already used AITOOL 2.27.0 or earlier nothing
+  changes: creating records and documents stays free, with no key and no time limit. In any other company
+  it is free for 90 days and then needs AITOOL Pro; questions, analysis, opening ERP windows and filling
+  them in stay free. The 90 days count only from "Começar os 90 dias", in Definições › Licença or above the
+  message box when a request needs them. They are started once and hold for the whole company. The same tab
+  says how many days are left, the chat gives notice in the last 14, and nothing already saved is touched.
+  Whoever runs `sql/AI_Schema.sql` by hand has to run it again: there is a new table, `AI_Licence`.
+- Definições › Ferramentas is written for people: each line says what the assistant can do ("Ver
+  pendentes", "Criar documentos de venda") instead of the technical text sent to the AI model, and the
+  search finds words with or without accents. The internal name and that text appear with
+  "Mostrar o detalhe técnico". "Procurar uma empresa pelo NIF" left the group of what saves in the ERP: it only looks up.
+- The first start is easier to follow. The dot beside the model's name is green only when there is an AI
+  provider to answer. Sending a message without one says what is missing and keeps what you wrote, instead
+  of opening the settings under a notice. With LM Studio chosen, the settings say that it needs no key. The
+  texts about the key, the model and the temperature lost the technical terms.
+- The settings fit a narrow panel better: the reasoning levels stay on one line, buttons such as "Remover"
+  and "Abrir pasta de registos" keep their own size, licence keys are set apart from each other, and each
+  explanation sits next to its field.
+- Plainer words across the chat: "conversa" instead of "sessão", the hint under the message box says what
+  `@` finds, an empty list of conversations says what goes there, a skill is explained without file formats,
+  and Decisões rápidas says where the missing OpenRouter key is pasted.
+- The buttons under a supplier invoice stay on one line in a wide window.
+- The lessons also cover the suggestions below an answer, diagrams, a supervisor reading a colleague's
+  conversations, and "Segue o geral" in the permissions. The guide lists the settings tabs in the order of
+  the screen and points to the right section for recipes.
+- In Definições, the tabs that save each change at once (Permissões, Pesquisa web, Decisões rápidas,
+  Documentos, Skills and Licença) show only "Fechar". "Guardar" and "Cancelar" stay where they do
+  something. Closing with changes not saved says on which tab they are, and takes you there.
+- In Definições › Pesquisa web, the first key you paste for a provider switches it on, and the chat says so.
+  Before, the key was saved but nothing was searched until you also ticked the box beside the name.
+- With the chat docked in a narrow panel, the ten tabs of Definições are one list at the top instead of
+  three rows of buttons. It works with the keyboard, and links such as "Ver licença" still open the right section.
+- The licence, permission and web search messages write the way to a setting as the guide and the lessons do:
+  "Definições › Licença".
+
+### Fixed
+
+- A request to create something is no longer learned when it stopped halfway. Asked for a receipt without a licence
+  or permission, the assistant could keep "open these windows" as the way to do it, for every computer of the company,
+  and repeat it even after the licence was installed.
+- A learned price question uses the customer of the new request. "Quanto custa o A0005 ao ALCAD?" could get the price of
+  the customer it was learned with.
+- What is typed in the assistant no longer stays in the files of its built-in browser. Up to 2.27.0 the
+  browser (Microsoft Edge WebView2) kept messages and other typed values in plain text in the user's own Windows
+  profile, also after the conversation was deleted. Opening the assistant erases what earlier
+  versions left there. Nothing was sent anywhere, and keys of AI providers were not among them.
+- Links in the chat open in the browser of the PC: the sources of an internet search and "Obter uma
+  chave" in the settings did nothing when clicked.
+- "Anula este documento" in an open editor could press the "Anular" of the attachments tab instead of the
+  one of the document. The ERP asked first ("Confirma a anulação do anexo selecionado?"), so nothing was
+  lost without an answer. The assistant now presses the button of the document; the other one is called
+  "Anular (Anexos)" and only counts with that tab open. Verified by annulling a purchase invoice.
+- The confirmation card of a click in an ERP editor names the document with its number ("VFA A/28,
+  entidade PCC"); the number was missing. The ERP's question about the reason for annulling, which names
+  no document, shows it on the card too.
+- "Abre a VFA A/28 no editor de compras" no longer opens an empty editor on the way.
+- A supplier invoice opened in the chat ("mostra a VFA A/21") read "-5 x -300,00" with a total below
+  zero, because the ERP keeps purchases with the sign turned round. It now reads "5 x 300,00", as in
+  the editor of the ERP. A customer's credit note does the same, and a list of purchases has invoices
+  above zero and suppliers' credit notes below.
+- Documents brought over from an older version of the ERP showed a total of 0,00, in the card, in lists
+  and in sums, because the ERP leaves that column empty for them. The total is now worked out from its
+  parts, as the ERP does ("quanto faturei com IVA em 2015?").
+- The card of a document shows its date again; it was always "-".
+- When a credit note or a refund is prepared, the answer always says which invoice it comes from. It was
+  on the card, and sometimes missing from the sentence.
+- The people to choose from in Definições › Permissões are the active users of the ERP; the ones that
+  were turned off no longer fill the list.
+- **The ERP no longer gets slow with the assistant in its panel.** From the first time its main window was drawn
+  again (a menu, a message, another program on top), the ERP kept redrawing itself for hours, took up to a whole
+  processor core and answered late. It now stays at rest when nothing is happening.
+- Putting a customer or supplier in an ERP window by name now leaves a line in `/auditoria`, like the
+  other fields the assistant fills in, and is never repeated by itself when the ERP is slow to answer.
+- The notice of a document whose series has no report in the ERP was missing accents ("A serie",
+  "atribuido").
+- The confirmation card wrote EUR next to every amount, even when the sales document, the receipt or
+  the payment was in another currency. It now writes the currency of the document, and the rate.
+- In a table of results, a column of amounts shows two decimals on every row ("1 800,00" and "−120,60"),
+  and no longer "1800" next to "−120,60".
+- An amount that came from the card waiting for your click is no longer counted as missing in "Origem dos
+  dados" ("0 de 1 valores nos dados"), and "Dá-me de alta o cliente…" is understood as creating a record.
+- Asking for two kinds of document at once ("os orçamentos e as proformas do SOFRIO") answered at the
+  first try that there were none. The list of documents now takes several types together.
+- A line with quantity 0 was turned into 1 without a word, in sales and purchase documents. The
+  assistant now asks for the quantity.
+- Numbers are read the same way everywhere, whatever the regional settings of the computer: "10.5",
+  "10,5", "1.250,50", "1,250.50" and "12,50 €" give the same amount in a document, a receipt, an
+  article or a window of the ERP. "10,5" could become 105 on the confirmation card.
+- A quantity, price or amount the assistant cannot read ("2 un", "dez euros") stops the line and is
+  quoted in the answer. It used to become 1, 0 or nothing, without a word.
+- A line with no quantity still goes in with 1, and the confirmation card now says so. An amount that
+  can be read in two ways ("1.250") appears on the card with the way it was read.
+- The lines on the confirmation card are now the very ones that are saved in the ERP. The card used
+  to read the request by itself and could show other quantities or prices.
+- A receipt or payment of 0 is refused. It used to settle everything that was selected.
+- An amount written in a window of the ERP now goes in with the decimal mark of that field, and is
+  compared as a number: a field that kept 15 no longer counts as filled with 5, and text in a field
+  that only takes numbers is refused before it is written.
+- "Escolhe Fatura" in a list with "Fatura-Recibo" first now picks "Fatura". Lists, fields and buttons
+  take the exact name, then the only one that begins with it or contains it. When several fit,
+  nothing is chosen or clicked and the assistant says which ones there are.
+- "Parar" now also stops a click, a value or a function that was still waiting for the ERP to be free.
+  Before, it could still happen seconds later, or end in the ERP's "Ocorreu um erro inesperado".
+- When a window of the ERP does not answer a click in time, the assistant says that it does not know
+  whether it was done and asks you to check, instead of saying it failed. A click given up on is no
+  longer made by itself when the ERP comes back.
+- The card of a click in the ERP ("Gravar", "Anular") now names the window, the document in it and its
+  entity ("Editor de Vendas · FA 2026/13, entidade C001"), and the click goes to that window or to none:
+  if it was closed, or shows another document meanwhile, nothing is clicked and the card says why.
+- "Abre uma fatura nova" no longer goes to an editor that already has an entity or lines. The
+  assistant opens another editor, or, when the ERP is set to "Usar a mesma janela", leaves that
+  document as it is and asks what to do with it: save it, close it, or go on with it. The same holds
+  for purchases, internal documents and settlements, and an entity is no longer put over another one
+  in a document with lines unless you ask for that change.
+- "Filtra pelo cliente Exemplo & Filhos, Lda" no longer looks for two customers. In the filters of the
+  explorers several entities are separated by `;`, and a comma is part of the name.
+- With two windows of the same name open, the assistant works in the one in front. When neither is in
+  front it says which ones there are, with their documents, instead of taking the first.
+- "Tentar novamente" and "Regenerar" on an older answer asked the last question again instead of its
+  own, and threw away what was being written in the message box. The answer that was replaced, and its
+  steps, no longer come back when the conversation is opened again.
+- A sales document asked for in another currency ("um orçamento em USD") came out in the customer's own
+  currency without a word. It now goes in the currency asked for, at the rate the ERP has.
+- When the last exchange rate in the ERP is more than a week older than the document, the
+  confirmation card says from when it is. The ERP uses it and says nothing.
+- A purchase document with an earlier date takes the exchange rate and the due date of that date, not
+  of today.
+- An invoice in dollars with a QR code was going to be recorded with the euros of the code as if they
+  were dollars: the code always has its amounts in euros. The amounts now come from the page, and the
+  card shows the rate the supplier used.
+- When a supplier's document does not say its currency, the one on the supplier's record is used and
+  the card asks to confirm it. It used to be taken for euros.
+- A purchase document of a supplier whose record is in a regime without VAT came out with no VAT
+  even when the rate was given. The invoice now decides, and the card says to review the record.
+- With a supplier's invoice in hand, the discount on the supplier's record is no longer applied on
+  top of the prices already discounted on it. The card says so when it happens.
+- In the Executive edition the PDF viewer stopped opening ("Erro ao abrir o visualizador de PDF")
+  once a sales or purchase editor had been closed in that session. It now keeps working.
+- "Quanto stock tem o artigo A0002 no total?" could answer with the figure kept on the article's
+  record, which falls behind the real stock. The answer, the day's summary and "o artigo com mais
+  stock" now add up the stock of the warehouses.
+- "Qual o stock do I0001?" answered 0 for an article with dimensions. It now adds up its variants and
+  shows how much there is of each, by warehouse.
+- "Abre a última fatura da SOFRIO" could open a later return instead of the invoice.
+- "Qual o artigo com mais stock e quanto custa?" goes straight to the answer instead of looking for
+  where the stock is kept first.
+- A save the ERP takes long to finish, usually because it is asking something in a window of its
+  own, no longer ends in a guess. The card says "À espera do ERP", with the question and its
+  buttons and no button to save again, and changes to "Gravado" or "Não gravado" when the ERP
+  really answers. The audit trail and the assistant get that same answer, and a conversation opened
+  again shows how each save ended.
+- A card saves exactly what it showed. "Recebe tudo da SOFRIO" was worked out again when the button
+  was pressed, so an invoice settled or issued meanwhile changed the receipt without a word. Now
+  the documents, the amounts, the total, the dates and the exchange rate are compared at the click:
+  if the ERP says something else nothing is saved, the card says what changed and a new one takes
+  its place.
+- Part of a document with several instalments goes to the oldest ones, up to the amount asked for.
+  "Recebe 100 da FA A/5" on three instalments of 200 settled 100 of each, 300 in all. Part of a
+  credit note is that part too, and the card shows each instalment with its number.
+- When the pending documents cannot be read, the assistant says so instead of saying there are
+  none.
+- A batch of steps in an ERP window is never repeated from the start. When a reading at the end of
+  it timed out the whole batch ran again, and a line could go into the document twice; only the
+  reading that failed is tried again now. Choosing an entity in a window leaves its line in
+  /auditoria like the other actions.
+- The due date follows the payment terms asked for. "Faz uma fatura à SOFRIO a 60 dias" for a
+  customer with 30 days on file kept the due date of the 30 days. The confirmation card of a sale
+  now shows the due date, as the one of a purchase already did.
+- A PDF without the certification text, the QR code or the company data never comes out as the
+  official document: none is made, and the assistant says what the ERP did not give and what to do.
+  The branch comes from the document itself, so those of other branches print with their own data.
+  When the PDF is only a data sheet, the print button says so too.
+- The notes the assistant keeps for itself after a save no longer show up as messages: not in the
+  exported conversation, in the list of conversations and its search, nor in the number of
+  messages. If editing or repeating an answer fails, the assistant still knows what was saved.
+- An answer, a card or a `/compactar` summary stays in the conversation where it was asked for,
+  even when you open another one before it ends. After Stop no card appears. The summary now opens
+  in its place, not at the end.
+- When the page of the assistant crashes, it comes back with the conversation, the cards still to
+  confirm and the received invoices, instead of empty. When the whole web component closes, the
+  assistant restarts by itself; before, it never came back and a box could hold the ERP.
+- History on databases prepared with `sql/AI_Schema.sql`: the script created the table of messages
+  without the columns the addon writes, so nothing was kept. Run the script again as `db_owner` to
+  add them.
+- The assistant reads a grid or a window again after changing it, as often as it needs in one
+  request. The third identical read used to be refused as a loop.
+- The credit limit warning adds everything up in the company's currency, as the ERP does. An
+  invoice in dollars, or one still pending, used to be added as if it were in euros.
+- An annulled credit note no longer counts as credit already given: the invoice can be credited
+  again.
+- The card of a new customer or supplier shows every field that is going to be saved: the address,
+  the postal code and the telephone were saved without being on it.
+- The card of a sales opportunity shows its code, origin and notes, and the value in the customer's
+  currency. The code on the card is the one that is saved; it used to be another.
+- Changing the name of a customer or supplier leaves the fiscal name, the one on the documents, as
+  it was. The card now says so, and you can ask to change that one too ("muda também o nome
+  fiscal").
+- When a draft is too long for the e-mail program, the assistant says that only the beginning went
+  and to copy the rest from the card. It used to be cut in silence.
+- The PDFs of documents no longer pile up in the temporary folder: those of earlier days are
+  deleted when the assistant opens.
+- A query written by the assistant could change data, or read another company, when a name in it was
+  between quotation marks. It now runs only when it is one single read of the current company.
+- The assistant's queries no longer lock a table for the people working in it.
+- A query that prepares a list first and reads from it afterwards (`WITH ...`) failed unless it asked
+  for an order. It now runs.
+- **The log and the support package no longer carry what you type or a key.** Messages from the chat page used to
+  be written whole, so the text of a question, or the key of the web search or of Jev, could end up in the file. Only
+  the name of the action and its length are written now, and keys and passwords are taken out of every log line,
+  whatever the provider. Your personal instructions are left out of the support package too.
+- **Two ERP windows no longer undo each other's settings.** With two companies open, saving anything in one put back
+  what the other had when it started: a tool you had switched off came back on, and a key saved in the other window
+  was lost. Each window now writes only what you changed in it, and the file is swapped in whole, so a power cut
+  cannot leave it half written. A damaged file is kept aside and the last good version is used.
+- **A saved key can be removed.** Empty the field of the provider's key, or press "Apagar" next to the keys of
+  TypeSafe, of the documents and of the web search.
+- "Recarregar configuração" now reads every setting again, and shows them; before, most were kept as they were.
+- When the settings file cannot be opened or written (held by an antivirus or a backup), **Recarregar** keeps
+  the settings in force instead of falling back to the defaults, a choice about documents or quick decisions
+  that could not be saved is not shown as saved, and deleting a key says so when the key could not be deleted
+  from this computer.
+- An answer that the network or the AI provider cut half way is no longer shown as if it were complete. The
+  assistant asks again once on its own; if it is cut again, the chat says the text may be incomplete.
+- Two tools asked for at the same time by a compatible server (LM Studio, vLLM and others) no longer get their
+  arguments mixed, and a tool that needs no arguments no longer fails with "Invalid JSON".
+- Claude with reasoning: a question that needs several steps in a row no longer loses part of the reasoning
+  between steps, which the newer models refuse. What came from the cache now counts in the context and cost panel.
+- When the AI provider refuses a request, the chat says why ("prompt is too long", "Key limit exceeded"). Before,
+  a refusal for lack of permission always said the key was invalid, and Anthropic's refusals said nothing.
+- "Qual o saldo do 0001?" when 0001 is a customer and also a supplier gave one figure that belonged to
+  neither. The assistant now gives the two balances apart, what the customer owes and what is owed to the
+  supplier, and "do fornecedor 0001" is respected in the balance and in the pending items. The same goes
+  for a customer record and a supplier record open with the same code.
+- Amounts in different currencies are never added together: balances, pending items and sales analyses
+  give one total, one ranking and one overdue amount for each currency, in the answer and on the cards.
+- A code that does not exist is no longer answered as zero: "quanto vendi do artigo A001?" says that
+  there is no A001 and looks for the article with a similar code. It covers articles, customers,
+  suppliers, warehouses and document types, also when only one of several codes is wrong.
+- A company whose base currency is not the euro gets its own currency in article prices, new articles,
+  new records and opportunities, where the euro was assumed.
+- A date the assistant wrote in the wrong form was ignored in the pending items, which then listed all of
+  them. It now corrects the date and asks again. Codes with accents, `&`, `+` or `,` work there too.
+- Pressing the down arrow while writing a message of several lines erased the whole text. The arrows
+  now go through the messages already sent only when the box is empty, and further back than one.
+- A suggestion under an answer ("Compara com 2024") threw away what was being written in the message
+  box. It is now sent and the text stays.
+- A reply or a record with HTML in it next to a document number is shown as text and never runs in the
+  chat.
+- Closing Definições with the X or Escape threw away what had been changed, without a word. It now asks
+  first, and Escape with the list of models open closes only the list.
+- Choosing another provider in Definições erased what had been changed in the other tabs.
+- Questions such as "Limpar conversa" and "Substituir o ficheiro?" now close with Escape, start on the
+  safe answer and give the keyboard back to where it was.
+- Enter on a row of a document table opens the menu of the row again. It used to press the first option at once and jump to "Abrir documento no ERP".
+- After "Cancelar" in "Abrir no ERP" the row of the table can be used again. It used to stay grey and ignore the mouse.
+- The whole page can be used from the keyboard with the focus in sight: the ring is now visible on every button, also in the Windows contrast mode; "Definições avançadas…" in the model list can be reached; renaming, pinning and opening a conversation keep your place in the list; the column menu closes with Escape or with a click outside; Escape closes only what is on top and gives the focus back.
+- Code in the answers can be read in the light theme again: it was dark text on a dark ground.
+- The document card shows "Anulado" and "Transformado" and nothing on the other documents, instead of
+  the internal letter of the ERP; the total and the lines fit in the narrow panel.
+- In the narrow panel the name of the model no longer runs under the icons of the header, the title of
+  the confirmation card keeps its width, and notices and the list of models stay inside the window.
+- Answers read better: headings in proportion, links underlined, quotes marked, less empty space in the
+  bubbles.
+- "Copiar" in a chart or in the result of a query gives numbers with a decimal comma and the column names
+  you see on screen, so they paste into Excel as numbers. When the copy fails, the assistant says so.
+- Messages of other days show the day as well as the hour, and conversations of other years show the year.
+- Columns of numbers in the answers are aligned by the whole column, not by its first row.
+- Clearer texts in Definições: "Endereço da API", "Pasta onde ficam os ficheiros exportados", "Por ordem,
+  até um responder".
+- Long answers keep their formatting while they are being written. Past two pages the tables, titles and
+  code used to show as raw text until the end.
+- A name copied from the assistant that starts like a formula ("=", "+", "@") is pasted into Excel as text.
+- With a local model (LM Studio) the chat asked for an API key and refused to send, although LM Studio needs none. It now sends, and it keeps working without internet when the model runs on this computer or on the company network.
+- "Editar e reenviar" no longer replaces what you were writing: it asks you to send or delete it first. Without internet, "Regenerar" keeps the old answer instead of removing it.
+- In the narrow panel (about 400 px) the send button left the message box, and could not be clicked, as soon as the token counter showed the cost; the session panel was cut on the right and the "IA: confirme antes de decidir" note disappeared. All three now fit, from 320 px up.
+- The chip that shows the record open in the ERP is no longer cut in the middle of its code, and the name of the model keeps room next to it.
+- The menu of a row (right click or Enter) no longer opens behind the message box on the last rows of a list.
+- With the high contrast of Windows on, the switches in Definições and the "Guardar" and send buttons are visible again.
+- In the narrow panel the header shows the name of the model ("gpt-5.6-sol") instead of the start of its identifier ("openai/gpt-…"); hovering shows it all.
+- Esc in the search of conversations clears the search first, instead of closing the panel with the filter still on.
+- **Everyday sentences reach the right tool.** "Regista uma compra de 5 A0001 ao F0001", "O SOFRIO pagou a FA
+  2026/3", "Quero uma factura para o SOFRIO", "Muda-me o telefone do SOFRIO" or "Mostra-me a FA 2026/3" left the
+  assistant without the tool to do it, and "Põe o SOFRIO com condição de pagamento 30 dias" got the one for
+  receipts. What counts now is what you ask to do and to what, in any form of the verb, with or without accents. A
+  question never brings a tool that writes.
+- After `/compactar` the assistant keeps the tools the conversation was already using.
+- The AI provider's own web search, where it is switched on, no longer starts for ordinary ERP questions: "Que
+  faturas têm retenção na fonte?", "o valor da mercadoria", "uma cotação ao fornecedor" or "procura na lista de
+  artigos" were sent to the web, and paid for. The privacy page now says when that search runs.
+- Failures that still appeared in English, or with the raw text of an exception, are now in Portuguese and say what to
+  do: a query that fails, a database that does not answer, a PDF or an export that is not created, the list of
+  models in the settings.
+- When the connection to the database drops while the ERP is saving, the card no longer says "Não gravado",
+  which nobody could know. It says the outcome is unknown and to look for the document before asking again.
+- A record that a colleague changed after the card was shown is not saved over: a new card shows what is there
+  now. A field asked to be changed and cleared in the same request is refused instead of guessed.
+- Several steps in one request stop at the first one that needs your click, and its card always appears.
+- A unit price with more than two decimals (0,0345) shows whole on the confirmation card, instead of 0,03.
+- `run_query` no longer reads properties of the server and of its logins.
+- In Definições, clearing the API key field or closing with half a key in it deleted or replaced the saved
+  key. The key is now saved when a whole one is pasted or when you leave the field, and "Apagar chave" is
+  a button of its own. Saving a key takes effect in the chat at once.
+- "Recarregar configuração" shows in Definições what the file has now.
+- Claude straight from Anthropic: the current models (Opus, Sonnet and Fable 5.x, Haiku 5.5) refused
+  requests with the reasoning off, and Haiku 4.5 with it on. Each one now gets only what it accepts, the
+  costs and the size of the conversation are the ones of each model, and a request the model declines says so
+  instead of ending in an empty answer. Checked with simulated answers, not yet with an Anthropic key.
+- Definições › Pesquisa web: a search key you paste is saved when you leave the field. Before, it was
+  saved only with `Enter`, and pressing "Guardar" lost it without a word. The notice that no provider
+  is on now goes away as soon as you switch one on.
+- The small letters that say what is open in the ERP ("CLI", "FOR", "ART") are easier to read with the
+  light theme.
+
 ## [2.27.0] - 2026-12-23
 
 ### Highlights

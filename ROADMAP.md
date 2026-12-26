@@ -3,11 +3,15 @@
 **English** | [Português](ROADMAP.pt.md)
 
 AITOOL already answers from PRIMAVERA, fills its windows and saves documents, receipts and
-payments from a card you click. Next, it reads the paperwork that arrives: supplier invoices
-from a photo or a PDF, read by the AT QR code and a vision model and filed in the ERP, checked
-against e-Fatura, and collections by MB WAY that come back as receipts. Every item ships only after it works in a real PRIMAVERA ERP, and
+payments from a card you click. With AITOOL Pro it also reads the supplier invoices you drop on the chat. Next,
+it takes care of the whole pile, checks it against e-Fatura, and turns collections by MB WAY into
+receipts. Every item ships only after it works in a real PRIMAVERA ERP, and
 nothing here is a promise of a date: the [README](README.md) describes what exists today, and
 the [CHANGELOG](CHANGELOG.md) what each version added.
+
+Items marked **Pro** need an AITOOL Pro licence key ([COMMERCIAL.md](COMMERCIAL.md)).
+What was released up to 2.27.0 stays free in companies that already used AITOOL 2.27.0 or earlier; in the
+others, creating records and documents is free for 90 days from when they start them ([details](docs/LICENSING.md)).
 
 | Status | Meaning |
 | --- | --- |
@@ -19,6 +23,7 @@ the [CHANGELOG](CHANGELOG.md) what each version added.
 
 | Version | What it brought |
 | --- | --- |
+| 2.28 | Supplier invoices read from a PDF, a photo, an e-mail or an electronic invoice, with a shared inbox (Pro); permissions for each user; lessons and the user guide inside the assistant; AITOOL Pro keys and the 90 free days; what was typed in the chat no longer stays on disk |
 | 2.27 | A daily summary on the start screen; the origin of the data under each answer, with the amounts that are not in it; tables saved as Excel files; the right overdue amount for suppliers; a period for keeping conversations, chosen by each user |
 | 2.26 | Credit notes and returns, by lines or for a whole invoice, with origin and reason; current-account documents without articles (NCF, NCC); new series from a card; another date and a credit-limit warning on the card; one model round less per sales document and quicker opening of ERP functions |
 | 2.25 | A new invoice opens in a new editor even with a saved one on screen; a question when an article name fits several; document types named by their description; learned requests kept complete |
@@ -32,29 +37,21 @@ the [CHANGELOG](CHANGELOG.md) what each version added.
 
 ## Next
 
-### Supplier invoices from a photo or a PDF, filed in the ERP
+### A month of supplier invoices at once · Pro
 
-Drop the PDF, a scan or a phone photo of a supplier invoice into the chat, or a month of them
-at once. Two readings meet on each page:
+With AITOOL Pro the assistant already reads the invoices you drop on the chat, one card for each, and keeps them in
+an inbox the team shares. What comes next is the pile:
 
-- **The AT QR code** that Portuguese invoices carry is the source of truth for the issuer's
-  tax id, the number, the date, the ATCUD and the VAT totals.
-- **A vision model** reads the rest of the page as a person would: the supplier's name, every
-  line with its description, quantity, unit price, discount and VAT rate, the due date, the
-  payment reference or IBAN, the order it refers to. It also reads invoices with no QR code,
-  from abroad or photographed at an angle. It is the multimodal model of the AI provider you
-  already use, or a local vision model on your own network, in which case the invoice never
-  leaves it.
+- **Documents that arrive on their own**, from a folder or a mailbox you choose. They are read and
+  checked before you look; nothing is posted without your click.
+- **The order behind the invoice.** The lines compared with the purchase order or the goods
+  receipt: what was ordered, what arrived, what was charged.
+- **What is missing, asked for you.** A draft e-mail to the supplier when a page, a legible QR code
+  or a valid tax number is missing.
 
-The assistant then matches each line to an article in the ERP (by the supplier's own code, by
-the description, by what was bought from that supplier before), checks that the lines add up
-to the QR totals to the cent, and warns when the supplier is not in the ERP yet or the IBAN on
-the invoice differs from the supplier's record. The purchase document comes as a confirmation
-card with the ERP's own totals and the original file attached in the ERP's archive; the
-approval for payment and the payment are the next cards. A line that does not reconcile is
-shown, not guessed; nothing is posted on its own.
+The approval for payment and the payment follow from the same list, each with its own card.
 
-### Purchases and sales checked against e-Fatura
+### Purchases and sales checked against e-Fatura · Pro
 
 *"Que compras estão no e-Fatura e não estão no ERP?"* The assistant reads e-Fatura through the
 AT's own consultation service and compares the invoices your suppliers reported with the
@@ -64,7 +61,7 @@ faturas de outubro?"*, for the invoices the ERP issued. Anything missing can the
 the invoice reader above. It signs in with a sub-user of your company created in the Portal
 das Finanças for consultation only.
 
-### Collections by MB WAY and Multibanco, settled as receipts
+### Collections by MB WAY and Multibanco, settled as receipts · Pro
 
 *"Cobra os vencidos da SOFRIO por MB WAY."* With your own payment provider account (EasyPay,
 ifthenpay, SIBS or Stripe), the assistant creates the MB WAY request or the Multibanco

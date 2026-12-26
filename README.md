@@ -65,6 +65,7 @@ One request per area of the ERP. Those marked **saves** wait for your click on t
 | **Formulas** | *"Põe 2 peças do A0005 com 1,5 de largura e 2 de comprimento"* | The measures go into the ERP's "Fórmula" dialog; the line takes the quantity it computes |
 | **Receipts and payments** | *"Faz um recibo ao cliente SOFRIO de 100 euros"* · **saves** | Oldest debts first, the last one in part; every document and amount is on the card |
 | **Approvals** | *"Aprova para pagamento as faturas do fornecedor F0003"* · **saves** | The ERP's APR document: the invoices move to Aprovada, nothing is paid |
+| **Supplier invoices** · Pro | Drop the PDF or the photo on the chat · **saves** | The QR code and the lines become a card; the purchase document shows the ERP's totals next to the invoice's |
 | **Questions and screens** | *"Quais os pendentes da SOFRIO?"* | The ERP's own pending-items query, as KPI cards and a live table |
 | **Official PDF** | *"Imprime a fatura FA C/4"* | The series' report with ATCUD and QR; the card offers Ver, Imprimir and Guardar como |
 
@@ -138,17 +139,16 @@ read-only SQL login. Details: [Security and privacy](docs/SECURITY-AND-PRIVACY.m
 - You pay your provider directly. The session panel shows tokens and cost per request; a low-cost
   model such as `gpt-6-luna` handles day-to-day ERP work for a fraction of a flagship model.
 
-## New in 2.27
-
-<img src="docs/assets/release-2-27.png" alt="The start screen of the assistant with the daily summary: overdue from customers, overdue to suppliers, articles below minimum stock and sales series about to end" width="560">
+## New in 2.28
 
 | | |
 | --- | --- |
-| **Daily summary** | The start screen shows what is overdue from customers and to suppliers, articles below minimum stock and sales series about to end; one click asks for the detail |
-| **Where the numbers come from** | "Origem dos dados" under each answer: what was read, with which filters, the SQL when there was one, and the amounts of the answer that are not in that data |
-| **Excel** | A button on tables, pending items and document lists; amounts and dates arrive as numbers and dates |
-| **Overdue to suppliers** | "Quais são os documentos vencidos?" adds up the invoices to pay; earlier versions added up the credit notes |
-| **Your own retention period** | Each user chooses how long their conversations are kept, from 30 days to always |
+| **Supplier invoices** · Pro | Drop a PDF, a photo, an e-mail or an electronic invoice on the chat: the AT QR code and the lines are read, the sums are checked against the ERP, and the purchase document waits for your click |
+| **Shared inbox** · Pro | Every document stays in the company's database with what is missing on it; a colleague can go on from where it was left |
+| **Permissions** | An ERP supervisor chooses what each user, or each profile, can do with the assistant |
+| **Learn inside the assistant** | "Aprender" has about sixty short lessons and the whole user guide, with no internet needed |
+| **Licence tab** | The plan, the days left and the AITOOL Pro key, checked on the computer with no connection |
+| **Privacy fix** | Earlier versions left what was typed in the chat in plain text in the user's Windows profile; 2.28 erases it |
 
 Every release: [CHANGELOG.md](CHANGELOG.md).
 
@@ -168,7 +168,7 @@ OpenAI-compatible endpoint such as LM Studio.
 Silent deployment and manual steps: [INSTALL.md](INSTALL.md).
 
 <details>
-<summary><b>The 29 tools</b></summary>
+<summary><b>The 31 tools</b></summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -176,7 +176,7 @@ Silent deployment and manual steps: [INSTALL.md](INSTALL.md).
 | `get_entity_details` | Full details of a customer, supplier or article whose record is open in the ERP |
 | `get_pending_items` | Pending documents per entity, or across all entities; accepts date arguments |
 | `query_account_balance` | Current-account balance for a customer/supplier, with aging buckets |
-| `query_documents` | Searches commercial documents by type, entity, date or status |
+| `query_documents` | Searches sales and purchase documents by type, entity or date |
 | `analyze_sales` | Sales by customer, article or period; top-N and period comparison, net of credit notes and returns |
 | `check_stock` | Current, minimum and maximum stock of an article per warehouse |
 | `render_document` | Header and lines of a commercial document, shown as an interactive card |
@@ -191,12 +191,13 @@ Silent deployment and manual steps: [INSTALL.md](INSTALL.md).
 | `get_article_price` | Suggested price and discount from the ERP's price rules |
 | `create_entity` | Creates a customer or supplier record, saved from the confirmation card |
 | `create_sales_document` | Creates a sales document with the ERP's totals, saved from the confirmation card |
-| `create_purchase_document` | Creates a supplier invoice or order, saved from the confirmation card |
+| `create_purchase_document` | Creates a supplier invoice, order, goods receipt or credit note, saved from the confirmation card |
+| `received_invoice` · Pro | Reads and corrects a supplier invoice dropped on the chat (PDF, photo, e-mail or XML): QR code, lines, checks, articles |
 | `create_settlement` | Receipts, supplier payments, payment approvals and encontros de contas, saved from the card |
 | `create_account_document` | Current-account credit and debit notes with values and VAT, no articles (a supplier's credit note), saved from the card |
 | `update_entity` | Updates fields of a customer or supplier record, saved from the confirmation card |
 | `create_article` | Creates an article with unit, VAT code and price; the VAT code is never guessed |
-| `update_sales_series` | Extends or reactivates a sales series that ran out (administrators and technicians) |
+| `update_sales_series` | Creates a sales series, or extends and reactivates one that ran out (administrators and technicians) |
 | `create_opportunity` | Creates a CRM sales opportunity for an existing customer |
 | `draft_email` | Prepares an e-mail draft you open in your own mail client; nothing is sent |
 | `use_skill` | Loads a skill: a workflow written in Markdown, see [docs/SKILLS.md](docs/SKILLS.md) |
@@ -210,7 +211,7 @@ Each tool switches off individually in Definições (Settings) → Ferramentas; 
 ## Limits
 
 - No accounting postings, no voiding or deleting documents.
-- No supplier invoices from a PDF or a photo yet: it is the first item on the [roadmap](ROADMAP.md).
+- Reading supplier invoices from a file needs an [AITOOL Pro key](docs/LICENSING.md): a PDF, a photo, an e-mail, a ZIP, an Office document or XML. Each one waits for your click. Typing a purchase does not need a key.
 - No unattended runs: every turn has a step limit and every write waits for your click.
 - Tool calling is required: below roughly 8B parameters at 4-bit, local models stop being reliable.
 - The interface is Portuguese (pt-PT); the assistant answers in the language you write in.
@@ -235,7 +236,10 @@ report): <bruno@bolalabs.pt>. Partners and source licences: [COMMERCIAL.md](COMM
 ## License
 
 [AITOOL Community License](LICENSE): free for any use, including commercial, and for
-redistributing the unmodified installer; not open source. Third-party components keep their own
+redistributing the unmodified installer; not open source. In companies that did not
+use AITOOL 2.27.0 or earlier, creating records and documents is free for 90 days, from when they start
+them, and then needs AITOOL Pro. Reading supplier invoices always needs it; questions, analysis and filling in
+ERP windows stay free ([what each edition includes](docs/LICENSING.md)). Third-party components keep their own
 licences ([notices](THIRD-PARTY-NOTICES.md), [distribution](DISTRIBUTION.md)). PRIMAVERA and Cegid
 are trademarks of Cegid; AITOOL is not affiliated with or endorsed by Cegid
 ([trademarks](TRADEMARKS.md), [brand](docs/brand/README.md)).
@@ -244,6 +248,6 @@ are trademarks of Cegid; AITOOL is not affiliated with or endorsed by Cegid
 
 <img src="docs/assets/bolalabs-logo.png" alt="Bola Labs" width="160">
 
-Built by **Bola Labs** for Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
+Built by **Bola Labs**, in partnership with **Elevating Solutions**, for Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
 
 </div>

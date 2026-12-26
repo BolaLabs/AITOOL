@@ -32,7 +32,8 @@ Windows share. AITOOL is an extension inside that folder, so:
   every edition it finds and registers the addon in the ERP's Extensibility screen.
 - **Workstations need nothing else.** They pick the assistant up at their next start. The
   only local requirement is the Microsoft Edge WebView2 runtime, which Windows 10 and 11
-  already carry.
+  already carry. Where only approved programs may run (AppLocker, WDAC), allow
+  `AITOOL.Reader.exe`, in the AITOOL folder: it is what opens the documents of suppliers.
 - **Keys are per user.** Each person enters their provider key in the assistant's
   settings; it is encrypted with that Windows user's DPAPI profile, on that workstation.
   A company that wants a shared key, or a local model on a server, points the endpoint
@@ -74,7 +75,8 @@ For IT departments: `/VERYSILENT /INSTANCES=ALL /EDITIONS=ALL /SQLSERVER=SRV
 `/VERYSILENT /DIR="<SG100>\Config\LE\Extensions\AITOOL"` for one exact folder. In silent
 mode the pre-flight check runs too and aborts with the list of blocking items.
 
-Then start the PRIMAVERA client. AITOOL appears on the ribbon, in the **BOLA LABS** tab.
+Then start the PRIMAVERA client. AITOOL appears on the ribbon, in the **BOLA LABS** tab
+(**ELEVATING SOLUTIONS** in a copy from Elevating Solutions).
 
 ### Manual copy, as an alternative
 
@@ -97,7 +99,8 @@ Useful when the setup cannot run — an unusual topology, or a policy against in
    get the assistant.
 3. Register the extension by hand in the ERP's Extensibility screen — the step the setup
    otherwise does for you.
-4. Start the PRIMAVERA client. AITOOL appears on the ribbon, in the **BOLA LABS** tab.
+4. Start the PRIMAVERA client. AITOOL appears on the ribbon, in the **BOLA LABS** tab
+   (**ELEVATING SOLUTIONS** in a copy from Elevating Solutions).
 
 ## First run — configure a provider
 
@@ -109,9 +112,9 @@ Useful when the setup cannot run — an unusual topology, or a policy against in
    [Security and privacy, section 5](docs/SECURITY-AND-PRIVACY.md#5-credentials).
 4. Start chatting. Settings (provider, model, key) persist across restarts.
 
-On the first run the addon creates five `AI_*` tables in the ERP database for chat history,
-the audit trail and what the assistant learned. What they hold, and the pre-built script for sites where the addon may
-not `CREATE TABLE`, are in
+On the first run the addon creates nine `AI_*` tables in the ERP database for chat history,
+the audit trail, what the assistant learned and the supplier documents received. What they hold, and
+the pre-built script for sites where the addon may not `CREATE TABLE`, are in
 [docs/SECURITY-AND-PRIVACY.md, section 6](docs/SECURITY-AND-PRIVACY.md#6-what-is-stored-in-your-database).
 
 ## Where to get a key

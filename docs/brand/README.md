@@ -15,6 +15,9 @@ de verificação — se algo aparecer partido, o asset está partido.
 - **Bola Labs** é a empresa, com espaço, em texto corrido e em legendas. **BolaLabs**, junto,
   só onde é um identificador: a organização e os repositórios do GitHub (`BolaLabs/AITOOL`).
   **BOLA LABS**, em maiúsculas, é o nome do separador no friso do ERP.
+- **Elevating Solutions** também distribui o AITOOL. O produto mantém o nome, as cores e o ícone; nessa
+  cópia só mudam o separador do friso (**ELEVATING SOLUTIONS**), o site do botão Portal, o rodapé das
+  definições e o editor do instalador. Os textos das duas casas estão em `Core/Utils/ProductHouse.cs`.
 - O ERP é **Cegid PRIMAVERA v10** na primeira menção de um texto e **PRIMAVERA** daí em
   diante, sempre em maiúsculas.
 - O botão no friso é **Assistente de IA**; o cartão onde se grava é o **cartão de

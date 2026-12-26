@@ -17,8 +17,14 @@ depending on the edition) on the user's workstation (.NET Framework 4.8), deploy
 `<SG100>\Config\<EV|LE|LP>\Extensions\AITOOL\` and registered in the ERP's Extensibility
 table (`PRIEMPRE..ExtensibilityConfiguration`).
 
-There is no server component. **No Bola Labs service is contacted at runtime** — no licence
-check, no telemetry endpoint, no update check. Uninstalling is deleting one folder and one
+Documents of suppliers are the exception: they are opened by `AITOOL.Reader.exe`, a program in
+the same folder that runs with the rights of the same user, has no window, listens on no port and
+writes no files. A malformed or hostile file can bring down that program, not the ERP. It ends after five
+idle minutes, and with the ERP.
+
+There is no server component. **No Bola Labs service is contacted at runtime** — a premium
+licence key is verified on the machine, offline ([LICENSING.md](LICENSING.md)); no telemetry
+endpoint, no update check. Uninstalling is deleting one folder and one
 Extensibility row.
 
 ## 2. What leaves the machine, and to whom
@@ -26,11 +32,13 @@ Extensibility row.
 | Destination | What | When | How to stop it |
 | --- | --- | --- | --- |
 | The AI provider **you** configure | The conversation, the system prompt (which carries the company code and the user), the code and name of the customer, supplier and article records open in the ERP with the title of the active window, and every tool result — customer names, tax numbers, balances, sales figures, SQL result rows | Every turn | Configure a local OpenAI-compatible endpoint; nothing leaves the machine. The open-window block alone is switched off in the chat header ("Partilhar as janelas abertas") |
+| The provider chosen in Definições › Documentos (the chat's, by default) | The page images and the text of a supplier document dropped on the chat, when what is read on the computer itself (QR code, text of the PDF, Windows text recognition) is not enough. With a second opinion configured, that model's provider too. What was read may go with your next questions to the chat's provider; a document you kept on the computer is only an id to the assistant | Only after the user presses "Ler este documento", or for every document that gets to that step once they choose "Enviar sem perguntar" | "Nunca enviar" in Definições › Documentos, or a vision model on your own network. Permission is for the destination the card names: if the settings change afterwards, it asks again. An address outside the network is accepted only with https, and the key of a server of your own goes only to that server. On OpenRouter, providers that store or train on the data are excluded |
 | Web-search provider (Tavily / Brave / Serper / Exa / self-hosted SearXNG) | The search query text only | Only when `web_search` runs | Disable the tool, or leave the key unset |
+| The AI provider's own web search (OpenRouter or Anthropic) | Nothing beyond the conversation the provider already receives. The provider decides what to search for from it, and hands the query to its search engine | **Only if a user switches on "Pesquisa nativa do modelo" in Definições › Pesquisa web. Off by default**, and then only in a turn whose message names the web or something only the web has: internet, web, Google, site, a www address, news, legislation, a law or decree, interest rates, Euribor, competitors. Then every request of that turn can search, and OpenRouter charges for each. The assistant shows no confirmation first | Leave the switch off |
 | VIES and NIF.pt | A tax number | Only when `enrich_entity` runs | Disable the tool |
 | Jev (TypeSafe AI, hosted in the United States), directly or through OpenRouter | Window titles, menu names, field and column labels, button captions and dialog texts of the ERP window being automated, plus the name the user gave to what they asked for. Never the values written into fields, never table data | **Only if a user switches on "Decisões rápidas (Jev)" in settings. Off by default**; the settings panel shows a data-protection notice next to the switch | Leave the switch off |
 | Sentry | Error-level events, release-health sessions and a 10% sample of performance traces, sanitized; no chat content | **Only if an operator configures a DSN. No DSN ships.** | Leave `Sentry:Dsn` empty (the default) |
-| Whoever the user sends the support bundle to | A .zip with an installation report, the last 7 days of local logs, user preferences without credentials and the last installer reports; keys, passwords, connection strings and `C:\Users\<name>` paths are redacted. Logs can still name customers, items or tables that tools looked up | Only when a user clicks **Exportar pacote de apoio** (Definições → Avançado → Diagnóstico) and sends the file | Do not export it, or review it before sending |
+| Whoever the user sends the support bundle to | A .zip with an installation report, the last 7 days of local logs, user preferences without credentials and the last installer reports; keys, passwords, connection strings and `C:\Users\<name>` paths are redacted. Logs can still name customers, items or tables that tools looked up | Only when a user clicks **Exportar pacote de apoio** (Definições › Avançado › Diagnóstico) and sends the file | Do not export it, or review it before sending |
 | Bola Labs | Nothing, ever | — | — |
 
 What reaches the provider is what the assistant retrieved to answer that question — not a
@@ -44,9 +52,9 @@ bulk export. There is no data-residency control beyond the provider's own.
   editors, list and fill fields and grid cells in open windows — including the classic VB6
   editors, via UI Automation.
 - **Write**: create and update customer/supplier files, create articles, create sales and
-  purchase documents, customer receipts, supplier payments, payment approvals (APR) and
-  encontros de contas, create CRM sales opportunities, and, for administrators and
-  technicians only, extend or reactivate a sales series — each one gated on the confirmation
+  purchase documents, current-account documents without articles, customer receipts, supplier
+  payments, payment approvals (APR) and encontros de contas, create CRM sales opportunities, and, for administrators and
+  technicians only, create, extend or reactivate a sales series — each one gated on the confirmation
   card described in section 4.
   E-mail drafts are handed to the default mail client for review and never sent by the addon.
 - **Generate** the official Crystal report PDF of a document and open it.
@@ -68,7 +76,9 @@ stopping the reader after 500 rows) and is not covered by a guard script. Every 
 gated on a token the application issues while it draws the confirmation card, described in
 detail below. Commit and destroy buttons in the window automation (gravar, guardar, anular,
 apagar, eliminar, remover, confirmar) go through the same gate — judged on the button
-the ERP resolved, not on the caption requested, because the resolver matches by substring.
+the ERP resolved, not on the caption requested, because the resolver matches by substring. The
+card names the window, the document in it and the button; its click goes to those three, or is
+refused if any of them changed meanwhile.
 Inside a modal dialog, refusals and single-button acknowledgements pass, and so do Confirmar
 and OK in the dialogs that only complete an unsaved editor line (the variant grid, "Fórmula",
 "Números de Série"). Every other answer goes through the same card while the chat is in its own
@@ -133,7 +143,8 @@ by another Windows account, not portable, and **not recoverable if the profile i
 reset** — the key simply appears to have never been set, and has to be entered again.
 
 Keys are never written to `appsettings`, never logged, and never sent anywhere but the
-provider. The settings UI shows a mask, never the value.
+provider. The settings UI shows a mask, never the value. Emptying the field, or **Apagar** next
+to the key, deletes it from the file; no copy is kept.
 
 Environment-variable fallbacks exist for unattended setups: `OPENAI_API_KEY`,
 `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`, `LMSTUDIO_API_KEY`.
@@ -143,7 +154,7 @@ the Windows profile. A non-persistent profile means the key is re-entered every 
 
 ## 6. What is stored in your database
 
-Five tables are created **automatically, in the ERP company database** (`PRI<CodEmp>`) on
+Nine tables are created **automatically, in the ERP company database** (`PRI<CodEmp>`) on
 first use. There is no separate database and no migration step.
 
 | Table | Contents |
@@ -153,6 +164,10 @@ first use. There is no separate database and no migration step.
 | `AI_AuditLog` | Timestamp, user, company, tool, summary, success flag, and the serialized tool arguments with key/token/secret/password values redacted, truncated at 2000 characters |
 | `AI_AutomationKnowledge` | What the window automation learned, shared by the workstations: the wording of a request, the window, the caption and control name of the field, column or ERP function it meant, the captions a user rejected, a use count, the date and the user who last changed it. Names and captions only, never the values typed |
 | `AI_Recipes` | Learned request templates shared by the workstations: the wording with placeholders for the values, the steps to run, a use count, the date and the user who last changed it |
+| `AI_InboxFiles` | The supplier documents people attach: the original file, once, and what was found on its pages (text and QR codes), compressed |
+| `AI_Inbox` | One row per document of those files: supplier, number, dates, total, state, what was read and confirmed, a small picture of the page, who brought it, who changed it and who has it open |
+| `AI_Permissions` | What each user, profile or everyone may do with the assistant, who chose it and when |
+| `AI_Licence` | One row: whether the company already used AITOOL 2.27.0 or earlier, and when its 90 days started and which ERP user started them |
 
 **By default nothing expires.** Each user can choose how long their own conversations are kept
 (Definições › Avançado › Histórico: 30 days, 3 months, 6 months or 1 year, counted from the
@@ -165,6 +180,20 @@ uninstalling the addon. For a policy that covers every user, or the audit log, s
 delete against the first three tables. `AI_AutomationKnowledge`
 and `AI_Recipes` hold no personal data beyond the user code of whoever last changed a row.
 
+Nothing typed in the assistant is kept by its built-in browser (Microsoft Edge WebView2). Up to 2.27.0
+the browser kept typed values, messages included, in plain text in its files under
+`%LocalAppData%\Cegid\Extensions\AITOOL\WebView2\`, and deleting the conversation did not remove them.
+Later versions switch that off and erase what is there when the assistant opens, for the edition that is open.
+
+The inbox (`AI_InboxFiles`, `AI_Inbox`) is the exception to "nothing expires". A document taken off
+the list is deleted, file included, after 30 days. A posted one is deleted after 90 days, and only
+when the ERP kept the original as an attachment. What still waits stays until someone deals with
+it. Everyone who uses the assistant in that company sees the list, whatever their ERP permissions
+on purchases; saving still goes through the ERP's own permissions. The assistant is told what a
+document says only when that same user sent it to a model, or when the chat's model is on your own
+network. Switch it off in Definições › Documentos on a workstation, and documents attached there
+are not kept.
+
 Required permissions: whatever the ERP connection already has, plus `CREATE TABLE` on the
 database and `ALTER` on the `dbo` schema the first time the addon runs.
 
@@ -173,8 +202,11 @@ If your login is not allowed to create tables — and many are not — run
 addon needs no DDL rights at all: `SELECT, INSERT, UPDATE, DELETE` on `AI_ChatSessions` and
 `AI_ChatMessages`, `SELECT, INSERT` on `AI_AuditLog`, which is never updated or deleted, and
 `SELECT, INSERT, UPDATE` on `AI_AutomationKnowledge` and `SELECT, INSERT, UPDATE, DELETE` on
-`AI_Recipes`. Without those two tables nothing fails: each workstation keeps what it learned
-to itself.
+`AI_Recipes`. The inbox needs `SELECT, INSERT, UPDATE, DELETE` on `AI_Inbox` and
+`SELECT, INSERT, DELETE` on `AI_InboxFiles`. Without these four tables nothing fails: each
+workstation keeps what it learned to itself, and a document lives while the conversation is open.
+`AI_Permissions` needs `SELECT`, and `INSERT, UPDATE, DELETE` for a supervisor to change it. Without
+the table nothing is restricted. `AI_Licence` needs `SELECT, INSERT, UPDATE`; without it nothing is closed.
 
 **A commit is refused when the audit trail cannot be reached.** Creating or changing a record
 in the ERP from the confirmation card checks first that the log can be written, and stops
@@ -185,8 +217,8 @@ left two warnings in a local file as the only trace.
 ### What the audit trail covers
 
 **Covered**: commits through the object model (create/update entity, create article, create
-sales document, create purchase document, receipts, payments, payment approvals and encontros de
-contas through `create_settlement`, create sales opportunity, update sales series),
+sales document, create purchase document, create current-account document, receipts, payments,
+payment approvals and encontros de contas through `create_settlement`, create sales opportunity, create or update sales series),
 refused commits, failures, and the mutating window actions (field write, one or several;
 grid write, a cell or a row; button click, window close, close-all-windows, and their
 refusals).
@@ -216,6 +248,20 @@ database permission**: the rows live in the company database and anyone who can 
 a SQL client reads all of them, whatever their ERP profile says. The user's registered e-mail
 address is read but never placed in the system prompt.
 
+### What each user may do
+
+In Definições › Permissões a supervisor allows or blocks, for everyone, an ERP profile or one user,
+what the assistant writes, fills in, opens, queries, exports and sends to the internet. The check is
+made in C# before each tool, page action and page sent, never by the prompt: a blocked tool is not
+offered to the model, a call to it is refused, and the refusal goes to `AI_AuditLog`, as does every
+change of permission. A save reads the permission again when the user confirms it. If the table is
+there and cannot be read, writes, filling in windows and pages to the internet stop, and everything
+else follows the last permissions read on that computer; when none were read, all of it is blocked.
+If only the profiles of the user cannot be read, a block for everyone or for any profile applies to
+them. Like the scoping above, this is an application control: whoever can write to the company
+database can change the rows. It does not restrict what the user does directly in the ERP, nor
+which records a query returns.
+
 ## 7. Local logs
 
 `%LocalAppData%\Cegid\Extensions\AITOOL\Logs\`, daily rotation, 7-day retention, never
@@ -227,7 +273,7 @@ The same folder holds `automation-memory.json`: what the window automation learn
 JSON, with a backup of the previous version beside it. It records which field, grid column
 or ERP function a wording ended up meaning ("plafond" is "Limite" on the customer record) and
 which ones the user rejected. Names and captions only; the values typed are never written
-to it. It can be read, edited or deleted. Definições → Decisões rápidas → **Esquecer o que
+to it. It can be read, edited or deleted. Definições › Decisões rápidas › **Esquecer o que
 aprendeu** empties it on that workstation
 and, through the shared table, on the others; that is refused unless the user is an
 administrator, super administrator or technician in the ERP.
@@ -267,10 +313,10 @@ touches the network.
       confirmation card a person has to click)
 - [ ] Decide whether `run_query` is enabled, and whether to point the addon at a read-only
       SQL login
-- [ ] Accept that five tables are created in the company database, and decide how long
+- [ ] Accept that nine tables are created in the company database, and decide how long
       conversations are kept (default: always; the audit log never expires)
 - [ ] Decide the Sentry DSN (default: none)
-- [ ] Know the removal path: delete the folder, remove the Extensibility row; the five
+- [ ] Know the removal path: delete the folder, remove the Extensibility row; the nine
       tables survive by design
 - [ ] Note that the installer is not code-signed today — SmartScreen will warn, and the
       SHA256 published with each release is how you verify the download

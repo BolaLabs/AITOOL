@@ -47,6 +47,7 @@ license; consult the package for authoritative terms.
 | NLog | Logging | BSD-3-Clause |
 | Sentry / Sentry.NLog | Error monitoring | MIT |
 | PDFsharp | PDF rendering of ERP documents | MIT |
+| ZXing.Net | Reads the QR code of supplier invoices on the computer | Apache-2.0 |
 | Costura.Fody / Fody | Assembly embedding at build | MIT |
 | FluentResults | Result pattern | MIT |
 | FlaUI.Core / FlaUI.UIA3 | UI Automation used to drive the ERP's own windows | MIT |

@@ -65,6 +65,7 @@ Um pedido por área do ERP. O que está marcado com **grava** fica à espera do 
 | **Fórmulas** | *"Põe 2 peças do A0005 com 1,5 de largura e 2 de comprimento"* | As medidas vão para a janela "Fórmula" do ERP; a linha fica com a quantidade que ele calcula |
 | **Recibos e pagamentos** | *"Faz um recibo ao cliente SOFRIO de 100 euros"* · **grava** | Liquida primeiro as dívidas mais antigas, a última em parte; cada documento e valor está no cartão |
 | **Aprovações** | *"Aprova para pagamento as faturas do fornecedor F0003"* · **grava** | O documento APR do ERP: as faturas passam a Aprovada, nada é pago |
+| **Faturas de fornecedor** · Pro | Largue o PDF ou a foto no chat · **grava** | O QR e as linhas passam a um cartão; o documento de compra mostra os totais do ERP ao lado dos da fatura |
 | **Perguntas e ecrãs** | *"Quais os pendentes da SOFRIO?"* | A consulta de pendentes do próprio ERP, em cartões e numa tabela viva |
 | **PDF oficial** | *"Imprime a fatura FA C/4"* | O mapa da série com ATCUD e QR; o cartão tem Ver, Imprimir e Guardar como |
 
@@ -138,17 +139,16 @@ o addon a um login SQL só de leitura. Detalhes: [Segurança e privacidade](docs
 - Paga ao fornecedor diretamente. O painel da sessão mostra tokens e custo por pedido; um modelo económico
   como o `gpt-6-luna` faz o trabalho do dia a dia no ERP por uma fração de um modelo topo de gama.
 
-## Novidades da 2.27
-
-<img src="docs/assets/release-2-27.png" alt="O ecrã inicial do assistente com o resumo do dia: vencido de clientes, vencido a fornecedores, artigos abaixo do stock mínimo e séries de venda a terminar" width="560">
+## Novidades da 2.28
 
 | | |
 | --- | --- |
-| **Resumo do dia** | O ecrã inicial mostra o que está vencido de clientes e a fornecedores, os artigos abaixo do stock mínimo e as séries de venda a terminar; um clique pede o detalhe |
-| **De onde vêm os números** | "Origem dos dados" em cada resposta: o que foi lido, com que filtros, o SQL quando existe, e os valores da resposta que não estão nesses dados |
-| **Excel** | Um botão nas tabelas, nos pendentes e nas listas de documentos; valores e datas chegam como números e datas |
-| **Vencido a fornecedores** | "Quais são os documentos vencidos?" soma as faturas por pagar; as versões anteriores somavam as notas de crédito |
-| **O seu prazo de retenção** | Cada utilizador escolhe durante quanto tempo guarda as suas conversas, de 30 dias a sempre |
+| **Faturas de fornecedor** · Pro | Largue no chat um PDF, uma foto, um e-mail ou uma fatura eletrónica: o QR da AT e as linhas são lidos, as contas são conferidas com o ERP, e o documento de compra espera pelo seu clique |
+| **Caixa de entrada partilhada** · Pro | Cada documento fica na base de dados da empresa com o que lhe falta; um colega continua de onde ficou |
+| **Permissões** | Um supervisor do ERP escolhe o que cada utilizador, ou cada perfil, pode fazer com o assistente |
+| **Aprender dentro do assistente** | "Aprender" tem cerca de sessenta lições curtas e o guia do utilizador inteiro, sem precisar de internet |
+| **Separador Licença** | O plano, os dias que faltam e a chave do AITOOL Pro, conferida no computador sem ligação |
+| **Correção de privacidade** | As versões anteriores deixavam em texto simples, no perfil Windows do utilizador, o que se escrevia no chat; a 2.28 apaga-o |
 
 Todas as versões: [CHANGELOG.md](CHANGELOG.md).
 
@@ -168,7 +168,7 @@ local compatível com a OpenAI, como o LM Studio.
 Instalação silenciosa e passos manuais: [INSTALL.pt.md](INSTALL.pt.md).
 
 <details>
-<summary><b>As 29 ferramentas</b></summary>
+<summary><b>As 31 ferramentas</b></summary>
 
 | Ferramenta | O que faz |
 | --- | --- |
@@ -176,7 +176,7 @@ Instalação silenciosa e passos manuais: [INSTALL.pt.md](INSTALL.pt.md).
 | `get_entity_details` | Detalhes completos de um cliente, fornecedor ou artigo com a ficha aberta no ERP |
 | `get_pending_items` | Pendentes por entidade ou de todas as entidades; aceita datas |
 | `query_account_balance` | Saldo de conta corrente de cliente ou fornecedor, com antiguidade |
-| `query_documents` | Procura documentos comerciais por tipo, entidade, data ou estado |
+| `query_documents` | Procura documentos de venda e de compra por tipo, entidade ou data |
 | `analyze_sales` | Vendas por cliente, artigo ou período; top-N e comparação, líquidas de notas de crédito e devoluções |
 | `check_stock` | Stock atual, mínimo e máximo de um artigo por armazém |
 | `render_document` | Cabeçalho e linhas de um documento comercial, num cartão interativo |
@@ -191,26 +191,27 @@ Instalação silenciosa e passos manuais: [INSTALL.pt.md](INSTALL.pt.md).
 | `get_article_price` | Preço e desconto sugeridos pelas regras de preço do ERP |
 | `create_entity` | Cria uma ficha de cliente ou fornecedor, gravada a partir do cartão de confirmação |
 | `create_sales_document` | Cria um documento de venda com os totais do ERP, gravado a partir do cartão |
-| `create_purchase_document` | Cria uma fatura ou encomenda de fornecedor, gravada a partir do cartão |
+| `create_purchase_document` | Cria uma fatura, encomenda, guia de receção ou nota de crédito de fornecedor, gravada a partir do cartão |
+| `received_invoice` · Pro | Lê e corrige uma fatura de fornecedor largada no chat (PDF, foto, e-mail ou XML): código QR, linhas, verificações, artigos |
 | `create_settlement` | Recibos, pagamentos a fornecedores, aprovações para pagamento e encontros de contas, a partir do cartão |
 | `create_account_document` | Notas de crédito e de débito de conta corrente, só com valores e IVA (a nota de crédito de um fornecedor), a partir do cartão |
 | `update_entity` | Altera campos de uma ficha de cliente ou fornecedor, gravada a partir do cartão |
 | `create_article` | Cria um artigo com unidade, código de IVA e preço; o código de IVA nunca é adivinhado |
-| `update_sales_series` | Prolonga ou reativa uma série de vendas que acabou (administradores e técnicos) |
+| `update_sales_series` | Cria uma série de vendas, ou prolonga e reativa uma que acabou (administradores e técnicos) |
 | `create_opportunity` | Cria uma oportunidade de venda no CRM para um cliente existente |
 | `draft_email` | Prepara um rascunho de e-mail que abre no seu cliente de e-mail; nada é enviado |
 | `use_skill` | Carrega uma skill: um fluxo escrito em Markdown, ver [docs/SKILLS.pt.md](docs/SKILLS.pt.md) |
 | `enrich_entity` | Preenche uma ficha a partir de registos públicos pelo NIF (VIES, NIF.pt), com diferenças campo a campo |
 | `web_search` | Pesquisa na web (Brave, Tavily, Exa, Serper ou SearXNG); resultados marcados como não confiáveis |
 
-Cada ferramenta desliga-se individualmente em Definições → Ferramentas; `ErpTools:Enabled` desliga a camada toda.
+Cada ferramenta desliga-se individualmente em Definições › Ferramentas; `ErpTools:Enabled` desliga a camada toda.
 
 </details>
 
 ## Limites
 
 - Não faz lançamentos de contabilidade, nem anula ou apaga documentos.
-- Ainda não lança faturas de fornecedor a partir de um PDF ou de uma foto: é o primeiro ponto do [roadmap](ROADMAP.pt.md).
+- Ler faturas de fornecedor a partir de um ficheiro precisa de uma [chave do AITOOL Pro](docs/LICENSING.pt.md): PDF, fotografia, e-mail, ZIP, documento do Office ou XML. Cada uma espera pelo seu clique. Escrever uma compra não precisa de chave.
 - Não corre sem supervisão: cada turno tem um limite de passos e cada escrita espera pelo seu clique.
 - Precisa de chamada de ferramentas: abaixo de cerca de 8B parâmetros a 4 bits, os modelos locais deixam de ser fiáveis.
 - A interface é em português (pt-PT); o assistente responde na língua em que escreve.
@@ -235,7 +236,10 @@ de segurança): <bruno@bolalabs.pt>. Parceiros e licenças de código: [COMMERCI
 ## Licença
 
 [Licença Community do AITOOL](LICENSE.pt): gratuita para qualquer uso, incluindo comercial, e para
-redistribuir o instalador sem alterações; não é código aberto. Os componentes de terceiros mantêm as
+redistribuir o instalador sem alterações; não é código aberto. Nas empresas que não usavam o AITOOL
+2.27.0 ou anterior, criar fichas e documentos é gratuito durante 90 dias, a contar de quando os começam,
+e depois precisa do AITOOL Pro. Ler faturas de fornecedor precisa sempre dele; perguntas, análises e preencher
+janelas do ERP continuam gratuitos ([o que inclui cada edição](docs/LICENSING.pt.md)). Os componentes de terceiros mantêm as
 suas licenças ([avisos](THIRD-PARTY-NOTICES.md), [distribuição](DISTRIBUTION.md)). PRIMAVERA e Cegid
 são marcas da Cegid; o AITOOL não é afiliado nem endossado pela Cegid
 ([marcas](TRADEMARKS.md), [marca](docs/brand/README.md)).
@@ -244,6 +248,6 @@ são marcas da Cegid; o AITOOL não é afiliado nem endossado pela Cegid
 
 <img src="docs/assets/bolalabs-logo.png" alt="Bola Labs" width="160">
 
-Feito pela **Bola Labs** para o Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
+Feito pela **Bola Labs**, em parceria com a **Elevating Solutions**, para o Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
 
 </div>

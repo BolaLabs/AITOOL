@@ -71,10 +71,11 @@ steps:
 - The unit tests in `tests/AITOOL.Tests` for the parts that need no ERP (the SQL guard's
   stripper, the write-confirmation token, the retry policy):
   `dotnet test tests\AITOOL.Tests\AITOOL.Tests.csproj`. They also run in CI.
-- The static guards in `scripts/checks/`. Four reflect over a compiled assembly to assert the
-  SQL guard shape and the audit matrix — two of them take a mandatory `-BuildOutput`. Three
-  run on the source tree instead, covering the `Lib/` closure, the EN/PT mirrors and version
-  coherence. Invocations are in the README of that folder, in the source repository.
+- The static guards in `scripts/checks/`. Five run against a compiled build and cover
+  the SQL guard, the write guards, the audit matrix, the permissions, the window automation and
+  the fast decisions; four of them take a mandatory `-BuildOutput`. Three run on the source
+  tree instead, covering the `Lib/` closure, the EN/PT mirrors and version coherence.
+  Invocations are in the README of that folder, in the source repository.
 - The scenarios in `scripts/e2e/golden-set.md` against a live ERP, for anything touching
   tools, ERP automation, streaming or cancellation.
 
@@ -161,8 +162,9 @@ Não há projetos de teste, e é deliberado: quase tudo o que interessa depende 
 correr. A verificação tem três passos:
 
 - Build limpo com 0 erros.
-- Os guards estáticos em `scripts/checks/`. Quatro refletem sobre uma assembly compilada (dois
-  exigem `-BuildOutput`); três correm sobre a árvore de código (closure de `Lib/`, espelhos
+- Os guards estáticos em `scripts/checks/`. Cinco correm sobre um build e cobrem a guarda de
+  SQL, as guardas de escrita, a matriz de auditoria, as permissões, a automação das janelas e as
+  decisões rápidas (quatro exigem `-BuildOutput`); três correm sobre a árvore de código (closure de `Lib/`, espelhos
   EN/PT, coerência de versões). As invocações estão no README dessa pasta, no repositório do
   código.
 - Os cenários de `scripts/e2e/golden-set.md` contra um ERP real, para tudo o que toque em

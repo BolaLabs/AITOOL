@@ -3,11 +3,15 @@
 [English](ROADMAP.md) | **Português**
 
 O AITOOL já responde a partir do PRIMAVERA, preenche as janelas e grava documentos, recibos e
-pagamentos a partir de um cartão em que carrega. A seguir, lê a papelada que chega: faturas de
-fornecedor a partir de uma foto ou de um PDF, lidas pelo QR da AT e por um modelo de visão e
-arquivadas no ERP, conferidas com o e-Fatura, e cobranças por MB WAY que voltam como recibos. Cada ponto só sai depois de funcionar num ERP
+pagamentos a partir de um cartão em que carrega. Com o AITOOL Pro também lê as faturas de fornecedor que larga no chat. A
+seguir, trata da pilha inteira, confere-a com o e-Fatura e transforma as cobranças por MB WAY em
+recibos. Cada ponto só sai depois de funcionar num ERP
 PRIMAVERA real, e nada aqui é uma data prometida: o [README](README.pt.md) descreve o que já
 existe, e o [CHANGELOG](CHANGELOG.md) o que cada versão acrescentou.
+
+Os pontos marcados **Pro** precisam de uma chave do AITOOL Pro ([COMMERCIAL.md](COMMERCIAL.md)).
+O que saiu até à 2.27.0 continua gratuito nas empresas que já usavam o AITOOL 2.27.0 ou anterior; nas
+outras, criar fichas e documentos é gratuito durante 90 dias, a contar de quando os começam ([ver](docs/LICENSING.pt.md)).
 
 | Estado | Significado |
 | --- | --- |
@@ -19,6 +23,7 @@ existe, e o [CHANGELOG](CHANGELOG.md) o que cada versão acrescentou.
 
 | Versão | O que trouxe |
 | --- | --- |
+| 2.28 | Faturas de fornecedor lidas de um PDF, uma foto, um e-mail ou uma fatura eletrónica, com uma caixa de entrada partilhada (Pro); permissões por utilizador; lições e guia do utilizador dentro do assistente; chaves do AITOOL Pro e os 90 dias grátis; o que se escreve no chat já não fica no disco |
 | 2.27 | Um resumo do dia no ecrã inicial; a origem dos dados em cada resposta, com os valores que não estão neles; tabelas guardadas em Excel; o valor vencido a fornecedores certo; um prazo para guardar as conversas, escolhido por cada utilizador |
 | 2.26 | Notas de crédito e devoluções, por linhas ou da fatura inteira, com origem e motivo; documentos de conta corrente sem artigos (NCF, NCC); séries novas a partir de um cartão; outra data e aviso de limite de crédito no cartão; menos uma ida ao modelo por documento de venda e funções do ERP abertas mais depressa |
 | 2.25 | Uma fatura nova abre num editor novo mesmo com uma gravada no ecrã; uma pergunta quando o nome de um artigo serve a vários; tipos de documento pela descrição; pedidos aprendidos guardados completos |
@@ -32,28 +37,21 @@ existe, e o [CHANGELOG](CHANGELOG.md) o que cada versão acrescentou.
 
 ## A seguir
 
-### Faturas de fornecedor a partir de uma foto ou de um PDF, arquivadas no ERP
+### As faturas de fornecedor de um mês, de uma vez · Pro
 
-Largue no chat o PDF, a digitalização ou a fotografia de uma fatura de fornecedor, ou as de um
-mês inteiro de uma vez. Em cada página encontram-se duas leituras:
+Com o AITOOL Pro o assistente já lê as faturas que larga no chat, uma por cartão, e guarda-as numa caixa de entrada que
+a equipa partilha. A seguir vem a pilha:
 
-- **O código QR da AT** que as faturas portuguesas trazem é a fonte de verdade do NIF do
-  emitente, do número, da data, do ATCUD e dos totais de IVA.
-- **Um modelo de visão** lê o resto da página como uma pessoa: o nome do fornecedor, cada linha
-  com a descrição, a quantidade, o preço unitário, o desconto e a taxa de IVA, o vencimento, a
-  referência de pagamento ou o IBAN, a encomenda a que se refere. Lê também faturas sem QR, do
-  estrangeiro ou fotografadas de lado. É o modelo multimodal do fornecedor de IA que já usa, ou
-  um modelo de visão local na sua rede, e nesse caso a fatura nunca sai dela.
+- **Documentos que chegam sozinhos**, de uma pasta ou de uma caixa de correio à sua escolha. São
+  lidos e conferidos antes de olhar para eles; nada é lançado sem o seu clique.
+- **A encomenda por trás da fatura.** As linhas comparadas com a encomenda ou a guia de entrada: o
+  que se pediu, o que chegou e o que foi cobrado.
+- **O que falta, pedido por si.** Um rascunho de e-mail ao fornecedor quando falta uma página, um
+  código QR legível ou um contribuinte válido.
 
-Depois o assistente associa cada linha a um artigo do ERP (pelo código do próprio fornecedor,
-pela descrição, pelo que já se comprou a esse fornecedor), confirma que as linhas somam os
-totais do QR ao cêntimo e avisa quando o fornecedor ainda não está no ERP ou quando o IBAN da
-fatura difere do da ficha. O documento de compra vem num cartão de confirmação com os totais do
-próprio ERP e o ficheiro original anexado no arquivo do ERP; a aprovação para pagamento e o
-pagamento são os cartões seguintes. Uma linha que não bate certo é mostrada, não adivinhada;
-nada é lançado sozinho.
+A aprovação para pagamento e o pagamento seguem da mesma lista, cada um com o seu cartão.
 
-### Compras e vendas conferidas com o e-Fatura
+### Compras e vendas conferidas com o e-Fatura · Pro
 
 *"Que compras estão no e-Fatura e não estão no ERP?"* O assistente lê o e-Fatura pelo serviço de
 consulta da própria AT e compara as faturas que os seus fornecedores comunicaram com os
@@ -63,7 +61,7 @@ faturas de outubro?"*, para as faturas que o ERP emitiu. O que faltar pode depoi
 leitor de faturas acima. Entra com um subutilizador da sua empresa, criado no Portal das
 Finanças só para consulta.
 
-### Cobranças por MB WAY e Multibanco, liquidadas em recibos
+### Cobranças por MB WAY e Multibanco, liquidadas em recibos · Pro
 
 *"Cobra os vencidos da SOFRIO por MB WAY."* Com a sua própria conta de um fornecedor de
 pagamentos (EasyPay, ifthenpay, SIBS ou Stripe), o assistente cria o pedido MB WAY ou a

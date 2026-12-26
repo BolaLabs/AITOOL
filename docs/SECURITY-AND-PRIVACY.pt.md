@@ -17,8 +17,14 @@ consoante a edição), na estação de trabalho do utilizador (.NET Framework 4.
 em `<SG100>\Config\<EV|LE|LP>\Extensions\AITOOL\` e registado na tabela de
 Extensibilidade do ERP (`PRIEMPRE..ExtensibilityConfiguration`).
 
+Os documentos de fornecedores são a exceção: quem os abre é o `AITOOL.Reader.exe`, um programa
+na mesma pasta que corre com os direitos do mesmo utilizador, não tem janela, não escuta em nenhuma porta
+e não escreve ficheiros. Um ficheiro danificado ou hostil pode deitar abaixo esse programa, não o ERP.
+Termina ao fim de cinco minutos parado, e com o ERP.
+
 Não existe componente de servidor. **Nenhum serviço da Bola Labs é contactado em
-runtime** — sem verificação de licença, sem endpoint de telemetria, sem verificação de
+runtime** — uma chave de licença premium é verificada no computador, sem rede
+([LICENSING.pt.md](LICENSING.pt.md)); sem endpoint de telemetria, sem verificação de
 atualizações. Desinstalar é apagar uma pasta e uma linha de Extensibilidade.
 
 ## 2. O que sai da máquina, e para quem
@@ -26,11 +32,13 @@ atualizações. Desinstalar é apagar uma pasta e uma linha de Extensibilidade.
 | Destino | O quê | Quando | Como impedir |
 | --- | --- | --- | --- |
 | O fornecedor de IA configurado por **si** | A conversa, o system prompt (que inclui o código da empresa e o utilizador), o código e o nome das fichas de cliente, fornecedor e artigo abertas no ERP com o título da janela ativa, e todos os resultados de ferramentas — nomes de clientes, números de contribuinte, saldos, valores de vendas, linhas de resultados SQL | Em cada turno | Configurar um endpoint local compatível com OpenAI; nada sai da máquina. Só o bloco das janelas abertas se desliga no cabeçalho do chat ("Partilhar as janelas abertas") |
+| O fornecedor escolhido em Definições › Documentos (por omissão, o da conversa) | As imagens das páginas e o texto de um documento de fornecedor largado no chat, quando o que se lê no próprio computador (código QR, texto do PDF, reconhecimento de texto do Windows) não chega. Com uma segunda opinião configurada, também o fornecedor desse modelo. O que foi lido pode acompanhar as perguntas seguintes ao fornecedor da conversa; de um documento que ficou no computador o assistente só sabe o id | Só depois de o utilizador carregar em "Ler este documento", ou em todos os documentos que chegam a esse passo se escolher "Enviar sem perguntar" | "Nunca enviar" em Definições › Documentos, ou um modelo de visão na sua rede. A autorização vale para o destino que o cartão indica: se as definições mudarem depois, volta a perguntar. Um endereço fora da rede só é aceite com https, e a chave de um servidor próprio só segue para esse servidor. Na OpenRouter ficam de fora os fornecedores que guardam ou treinam com os dados |
 | Fornecedor de pesquisa web (Tavily / Brave / Serper / Exa / SearXNG self-hosted) | Apenas o texto da consulta de pesquisa | Apenas quando o `web_search` corre | Desativar a ferramenta, ou deixar a chave por definir |
+| A pesquisa web do próprio fornecedor de IA (OpenRouter ou Anthropic) | Nada além da conversa que o fornecedor já recebe. É ele que decide, a partir dela, o que pesquisar, e entrega a consulta ao seu motor de pesquisa | **Apenas se um utilizador ligar "Pesquisa nativa do modelo" em Definições › Pesquisa web. Desligada por omissão**, e então só num turno cuja mensagem fala da web ou de algo que só a web tem: internet, web, Google, site, um endereço www, notícias, legislação, uma lei ou decreto, taxas de juro, Euribor, concorrentes. Nesse caso, todos os pedidos do turno podem pesquisar, e a OpenRouter cobra cada um. O assistente não pede confirmação antes | Deixar o interruptor desligado |
 | VIES e NIF.pt | Um número de contribuinte | Apenas quando o `enrich_entity` corre | Desativar a ferramenta |
 | Jev (TypeSafe AI, alojado nos Estados Unidos), diretamente ou através da OpenRouter | Títulos de janelas, nomes de menus, etiquetas de campos e colunas, legendas de botões e texto dos diálogos da janela do ERP que está a ser automatizada, mais o nome que o utilizador deu ao que pediu. Nunca os valores escritos nos campos, nunca dados das tabelas | **Apenas se um utilizador ligar "Decisões rápidas (Jev)" nas definições. Desligado por omissão**; o painel mostra um aviso de proteção de dados junto do interruptor | Deixar o interruptor desligado |
 | Sentry | Eventos de nível erro, sessões de release health e uma amostra de 10% de traces de desempenho, sanitizados; sem conteúdo do chat | **Apenas se um operador configurar um DSN. Nenhum DSN é distribuído.** | Deixar `Sentry:Dsn` vazio (a predefinição) |
-| Quem receber o pacote de apoio enviado pelo utilizador | Um .zip com o relatório da instalação, os registos locais dos últimos 7 dias, as preferências do utilizador sem credenciais e os últimos relatórios do instalador; chaves, palavras-passe, connection strings e caminhos `C:\Users\<nome>` são redigidos. Os registos podem ainda mostrar clientes, artigos ou tabelas consultados pelas ferramentas | Apenas quando um utilizador carrega em **Exportar pacote de apoio** (Definições → Avançado → Diagnóstico) e envia o ficheiro | Não o exportar, ou revê-lo antes de enviar |
+| Quem receber o pacote de apoio enviado pelo utilizador | Um .zip com o relatório da instalação, os registos locais dos últimos 7 dias, as preferências do utilizador sem credenciais e os últimos relatórios do instalador; chaves, palavras-passe, connection strings e caminhos `C:\Users\<nome>` são redigidos. Os registos podem ainda mostrar clientes, artigos ou tabelas consultados pelas ferramentas | Apenas quando um utilizador carrega em **Exportar pacote de apoio** (Definições › Avançado › Diagnóstico) e envia o ficheiro | Não o exportar, ou revê-lo antes de enviar |
 | Bola Labs | Nada, nunca | — | — |
 
 O que chega ao fornecedor é o que o assistente obteve para responder àquela pergunta —
@@ -45,9 +53,9 @@ próprio fornecedor oferecer.
   nos respetivos editores, listar e preencher campos e células de grelha em janelas
   abertas — incluindo os editores clássicos VB6, via UI Automation.
 - **Escrever**: criar e atualizar fichas de cliente/fornecedor, criar artigos, documentos
-  de venda e de compra, recibos, pagamentos a fornecedores, aprovações para pagamento (APR) e
-  encontros de contas, criar oportunidades de venda no CRM e, só para administradores e
-  técnicos, prolongar ou reativar uma série de vendas — cada uma delas dependente do cartão de
+  de venda e de compra, documentos de conta corrente sem artigos, recibos, pagamentos a
+  fornecedores, aprovações para pagamento (APR) e encontros de contas, criar oportunidades de venda no CRM e, só para administradores e
+  técnicos, criar, prolongar ou reativar uma série de vendas — cada uma delas dependente do cartão de
   confirmação descrito na secção 4. Os rascunhos de e-mail são entregues ao cliente de
   correio predefinido para revisão e nunca enviados pelo addon.
 - **Gerar** o PDF do mapa oficial Crystal de um documento e abri-lo.
@@ -70,7 +78,9 @@ ao fim de 500 linhas) e não é coberto por nenhum script. Toda a escrita no ERP
 token de uso único que a aplicação emite ao desenhar o cartão de confirmação, detalhada mais abaixo.
 Os botões de commit e de destruição na automação de janelas (gravar, guardar, anular, apagar,
 eliminar, remover, confirmar) passam pelo mesmo portão — avaliado sobre o
-botão que o ERP resolveu, e não sobre a legenda pedida, porque a resolução é por substring.
+botão que o ERP resolveu, e não sobre a legenda pedida, porque a resolução é por substring. O
+cartão diz a janela, o documento que ela mostra e o botão; o clique vai para esses três, ou é
+recusado se algum mudou entretanto.
 Dentro de um diálogo modal passam recusas e diálogos de um só botão, e também Confirmar e OK
 nos diálogos que só completam uma linha do editor ainda por gravar (a grelha de variantes,
 "Fórmula", "Números de Série"). Qualquer outra resposta passa pelo mesmo cartão enquanto o chat
@@ -140,7 +150,8 @@ definida, e tem de ser introduzida de novo.
 
 As chaves nunca são escritas em `appsettings`, nunca são registadas em log, e nunca são
 enviadas para lado nenhum exceto o fornecedor. A UI de definições mostra uma máscara,
-nunca o valor.
+nunca o valor. Esvaziar o campo, ou **Apagar** ao lado da chave, apaga-a do ficheiro; não
+fica nenhuma cópia.
 
 Existem fallbacks por variável de ambiente para instalações não assistidas:
 `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`, `LMSTUDIO_API_KEY`.
@@ -151,7 +162,7 @@ sessão.
 
 ## 6. O que fica guardado na sua base de dados
 
-Cinco tabelas são criadas **automaticamente, na base de dados de empresa do ERP**
+Nove tabelas são criadas **automaticamente, na base de dados de empresa do ERP**
 (`PRI<CodEmp>`) na primeira utilização. Não há base de dados separada nem passo de
 migração.
 
@@ -162,6 +173,10 @@ migração.
 | `AI_AuditLog` | Timestamp, utilizador, empresa, ferramenta, resumo, flag de sucesso, e os argumentos serializados da ferramenta com os valores de key/token/secret/password ocultados, truncados a 2000 caracteres |
 | `AI_AutomationKnowledge` | O que a automação das janelas aprendeu, partilhado pelos postos: o texto do pedido, a janela, a etiqueta e o nome do controlo do campo, coluna ou funcionalidade do ERP que ele quis dizer, as etiquetas que um utilizador rejeitou, um contador de utilizações, a data e o utilizador que alterou por último. Só nomes e etiquetas, nunca os valores escritos |
 | `AI_Recipes` | Os modelos de pedido aprendidos, partilhados pelos postos: o texto com marcadores no lugar dos valores, os passos a executar, um contador de utilizações, a data e o utilizador que alterou por último |
+| `AI_InboxFiles` | Os documentos de fornecedor que as pessoas anexam: o ficheiro original, uma vez, e o que se encontrou nas páginas (texto e códigos QR), comprimido |
+| `AI_Inbox` | Uma linha por documento desses ficheiros: fornecedor, número, datas, total, estado, o que foi lido e confirmado, uma imagem pequena da página, quem o trouxe, quem o alterou e quem o tem aberto |
+| `AI_Permissions` | O que cada utilizador, perfil ou todos podem fazer com o assistente, quem o escolheu e quando |
+| `AI_Licence` | Uma linha: se a empresa já usava o AITOOL 2.27.0 ou anterior, e quando começaram os 90 dias dela e que utilizador do ERP os começou |
 
 **Por omissão nada expira.** Cada utilizador pode escolher durante quanto tempo guarda as suas
 conversas (Definições › Avançado › Histórico: 30 dias, 3 meses, 6 meses ou 1 ano, a contar
@@ -175,6 +190,20 @@ registo de auditoria, agende um delete contra as três primeiras
 tabelas. A `AI_AutomationKnowledge` e a `AI_Recipes` não guardam dados
 pessoais além do código do utilizador que alterou a linha por último.
 
+O navegador embutido (Microsoft Edge WebView2) não guarda nada do que se escreve no assistente. Até à
+2.27.0 guardava os valores escritos, mensagens incluídas, em texto simples nos seus ficheiros, em
+`%LocalAppData%\Cegid\Extensions\AITOOL\WebView2\`, e apagar a conversa não os removia. As versões
+seguintes desligam isso e apagam o que lá está quando o assistente abre, na edição que está aberta.
+
+A caixa de entrada (`AI_InboxFiles`, `AI_Inbox`) é a exceção ao "nada expira". Um documento
+retirado da lista é apagado, com o ficheiro, ao fim de 30 dias. Um documento lançado é apagado ao
+fim de 90 dias, e só quando o ERP guardou o original em anexo. O que está por tratar fica até alguém
+tratar dele. Quem usa o assistente nessa empresa vê a lista, quaisquer que sejam as suas permissões
+de compras no ERP; gravar continua a depender das permissões do ERP. O assistente só sabe o que diz
+um documento quando esse mesmo utilizador o enviou a um modelo, ou quando o modelo da conversa está
+na sua rede. Desligue-a em Definições › Documentos num posto, e os documentos lá anexados não ficam
+guardados.
+
 Permissões necessárias: as que a ligação do ERP já tem, mais `CREATE TABLE` na base de dados
 e `ALTER` no esquema `dbo` na primeira execução do addon.
 
@@ -183,7 +212,11 @@ Se o seu login não puder criar tabelas — e muitos não podem — execute o
 daí o addon não precisa de nenhum direito de DDL: `SELECT, INSERT, UPDATE, DELETE` em
 `AI_ChatSessions` e `AI_ChatMessages`, `SELECT, INSERT` em `AI_AuditLog`, que nunca é
 atualizado nem apagado, e `SELECT, INSERT, UPDATE` em `AI_AutomationKnowledge` e `SELECT, INSERT, UPDATE, DELETE` em
-`AI_Recipes`. Sem estas duas tabelas nada falha: cada posto fica com o que aprendeu só para si.
+`AI_Recipes`. A caixa de entrada precisa de `SELECT, INSERT, UPDATE, DELETE` em `AI_Inbox` e de
+`SELECT, INSERT, DELETE` em `AI_InboxFiles`. Sem estas quatro tabelas nada falha: cada posto fica
+com o que aprendeu só para si, e um documento existe enquanto a conversa está aberta.
+A `AI_Permissions` precisa de `SELECT`, e de `INSERT, UPDATE, DELETE` para um supervisor a mudar. Sem
+a tabela nada fica restringido. A `AI_Licence` precisa de `SELECT, INSERT, UPDATE`; sem ela nada se fecha.
 
 **Uma gravação é recusada quando o registo de auditoria está inacessível.** Criar ou alterar
 um registo no ERP a partir do cartão de confirmação verifica primeiro que consegue escrever no
@@ -195,9 +228,9 @@ bloqueasse as tabelas deixava a escrita passar e ficavam dois avisos num ficheir
 ### O que o trilho de auditoria cobre
 
 **Coberto**: commits através do modelo de objetos (criar/atualizar entidade, criar artigo,
-criar documento de venda, criar documento de compra, recibos, pagamentos, aprovações para
-pagamento e encontros de contas através de `create_settlement`, criar oportunidade de venda,
-alterar série de vendas), commits recusados, falhas, e as
+criar documento de venda, criar documento de compra, criar documento de conta corrente,
+recibos, pagamentos, aprovações para pagamento e encontros de contas através de `create_settlement`, criar oportunidade de venda,
+criar ou alterar série de vendas), commits recusados, falhas, e as
 ações de janela que alteram estado (escrita em campo, um ou vários; escrita em grelha, uma
 célula ou uma linha; clique em botão, fecho de janela, fecho de todas as janelas, e as
 respetivas recusas).
@@ -228,6 +261,21 @@ base de dados**: as linhas vivem na base de dados de empresa e quem lá chegar c
 SQL lê-as todas, seja qual for o perfil que tenha no ERP. O e-mail registado do utilizador é
 lido mas nunca colocado no system prompt.
 
+### O que cada utilizador pode fazer
+
+Em Definições › Permissões um supervisor permite ou bloqueia, para todos, para um perfil do ERP ou
+para um utilizador, o que o assistente grava, preenche, abre, consulta, exporta e envia para a
+internet. A verificação é feita em C# antes de cada ferramenta, ação da página e página enviada,
+nunca pelo prompt: uma ferramenta bloqueada não é oferecida ao modelo, uma chamada a ela é recusada,
+e a recusa fica em `AI_AuditLog`, tal como cada mudança de permissão. Uma gravação volta a ler a
+permissão quando o utilizador a confirma. Se a tabela existir e não puder ser lida, param as
+gravações, o preenchimento de janelas e as páginas para a internet, e no resto valem as últimas
+permissões lidas nesse computador; se nenhuma foi lida, fica tudo bloqueado. Se só não se puderem
+ler os perfis do utilizador, vale para ele um bloqueio de todos ou de qualquer perfil. Tal como o
+âmbito acima, é um controlo de aplicação: quem puder escrever na base de dados da empresa pode mudar
+as linhas. Não limita o que o utilizador faz diretamente no ERP, nem os registos que uma consulta
+devolve.
+
 ## 7. Logs locais
 
 `%LocalAppData%\Cegid\Extensions\AITOOL\Logs\`, rotação diária, retenção de 7 dias, nunca
@@ -239,7 +287,7 @@ A mesma pasta guarda o `automation-memory.json`: o que a automação das janelas
 em JSON legível, com uma cópia de segurança da versão anterior ao lado. Regista que campo,
 coluna de grelha ou funcionalidade do ERP um pedido acabou por querer dizer ("plafond" é
 "Limite" na ficha de cliente) e quais o utilizador rejeitou. Só nomes e etiquetas; os
-valores escritos nunca lá ficam. Pode ser lido, editado ou apagado. Definições → Decisões rápidas → **Esquecer o que
+valores escritos nunca lá ficam. Pode ser lido, editado ou apagado. Definições › Decisões rápidas › **Esquecer o que
 aprendeu** esvazia-o nesse posto e, pela tabela partilhada, nos outros; isso é recusado a quem não for
 administrador, superadministrador ou técnico no ERP.
 
@@ -280,10 +328,10 @@ que nunca toca na rede.
       cartão de confirmação que alguém tem de carregar)
 - [ ] Decidir se o `run_query` fica ativo, e se o addon deve apontar para um login SQL só
       de leitura
-- [ ] Aceitar que cinco tabelas são criadas na base de dados de empresa, e decidir durante
+- [ ] Aceitar que nove tabelas são criadas na base de dados de empresa, e decidir durante
       quanto tempo se guardam as conversas (predefinição: sempre; a auditoria nunca expira)
 - [ ] Decidir o DSN do Sentry (predefinição: nenhum)
 - [ ] Conhecer o caminho de remoção: apagar a pasta, remover a linha de Extensibilidade;
-      as cinco tabelas sobrevivem por design
+      as nove tabelas sobrevivem por design
 - [ ] Notar que o instalador ainda não é assinado (code signing) — o SmartScreen vai
       avisar, e o SHA256 publicado com cada release é a forma de verificar o download

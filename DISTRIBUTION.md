@@ -13,6 +13,7 @@ PRIMAVERA v10 (SG100) environment. The host provides the PRIMAVERA SDK at runtim
 What you ship (the build output for `AITOOL`):
 
 - `AITOOL.dll` (your code + embedded chat UI + embedded OSS deps).
+- `AITOOL.Reader.exe` and its `.config`: the program AITOOL starts to open received documents.
 - `ReportEngine.dll`, which is excluded from the Costura bundle and always ships loose.
 - The loose, Costura-excluded dependencies that sit next to it: `AITOOL.Core.dll`, `Shared.Config.dll`, `OpenAI.dll`,
   `FluentResults.dll`, `NLog.dll`, `Dapper.dll`, `System.Data.SqlClient.dll`,

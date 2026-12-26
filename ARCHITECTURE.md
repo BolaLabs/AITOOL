@@ -12,6 +12,7 @@ This repository hosts a WinForms extension for ERP PRIMAVERA v10 targeting .NET 
   - `/UI` - User interface (Forms, Dialogs, Resources, Views, Messaging, Services)
   - `/Infrastructure` - DI (ServiceProviderFactory, ServiceConfigurator)
 - **AITOOL.Core** (class library): what the assistant knows without the ERP, the UI or a provider: tool names, kinds and the `[Tool]` attribute, the retry policy and the recipe and automation-knowledge store contracts. It references no Primavera, DevExpress or WinForms assembly (a unit test checks), so the standalone assistant can build on it
+- **AITOOL.Reader** (console program, no window): opens the documents of suppliers outside the ERP process. It has no code of its own: it loads the AITOOL.dll it is given and runs `Invoices/ReaderHost`; `Invoices/ReaderProcess` is the side of the ERP
 - **Shared.Config** (class library): TelemetryService (NLog backend), TelemetryInitializer (Sentry), UnifiedConfig, ConfigurationService, ProviderPresets, ModelCapabilities
 - **OpenAI.SDK** (class library): Standalone Betalgo OpenAI client (no dependency on AITOOL)
 - **ReportEngine** (class library): Crystal Reports wrapper behind the official document PDFs
@@ -109,8 +110,18 @@ output, confirmed write) and its recipe, batch and on-demand flags; `ToolCatalog
 by name, so the confirmation card, the audit, the retry policy, recipes and tool scope
 decide by kind instead of by lists of names.
 
-Six projects make up the solution: **AITOOL** (the addon), **AITOOL.Core** (tool metadata,
-retry policy and store contracts, with no ERP or UI reference), **OpenAI.SDK** (vendored
+Received invoices are a module of their own. `Core/Invoices` holds the engine (the QR code of the
+tax authority, the schema a vision model answers in, the checks, the posting lines) with no ERP
+and no UI; `Invoices/` holds the addon side (pages, the model call, the ERP lookups, the drafts
+and the bridge to the chat page). It ends in the same purchase preview, card and single-use token
+as any other write. Every draft is also kept in the company's database (`InvoiceInbox` over
+`AI_InboxFiles` and `AI_Inbox`), and that is the shared inbox: one row per document, held by one
+person at a time through a ticket, so the work survives the ERP closing and moves between
+colleagues.
+
+Seven projects make up the solution: **AITOOL** (the addon), **AITOOL.Core** (tool metadata,
+retry policy and store contracts, with no ERP or UI reference), **AITOOL.Reader** (opens
+received documents in a process of its own), **OpenAI.SDK** (vendored
 Betalgo-based client — streaming and tool calling, no dependency on AITOOL),
 **Shared.Config** (unified configuration + telemetry), **ReportEngine** (Crystal Reports
 wrapper used for the official document PDFs) and **Installer** (drives the Inno Setup
@@ -160,6 +171,7 @@ Este repositório contém uma extensão WinForms para o ERP PRIMAVERA v10 direci
   - `/UI` - Interface de utilizador (Forms, Dialogs, Resources, Views, Messaging, Services)
   - `/Infrastructure` - DI (ServiceProviderFactory, ServiceConfigurator)
 - **AITOOL.Core** (biblioteca): o que o assistente sabe sem o ERP, a UI ou um fornecedor: nomes, naturezas e o atributo `[Tool]` das tools, a política de repetição e os contratos dos repositórios de receitas e de conhecimento da automação. Não referencia Primavera, DevExpress nem WinForms (um teste unitário confirma), para que o assistente standalone possa assentar nele
+- **AITOOL.Reader** (programa de consola, sem janela): abre os documentos de fornecedores fora do processo do ERP. Não tem código próprio: carrega o AITOOL.dll que lhe é indicado e corre `Invoices/ReaderHost`; `Invoices/ReaderProcess` é o lado do ERP
 - **Shared.Config** (biblioteca): TelemetryService (NLog), TelemetryInitializer (Sentry), UnifiedConfig, ConfigurationService, ProviderPresets, ModelCapabilities
 - **OpenAI.SDK** (biblioteca): Cliente Betalgo OpenAI standalone (sem dependência do AITOOL)
 - **ReportEngine** (biblioteca): Wrapper de Crystal Reports por trás dos PDFs oficiais
@@ -257,8 +269,18 @@ janela, passos, saída, escrita confirmada) e as marcas de receita, lote e envio
 `ToolCatalog` serve-as pelo nome, e o cartão de confirmação, a auditoria, a política de
 repetição, as receitas e o `ToolScope` decidem pela natureza e não por listas de nomes.
 
-Seis projetos compõem a solução: **AITOOL** (o addon), **AITOOL.Core** (metadados das tools,
+As faturas recebidas são um módulo à parte. `Core/Invoices` tem o motor (o código QR da AT, o
+esquema em que o modelo de visão responde, as verificações, as linhas a lançar), sem ERP nem UI;
+`Invoices/` tem o lado do addon (páginas, chamada ao modelo, consultas ao ERP, rascunhos e a ponte
+para a página do chat). Acaba na mesma pré-visualização de compra, cartão e token de uso único que
+qualquer outra escrita. Cada rascunho fica também na base de dados da empresa (`InvoiceInbox` sobre
+`AI_InboxFiles` e `AI_Inbox`), e é isso a caixa de entrada partilhada: uma linha por documento, de
+uma pessoa de cada vez através de um bilhete, para o trabalho continuar depois de fechar o ERP e
+passar entre colegas.
+
+Sete projetos compõem a solução: **AITOOL** (o addon), **AITOOL.Core** (metadados das tools,
 política de repetição e contratos dos repositórios, sem referências ao ERP nem à UI),
+**AITOOL.Reader** (abre os documentos recebidos num processo próprio),
 **OpenAI.SDK** (cliente vendored
 baseado no Betalgo — streaming e tool calling, sem dependência do AITOOL), **Shared.Config**
 (configuração unificada + telemetria), **ReportEngine** (wrapper de Crystal Reports usado

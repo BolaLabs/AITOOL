@@ -14,13 +14,13 @@ Versão inglesa: [SKILLS.md](SKILLS.md).
 |---|---|---|
 | `<ERP>\Config\<ED>\Extensions\AITOOL\Skills\<nome>\SKILL.md` (`ED` = `EV`, `LE` ou `LP`) | O próprio addon | As skills que vêm com cada versão (`incluída` no `/skills`); substituídas em cada atualização, por isso não edite aqui |
 | `%ProgramData%\AITOOL\Skills\<nome>\SKILL.md` | Toda a gente nesta máquina (e, em cliente-servidor, cada posto que a partilhe) | Criada vazia pelo instalador, que repõe a ACL em cada instalação para que só o SYSTEM e os administradores escrevam; uma atualização nunca toca no que lá estiver |
-| `%LocalAppData%\Cegid\Extensions\AITOOL\Skills\<nome>\SKILL.md` | Só você | Definições → Skills → "Nova skill" cria aqui uma a partir do modelo e abre-a; "Abrir a minha pasta" abre a pasta |
+| `%LocalAppData%\Cegid\Extensions\AITOOL\Skills\<nome>\SKILL.md` | Só você | Definições › Skills › "Nova skill" cria aqui uma a partir do modelo e abre-a; "Abrir a minha pasta" abre a pasta |
 
 Uma skill partilhada com o mesmo nome de uma incluída substitui-a, e uma skill na sua pasta
 substitui ambas. Uma pasta ou `name` a começar por `_` é um modelo: aparece na lista, nunca
 é oferecida ao assistente. As skills que desligar ficam registadas em
 `%LocalAppData%\Cegid\Extensions\AITOOL\skills-disabled.json` — um ficheiro por
-utilizador, pelo que desligar uma skill partilhada só o afeta a si. Definições → Skills mostra
+utilizador, pelo que desligar uma skill partilhada só o afeta a si. Definições › Skills mostra
 quantas skills foram encontradas e, para cada uma, uma etiqueta Incluída / Partilhada / Minha, a
 descrição, as frases que a ativam, o interruptor e um botão "Editar SKILL.md" ("Ver
 SKILL.md" nas incluídas, que cada atualização substitui, e nas partilhadas se não for
@@ -61,10 +61,10 @@ Chaves do cabeçalho:
 - `description` (obrigatório): uma frase; o assistente lê-a para decidir se a skill se aplica.
 - `triggers`: palavras que costumam aparecer no pedido, separadas por vírgulas.
 - `tools`: ferramentas que a skill conta usar, separadas por vírgulas. A lista orienta o
-  assistente; não o restringe. O que o assistente pode chamar decide-se em Definições →
+  assistente; não o restringe. O que o assistente pode chamar decide-se em Definições ›
   Ferramentas, e
   uma ferramenta desligada lá continua desligada diga a skill o que disser.
-- `version`, `author`: texto livre, mostrado em Definições → Skills.
+- `version`, `author`: texto livre, mostrado em Definições › Skills.
 
 O corpo é Markdown livre. Mantenha as instruções abaixo de 12 000 caracteres (o cabeçalho
 não conta); um corpo maior é listado com um problema e nunca é usado. Escreva-o como escreveria para um colega novo: o que

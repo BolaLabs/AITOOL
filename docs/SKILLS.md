@@ -14,13 +14,13 @@ Portuguese version: [SKILLS.pt.md](SKILLS.pt.md).
 |---|---|---|
 | `<ERP>\Config\<ED>\Extensions\AITOOL\Skills\<name>\SKILL.md` (`ED` = `EV`, `LE` or `LP`) | The addon itself | The skills that ship with each version (`incluída` in `/skills`); replaced on every update, so do not edit here |
 | `%ProgramData%\AITOOL\Skills\<name>\SKILL.md` | Everyone on this machine (and, in client-server setups, every workstation that shares it) | Created empty by the installer, which resets its ACL on every run so that only SYSTEM and administrators can write; an update never touches what is in it |
-| `%LocalAppData%\Cegid\Extensions\AITOOL\Skills\<name>\SKILL.md` | You | Definições (Settings) → Skills → "Nova skill" creates one here from the template and opens it; "Abrir a minha pasta" opens the folder |
+| `%LocalAppData%\Cegid\Extensions\AITOOL\Skills\<name>\SKILL.md` | You | Definições (Settings) › Skills › "Nova skill" creates one here from the template and opens it; "Abrir a minha pasta" opens the folder |
 
 A shared skill with the same name as a shipped one replaces it, and a skill in your folder
 replaces both. A folder or `name` starting with `_` is a template: listed, never offered to
 the assistant. Skills you switch off are remembered in
 `%LocalAppData%\Cegid\Extensions\AITOOL\skills-disabled.json` — a per-user file, so
-switching off a shared skill affects only you. Definições → Skills lists how many skills were
+switching off a shared skill affects only you. Definições › Skills lists how many skills were
 found and, for each one, an Incluída / Partilhada / Minha pill, the description, the phrases
 that trigger it, the switch and an "Editar SKILL.md" button ("Ver SKILL.md" for shipped
 skills, which every update replaces, and for shared ones unless you are a supervisor). A
@@ -61,10 +61,10 @@ Header keys:
 - `description` (required): one sentence; the assistant reads it to decide whether the skill applies.
 - `triggers`: words that usually appear in the request, comma-separated.
 - `tools`: the tools the skill expects to use, comma-separated. The list guides the
-  assistant; it does not restrict it. What the assistant may call is decided in Definições →
+  assistant; it does not restrict it. What the assistant may call is decided in Definições ›
   Ferramentas, and
   a tool switched off there stays off whatever the skill says.
-- `version`, `author`: free text, shown in Definições → Skills.
+- `version`, `author`: free text, shown in Definições › Skills.
 
 The body is free Markdown. Keep the instructions under 12 000 characters (the header does not
 count); a longer body is listed with a problem and never used. Write it the way you would brief a new colleague: what to ask first,
