@@ -56,9 +56,9 @@ foi gravado fica como está.
 ## A chave
 
 Uma chave é uma linha que começa por `ait_lic_`. Chega por e-mail depois da compra e fica
-também na sua conta no portal de quem a vendeu. O AITOOL é um produto da Bola Labs e da Elevating
-Solutions, em parceria. É a Elevating Solutions que vende e fatura os planos premium, e por isso é
-ela que assina a chave, que contém:
+também na sua conta no portal de quem a vendeu. O AITOOL Pro é vendido e faturado por um parceiro
+comercial, o vendedor autorizado, identificado na proposta e na fatura. É ele que emite a chave, que
+contém:
 
 | Campo | Significado |
 | --- | --- |

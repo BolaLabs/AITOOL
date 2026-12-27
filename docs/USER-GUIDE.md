@@ -31,7 +31,8 @@ If you got an error message, start with [section 15](#15-troubleshooting).
 
 ## 1. Open it
 
-The ERP ribbon has a **BOLA LABS** tab (**ELEVATING SOLUTIONS** in a copy from Elevating Solutions) with an **Assistente de IA** button. The chat opens docked at
+The ERP ribbon has a tab with the name of whoever supplied the copy (**BOLA LABS**, for example) and, in it,
+the **Assistente de IA** button. The chat opens docked at
 the right of the ERP. The **Destacar janela** button, at the top of the chat, pops it out into its own
 window; the same button docks it again (`Ctrl+Shift+O`).
 

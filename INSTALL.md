@@ -75,8 +75,8 @@ For IT departments: `/VERYSILENT /INSTANCES=ALL /EDITIONS=ALL /SQLSERVER=SRV
 `/VERYSILENT /DIR="<SG100>\Config\LE\Extensions\AITOOL"` for one exact folder. In silent
 mode the pre-flight check runs too and aborts with the list of blocking items.
 
-Then start the PRIMAVERA client. AITOOL appears on the ribbon, in the **BOLA LABS** tab
-(**ELEVATING SOLUTIONS** in a copy from Elevating Solutions).
+Then start the PRIMAVERA client. AITOOL appears on the ribbon, in the tab with the
+name of whoever supplied your copy (**BOLA LABS**, for example).
 
 ### Manual copy, as an alternative
 
@@ -99,8 +99,8 @@ Useful when the setup cannot run — an unusual topology, or a policy against in
    get the assistant.
 3. Register the extension by hand in the ERP's Extensibility screen — the step the setup
    otherwise does for you.
-4. Start the PRIMAVERA client. AITOOL appears on the ribbon, in the **BOLA LABS** tab
-   (**ELEVATING SOLUTIONS** in a copy from Elevating Solutions).
+4. Start the PRIMAVERA client. AITOOL appears on the ribbon, in the tab with the
+   name of whoever supplied your copy (**BOLA LABS**, for example).
 
 ## First run — configure a provider
 
@@ -137,7 +137,7 @@ the registered file and refuses an extension whose file changed.
 Close the PRIMAVERA client and uninstall AITOOL from Windows **Apps** (Settings → Apps →
 Installed apps). It removes the files from every folder it recorded at install time, takes
 the AITOOL line out of the ERP's Extensibility configuration, and deletes its
-`HKLM\SOFTWARE\Bola Labs\AITOOL` key with the `InstallDirs` list.
+`HKLM\SOFTWARE\AITOOL` key with the `InstallDirs` list.
 
 Two folders are left in place on purpose:
 `%LocalAppData%\Cegid\Extensions\AITOOL` (your settings, the encrypted `secrets.dat` and the

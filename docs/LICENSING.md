@@ -56,9 +56,9 @@ saved stays as it is.
 ## The key
 
 A key is one line that starts with `ait_lic_`. It arrives by e-mail after the purchase and is
-also kept in your account on the seller's portal. AITOOL is a product of Bola Labs and Elevating
-Solutions, in partnership. Elevating Solutions sells and invoices the premium plans, so it is the
-one that signs the key, which holds:
+also kept in your account on the seller's portal. AITOOL Pro is sold and invoiced by a commercial
+partner, the authorised reseller, named in the proposal and in the invoice. The reseller issues the
+key, which holds:
 
 | Field | Meaning |
 | --- | --- |

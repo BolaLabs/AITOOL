@@ -250,6 +250,6 @@ são marcas da Cegid; o AITOOL não é afiliado nem endossado pela Cegid
 
 <img src="docs/assets/bolalabs-logo.png" alt="Bola Labs" width="160">
 
-Feito pela **Bola Labs**, em parceria com a **Elevating Solutions**, para o Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
+**Bola Labs** · O AITOOL é desenvolvido e disponibilizado em parceria estratégica, para o Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
 
 </div>

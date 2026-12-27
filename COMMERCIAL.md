@@ -35,8 +35,9 @@ without a network connection. [docs/LICENSING.md](docs/LICENSING.md) explains wh
 holds and how to activate it. The cost of the AI model is never included: it is billed by
 the provider you choose, or zero with a local model.
 
-AITOOL is a product of Bola Labs and Elevating Solutions, in partnership. Elevating Solutions sells
-and invoices the premium plans. Prices are on request.
+AITOOL is developed and made available in strategic partnership. The premium plans are sold and
+invoiced by a commercial partner, the authorised reseller, named in the proposal and in the invoice.
+Prices are on request.
 
 ## When to talk to us
 

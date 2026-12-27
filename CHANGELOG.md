@@ -8,6 +8,32 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.29.1] - 2026-12-27
+
+### Highlights
+
+- Your copy of AITOOL says who supplied it, and where to ask for help, in every place you look: the ribbon tab,
+  "Portal", the key request in Definições › Licença, the guide, the setup and the licence it shows. Update as usual;
+  your settings, your key and your conversations stay as they are.
+- The time shown for a group of ERP steps is right again: it counted the same seconds twice.
+
+### Changed
+
+- Who supplies the copy comes with the copy itself and is no longer a setting. Configuration files from earlier
+  versions keep working and need no change.
+- The manual inside Aprender names the ribbon tab you have in your ERP.
+- The name, the copyright and the support address in the file properties, in the setup and in Windows Apps are
+  the ones of whoever supplied the copy.
+- The setup keeps its installation record in `HKLM\SOFTWARE\AITOOL`, and moves the one of an earlier version there
+  when you update. Only matters if a script of yours reads it.
+- The licence (now version 1.3) says the AITOOL Pro key is issued by the authorised reseller, named in the proposal
+  and in the invoice. What you may and may not do, the 90 days and AITOOL Pro are the same.
+
+### Fixed
+
+- In the line that sums up the steps of an answer ("5 passos no ERP · 3,5 s"), the time of a group of ERP steps was
+  added to the time of the steps inside it, so it could show almost double.
+
 ## [2.29.0] - 2026-12-27
 
 ### Highlights
@@ -281,8 +307,7 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 - `/ajuda` (or `F1`) is shorter and in groups: what to ask, commands and shortcuts. Its examples work
   in any company, where the old ones used a customer code that did not exist ("CLI001"), and it points
   to `/tutorial` and to the manual.
-- AITOOL can now also come from Elevating Solutions. In that copy the ribbon tab is
-  "ELEVATING SOLUTIONS" and "Portal" opens their site. The assistant is the same.
+- The ribbon tab carries the name of whoever supplied your copy, and "Portal" opens their site.
 - The foot of Definições says who supplies your copy, next to the version, and how the company stands:
   "AITOOL Community." or "Licença ativa.".
 - The diagnostics report and the support package name who supplies the copy and where to ask for help.

@@ -1,5 +1,5 @@
 Licença Community do AITOOL
-Versão 1.2, dezembro de 2026
+Versão 1.3, dezembro de 2026
 
 Copyright (c) 2025-2026 Bruno Marques - Bola Labs. Todos os direitos reservados.
 
@@ -61,11 +61,11 @@ open source.
 
    As funcionalidades premium (AITOOL Pro e os planos descritos em
    COMMERCIAL.md) estão identificadas como tal e só funcionam com uma chave de
-   licença emitida pela Elevating Solutions para a empresa que as usa. A chave é
-   verificada no seu computador, sem ligação à rede; o que contém está descrito
-   em docs/LICENSING.pt.md. Sem chave, o Software funciona como a edição
-   Community. Contornar a verificação da chave é uma modificação nos termos da
-   cláusula 2a.
+   licença emitida pelo vendedor autorizado, identificado na proposta e na
+   fatura, para a empresa que as usa. A chave é verificada no seu computador, sem
+   ligação à rede; o que contém está descrito em docs/LICENSING.pt.md. Sem chave,
+   o Software funciona como a edição Community. Contornar a verificação da chave é
+   uma modificação nos termos da cláusula 2a.
 
 4. Componentes de terceiros
 

@@ -1,7 +1,7 @@
 ﻿# Instalador AITOOL (Inno Setup)
 
-Instalador Windows do AITOOL para o ERP PRIMAVERA v10, na versão de cada casa que o vende
-(Bola Labs ou Elevating Solutions), com seleção de instâncias do ERP e suporte a instalação silenciosa.
+Instalador Windows do AITOOL para o ERP PRIMAVERA v10, com seleção de instâncias do ERP e
+suporte a instalação silenciosa.
 
 ## Pré-requisitos
 
@@ -10,6 +10,7 @@ Instalador Windows do AITOOL para o ERP PRIMAVERA v10, na versão de cada casa q
 - Visual Studio 2022 ou [Build Tools](https://aka.ms/vs/17/release/vs_BuildTools.exe)
   com o workload ".NET desktop build tools"
 - PowerShell 7 (`pwsh`)
+- [innounp](https://innounp.sourceforge.net/) no PATH, para a verificação do instalador feito
 - Os dois ficheiros gitignored que o build exige: `Properties\licenses.licx`
   (vazio chega) e `appsettings.Development.json` (o instalador exclui-o sempre)
 
@@ -34,43 +35,14 @@ instalação se faltar):
 pwsh -File Installer\build-installer.ps1
 ```
 
-O script compila a solução em Release para `Installer\staging\` (compile-only,
-não toca no ERP), lê a versão da `AITOOL.dll` e produz
-`Installer\dist\AITOOL-Setup-<versão>.exe` com o SHA256 impresso no fim.
+O script compila a solução em Release para uma pasta de `Installer\staging\` (compile-only,
+não toca no ERP), lê a versão da `AITOOL.dll`, produz
+`Installer\dist\AITOOL-Setup-<versão>.exe`, abre-o para confirmar o que leva dentro
+(com o `innounp` no PATH) e imprime o SHA256.
 
-Parâmetros: `-House` (`bolalabs` por omissão, `elevating` ou `all`; ver a secção seguinte),
-`-Configuration` (default Release), `-IncludePdb` (inclui .pdb),
+Parâmetros: `-Configuration` (default Release), `-IncludePdb` (inclui .pdb),
 `-OutputDir` (default `Installer\dist`), `-SkipDocsSync` (salta a verificação de
 sincronização dos espelhos PT, que por omissão corre antes de empacotar).
-
-## Casa que vende a cópia
-
-A build é a mesma; só o instalador muda:
-
-```powershell
-pwsh -File Installer\build-installer.ps1                    # AITOOL-Setup-<versão>.exe
-pwsh -File Installer\build-installer.ps1 -House elevating   # AITOOL-Setup-<versão>-elevating.exe
-pwsh -File Installer\build-installer.ps1 -House all         # os dois, de uma só compilação
-```
-
-Para a mesma versão nas duas casas, usar `all`: a `AITOOL.dll` é igual byte a byte, e com ela o
-`HashCode` registado na Extensibilidade. Em duas execuções separadas cada setup leva a sua compilação.
-
-| O que muda | De onde vem |
-| --- | --- |
-| Editor, site e contacto do setup | `Core\Utils\ProductHouse.cs`, lido da `AITOOL.Core.dll` acabada de compilar |
-| Painel lateral do wizard | `branding\` ou `branding\elevating\` |
-| `Product:House` no posto | `WriteHouse` no `.iss`, depois da cópia dos ficheiros |
-
-- O setup da Elevating Solutions escreve `Product:House` em `appsettings.Production.json`, em todas as
-  pastas instaladas. Se o ficheiro já existir, só esse valor muda. O setup da Bola Labs só lhe toca
-  quando lá está o nome de outra casa: vale a última instalação.
-- O ficheiro é escrito no posto e não vai dentro do setup, por isso a recusa de `appsettings` do
-  `Publish-Release.ps1` continua a valer para as duas casas.
-- O AppId, a chave `HKLM\SOFTWARE\Bola Labs\AITOOL` e as pastas são iguais nas duas: é por eles que um
-  upgrade encontra a instalação anterior. Os direitos de autor são os da `LICENSE` (Bola Labs).
-- O projeto `Installer` no Visual Studio e o `Publish-Release.ps1` geram o da Bola Labs; o da Elevating
-  Solutions gera-se na linha de comandos.
 
 ## Deteção do PRIMAVERA e destino
 
@@ -81,7 +53,7 @@ Ordem de deteção da raiz SG100 (igual ao `Directory.Build.props`):
    `<SG100>\Apl`; a raiz é a pasta-mãe)
 3. Registo: `HKLM32\SOFTWARE\PRIMAVERA\WindowsService200\Services\PRIMAVERA
    AutoUpdate\Applications\ERP100\<EV|LE|LP>\*` → `PRODUCTINSTALLDIR`
-4. Instalação anterior do AITOOL (`HKLM\SOFTWARE\Bola Labs\AITOOL` → `Sg100Root`)
+4. Instalação anterior do AITOOL (`HKLM\SOFTWARE\AITOOL` → `Sg100Root`)
 5. Pedido ao utilizador (valida que existe `Config` ou `Config_<instância>`;
    aceita a raiz ou a pasta `Apl`)
 
@@ -150,8 +122,9 @@ que está de facto implantado na máquina é o que conta para copiar ficheiros):
 A primeira instância selecionada é a pasta `{app}` do Inno; as restantes são
 espelhadas no fim da instalação com as mesmas regras (`appsettings*.json`
 nunca esmagam um existente; `.pdb` e `appsettings.Development*` ficam fora).
-Todas as pastas instaladas ficam registadas em `HKLM\SOFTWARE\Bola Labs\AITOOL`
-(`InstallDirs`) e o uninstall remove-as todas.
+Todas as pastas instaladas ficam registadas em `HKLM\SOFTWARE\AITOOL`
+(`InstallDirs`) e o uninstall remove-as todas. O registo deixado por uma versão anterior noutra
+chave é lido e passado para esta no primeiro upgrade.
 
 ## Skills partilhadas
 
@@ -250,7 +223,6 @@ masters da marca em `docs\brand\png` (monograma A·i + orbital) e commitados:
 | --- | --- |
 | `wizard-large-164.bmp` / `-328.bmp` | painel lateral do wizard (100% / 200% DPI) |
 | `wizard-small-55.bmp` / `-110.bmp` | cabeçalho do wizard (100% / 200% DPI) |
-| `elevating\wizard-large-*.bmp` | o mesmo painel lateral, com ELEVATING SOLUTIONS em rodapé |
 | `AITOOL.ico` | ícone do setup/uninstall (16–256 px; entradas BMP+máscara até 48 px, PNG a partir de 64) |
 
 Os PNGs `bolalabs-*.png` na pasta são a marca da empresa (não do produto) e já
@@ -262,9 +234,9 @@ pwsh -File Installer\branding\make-branding.ps1
 
 Regras da marca e masters: `docs/brand/README.md`.
 
-O site e o contacto do instalador (`MyAppURL`/`MyAppContact` no `.iss`) são os da casa:
-`https://bolalabs.pt` e `bruno@bolalabs.pt`, ou `https://elevatingsolutions.pt` (sem e-mail de apoio
-conhecido, o contacto é o site).
+O editor, o site e o contacto do instalador (`MyAppPublisher`, `MyAppURL` e `MyAppContact` no `.iss`)
+são os de quem fornece a cópia, lidos da `AITOOL.Core.dll` acabada de compilar. Os direitos de autor
+são os que a `AITOOL.dll` declara.
 
 ## Publicação
 
@@ -321,9 +293,8 @@ distribuir publicamente:
 | Uninstall do registo | Removido automaticamente via PRISECLE (ou Windows auth); senão nota de remoção manual |
 | Upgrade | Pré-seleciona as instâncias instaladas; `appsettings*.json` do build só entram com `onlyifdoesntexist` |
 | Uninstall multi-instância | Remove todas as pastas registadas em `InstallDirs` (só padrões `...\Extensions\AITOOL`) |
-| Setup de uma casa sobre o da outra | `Product:House` passa a ser o do último; o resto do ficheiro fica igual |
-| `appsettings.Production.json` sem um texto em `House`, ou que não é JSON | Fica como estava; o AITOOL usa a Bola Labs |
-| Uninstall com `appsettings.Production.json` | Sai quando só tem `Product:House`; com outras definições fica |
+| `appsettings.Production.json` de uma versão anterior | As definições de quem o editou ficam; o ficheiro sai quando só tinha o nome de quem forneceu a cópia, que já não é uma definição |
+| `appsettings.Production.json` que não é JSON | Fica como estava |
 | Segredos de dev | `appsettings.Development*.json` nunca é empacotado e é apagado de deploys manuais antigos |
 | Cache de extensões do host | Limpa `%LocalAppData%\Cegid\Extensions\<área>\*` que contenha `AITOOL.dll` (só do utilizador que corre o setup) |
 | Uninstall | Não apaga `%LocalAppData%\Cegid\Extensions\AITOOL` (config, secrets.dat, logs) nem `%ProgramData%\AITOOL` (skills partilhadas) e informa onde ficam |

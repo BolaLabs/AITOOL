@@ -38,7 +38,6 @@ the sections below.
 | Received documents | `Documents:Send` (`perguntar`, `sempre` or `nunca` send the pages to the model), `Documents:Provider`, `Documents:Model` and `Documents:BaseUrl` (empty: the chat's), and `Documents:SecondProvider`, `SecondModel`, `SecondBaseUrl` for the second opinion (empty: none). Providers: `openrouter`, `mistral`, `google`, `openai`, `anthropic`, `ollama`, `lmstudio`, `proprio`. Keys are in the encrypted store, and the one of a `proprio` server is kept for that server only. `Documents:Inbox` (`sim` or `nao`): keep attached documents in the company's shared inbox | `perguntar`, empty, `sim` |
 | Fast decisions (Jev) | `Jev:Enabled`, `Jev:Route` (`openrouter` uses the OpenRouter key, `typesafe` its own key in the encrypted store), `Jev:MinConfidence` (0.50-0.95) | off, `openrouter`, `0.60` |
 | Custom system prompt | Extra instructions appended to the built-in prompt | empty |
-| `Product:House` | Who supplies this copy: `bolalabs` or `elevating`. Decides the ribbon tab, the site behind "Portal" and the contact in the diagnostics report. Written by the setup of each house, not shown in the settings; any other value counts as `bolalabs` | `bolalabs` |
 | Theme | Light / dark / system, toggle in the chat header | system |
 | Export | Folder, default format (`md`/`html`/`txt`), auto-open | `md` |
 
@@ -46,7 +45,7 @@ the sections below.
 
 | File | Location | Written by |
 | --- | --- | --- |
-| `appsettings.json`, `appsettings.{Environment}.json` | the addon folder, next to `AITOOL.dll` (`<SG100>\Config\<ED>\Extensions\AITOOL\`, where `ED` is `EV`, `LE` or `LP`; one folder per installed edition) | you, from the `*.example.json` templates. Neither is produced by the build or carried by the setup, and both are gitignored; read-only at runtime. The Elevating Solutions setup writes `Product:House` into `appsettings.Production.json` and leaves the rest of the file as it was |
+| `appsettings.json`, `appsettings.{Environment}.json` | the addon folder, next to `AITOOL.dll` (`<SG100>\Config\<ED>\Extensions\AITOOL\`, where `ED` is `EV`, `LE` or `LP`; one folder per installed edition) | you, from the `*.example.json` templates. Neither is produced by the build or carried by the setup, and both are gitignored; read-only at runtime. |
 | `appsettings.User.json` | `%LocalAppData%\Cegid\Extensions\AITOOL\` | the settings modal |
 | `secrets.dat` | `%LocalAppData%\Cegid\Extensions\AITOOL\` | the settings modal (DPAPI-encrypted) |
 
@@ -118,12 +117,6 @@ event payloads are sanitized by `TelemetryInitializer`.
 - `Sql:TrustServerCertificate` (bool): `false` in Production (use proper certificates); `true` is typical for local dev. Env: `AITOOL_SQL_TRUST_SERVER_CERT`.
 - `Sql:TimeoutSeconds` (int, default 30): command timeout. Env: `AITOOL_SQL_TIMEOUT`.
 
-## Product section
-
-- `Product:House` (string): `bolalabs` (default) | `elevating`. Same build in both cases. When the ERP runs
-  a copy of the addon that carries only the DLLs, the value is read from `appsettings.Production.json`
-  in the installed folder. Read once per ERP session. Env: `AITOOL_PRODUCT_HOUSE`.
-
 ## Sections managed by the app
 
 - `Assistant:*` — chat/runtime settings (max tokens, temperature, streaming, theme, export options, disabled tools). Written by the settings UI; do not pre-create it in templates. Most of it is read from the files only; the web-search and enrichment keys below are the exceptions and accept environment overrides.
@@ -143,7 +136,6 @@ event payloads are sanitized by `TelemetryInitializer`.
 | SQL | `AITOOL_SQL_ENCRYPT`, `AITOOL_SQL_TRUST_SERVER_CERT`, `AITOOL_SQL_TIMEOUT` | `Sql:*` (see above) | as above |
 | Sentry | `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_DEBUG_MODE` | `Sentry:*` (see above) | unset |
 | AITOOL Pro keys | `AITOOL_LICENSE_KEYS`, several separated by commas | `Licensing:Keys`. Unlike the other settings, the two add up: the keys of the variable count with those the user pasted, and are not removed in the panel | none |
-| Product | `AITOOL_PRODUCT_HOUSE` | `Product:House` | `bolalabs` |
 | Tools, environment | `AITOOL_ERP_TOOLS_ENABLED`, `AITOOL_ENVIRONMENT` | `ErpTools:Enabled`, the environment name | `true`, by build |
 
 Web-search API keys themselves are read from the encrypted store or `Assistant:WebSearch:*` in the files, not from the environment.
@@ -156,4 +148,4 @@ Web-search API keys themselves are read from the encrypted store or `Assistant:W
 
 ## Production deployment
 
-Ship `appsettings.Production.json` alongside the executable only if you need non-default settings (it is not copied by the build; the Elevating Solutions setup creates it with `Product:House` when it is missing). API keys are entered in-app by each user and stored encrypted; leave `ApiKey` empty in deployed files.
+Ship `appsettings.Production.json` alongside the executable only if you need non-default settings (it is not copied by the build). API keys are entered in-app by each user and stored encrypted; leave `ApiKey` empty in deployed files.

@@ -250,6 +250,6 @@ are trademarks of Cegid; AITOOL is not affiliated with or endorsed by Cegid
 
 <img src="docs/assets/bolalabs-logo.png" alt="Bola Labs" width="160">
 
-Built by **Bola Labs**, in partnership with **Elevating Solutions**, for Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
+**Bola Labs** · AITOOL is developed and made available in strategic partnership, for Cegid PRIMAVERA v10 · Copyright 2025-2026 Bruno Marques
 
 </div>

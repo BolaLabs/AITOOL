@@ -78,8 +78,8 @@ Para departamentos de IT: `/VERYSILENT /INSTANCES=ALL /EDITIONS=ALL /SQLSERVER=S
 `/VERYSILENT /DIR="<SG100>\Config\LE\Extensions\AITOOL"` para uma pasta exata. Em modo
 silencioso a pré-verificação também corre e aborta com a lista dos pontos bloqueantes.
 
-Depois inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador **BOLA LABS**
-(**ELEVATING SOLUTIONS** numa cópia da Elevating Solutions).
+Depois inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador com o nome
+de quem forneceu a cópia (**BOLA LABS**, por exemplo).
 
 ### Cópia manual, em alternativa
 
@@ -104,8 +104,8 @@ instaladores.
    instância que deva ter o assistente.
 3. Registe a extensão à mão no ecrã de Extensibilidade do ERP — o passo que o instalador
    faria por si.
-4. Inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador **BOLA LABS**
-   (**ELEVATING SOLUTIONS** numa cópia da Elevating Solutions).
+4. Inicie o cliente PRIMAVERA. O AITOOL aparece no friso, no separador com o
+   nome de quem forneceu a cópia (**BOLA LABS**, por exemplo).
 
 ## Primeira execução — configurar um fornecedor
 
@@ -143,7 +143,7 @@ do ficheiro registado e recusa uma extensão cujo ficheiro mudou.
 Feche o cliente PRIMAVERA e desinstale o AITOOL pelas **Aplicações** do Windows
 (Definições → Aplicações → Aplicações instaladas). São removidos os ficheiros de todas as
 pastas registadas na instalação, a linha do AITOOL sai da configuração de Extensibilidade do
-ERP e a chave `HKLM\SOFTWARE\Bola Labs\AITOOL`, com a lista `InstallDirs`, é apagada.
+ERP e a chave `HKLM\SOFTWARE\AITOOL`, com a lista `InstallDirs`, é apagada.
 
 Duas pastas ficam de propósito: `%LocalAppData%\Cegid\Extensions\AITOOL` (as suas
 definições, o `secrets.dat` cifrado e os logs) e `%ProgramData%\AITOOL` (as skills

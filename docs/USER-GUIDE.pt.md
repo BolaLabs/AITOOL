@@ -30,9 +30,8 @@ Se apareceu uma mensagem de erro, comece pela [secção 15](#15-problemas-freque
 
 ## 1. Abrir
 
-O friso do ERP tem um separador **BOLA LABS** (**ELEVATING SOLUTIONS** numa cópia da Elevating
-Solutions) com o botão **Assistente de IA**. O chat abre
-encostado à direita do ERP. O botão **Destacar janela**, no topo do chat, solta-o numa janela
+O friso do ERP tem um separador com o nome de quem forneceu a cópia (**BOLA LABS**, por exemplo) e, nele,
+o botão **Assistente de IA**. O chat abre encostado à direita do ERP. O botão **Destacar janela**, no topo do chat, solta-o numa janela
 própria; o mesmo botão volta a encostá-lo (`Ctrl+Shift+O`).
 
 As fichas de cliente, de fornecedor e de artigo e as listas do ERP também têm um botão do
