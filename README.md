@@ -139,16 +139,16 @@ read-only SQL login. Details: [Security and privacy](docs/SECURITY-AND-PRIVACY.m
 - You pay your provider directly. The session panel shows tokens and cost per request; a low-cost
   model such as `gpt-6-luna` handles day-to-day ERP work for a fraction of a flagship model.
 
-## New in 2.28
+## New in 2.29
 
 | | |
 | --- | --- |
-| **Supplier invoices** · Pro | Drop a PDF, a photo, an e-mail or an electronic invoice on the chat: the AT QR code and the lines are read, the sums are checked against the ERP, and the purchase document waits for your click |
-| **Shared inbox** · Pro | Every document stays in the company's database with what is missing on it; a colleague can go on from where it was left |
-| **Permissions** | An ERP supervisor chooses what each user, or each profile, can do with the assistant |
-| **Learn inside the assistant** | "Aprender" has about sixty short lessons and the whole user guide, with no internet needed |
-| **Licence tab** | The plan, the days left and the AITOOL Pro key, checked on the computer with no connection |
-| **Privacy fix** | Earlier versions left what was typed in the chat in plain text in the user's Windows profile; 2.28 erases it |
+| **Stock from the chat** | Entries, exits and transfers between warehouses, with the stock before and after on the card · **saves** |
+| **Serial numbers** | Sales, purchases, credit notes and stock documents take the numbers you give, checked against the ones in stock |
+| **Change an article** | Price, description, family, VAT, barcode, units and stock limits, each field before and after on the card · **saves** |
+| **Four ready-made skills** | Collections of the week, articles out of stock, orders to deliver, and what is missing to close the month |
+| **Personnel data blocked by default** | Employees, salaries and absences answer only to whom an ERP supervisor allows |
+| **Corrected** | The discount asked for an article variant is no longer lost, a supplier order is no longer prepared as an invoice, and an invoice with a changed IBAN waits for someone to look at it |
 
 Every release: [CHANGELOG.md](CHANGELOG.md).
 
@@ -168,7 +168,7 @@ OpenAI-compatible endpoint such as LM Studio.
 Silent deployment and manual steps: [INSTALL.md](INSTALL.md).
 
 <details>
-<summary><b>The 31 tools</b></summary>
+<summary><b>The 33 tools</b></summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -178,7 +178,7 @@ Silent deployment and manual steps: [INSTALL.md](INSTALL.md).
 | `query_account_balance` | Current-account balance for a customer/supplier, with aging buckets |
 | `query_documents` | Searches sales and purchase documents by type, entity or date |
 | `analyze_sales` | Sales by customer, article or period; top-N and period comparison, net of credit notes and returns |
-| `check_stock` | Current, minimum and maximum stock of an article per warehouse |
+| `check_stock` | Current, minimum and maximum stock of an article per warehouse, and its serial numbers in stock |
 | `render_document` | Header and lines of a commercial document, shown as an interactive card |
 | `run_query` | Model-written read-only SQL: `SELECT`/`WITH` only, writes and DDL blocked by a guard |
 | `open_record` | Opens a record (customer, supplier, article, document, account statement) in its native ERP editor |
@@ -195,8 +195,10 @@ Silent deployment and manual steps: [INSTALL.md](INSTALL.md).
 | `received_invoice` · Pro | Reads and corrects a supplier invoice dropped on the chat (PDF, photo, e-mail or XML): QR code, lines, checks, articles |
 | `create_settlement` | Receipts, supplier payments, payment approvals and encontros de contas, saved from the card |
 | `create_account_document` | Current-account credit and debit notes with values and VAT, no articles (a supplier's credit note), saved from the card |
+| `create_stock_document` | Stock entries, exits and transfers between warehouses, with the stock before and after, saved from the card |
 | `update_entity` | Updates fields of a customer or supplier record, saved from the confirmation card |
 | `create_article` | Creates an article with unit, VAT code and price; the VAT code is never guessed |
+| `update_article` | Changes an article: description, family, VAT, barcode, units, sale prices and stock limits, saved from the confirmation card |
 | `update_sales_series` | Creates a sales series, or extends and reactivates one that ran out (administrators and technicians) |
 | `create_opportunity` | Creates a CRM sales opportunity for an existing customer |
 | `draft_email` | Prepares an e-mail draft you open in your own mail client; nothing is sent |

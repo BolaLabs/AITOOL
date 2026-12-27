@@ -4,9 +4,9 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 2.29.x  | Yes       |
 | 2.28.x  | Yes       |
-| 2.27.x  | Yes       |
-| < 2.27  | No        |
+| < 2.28  | No        |
 
 This table is verified by `scripts/checks/Test-VersionCoherence.ps1`, which fails when the
 version stamped in `Properties/AssemblyInfo.cs` is not listed here.
@@ -125,7 +125,9 @@ This project follows these security practices:
   only `SELECT`/`WITH`, strips comments and brackets before matching, rejects statement
   stacking, refuses the `AI_*` tables and caps rows at 500 — but it runs on the ERP's own
   connection, which is a privileged login. Companies wanting a second barrier should point
-  the addon at a read-only SQL login.
+  the addon at a read-only SQL login. Personnel data starts blocked for everyone until an ERP
+  supervisor allows it; see
+  [docs/SECURITY-AND-PRIVACY.md](docs/SECURITY-AND-PRIVACY.md#personnel-data).
 - All other database access uses parameterized queries.
 
 ### What is stored in your database

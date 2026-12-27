@@ -266,6 +266,8 @@ for the whole company ([Licensing](LICENSING.md)).
 | *Faz uma devolução de 1 A0001 da fatura FA 2023/2* | A credit note linked to the invoice |
 | *Lança a fatura do fornecedor F0003, documento FT 2026/123, 5 A0002 a 300 euros* | A purchase document |
 | *Regista na conta corrente do F0003 a nota de crédito 77, de 100 euros mais IVA* | A document of amounts, without articles |
+| *Transfere 3 B0001 do armazém A2 para o A1* | A stock transfer, with what is left on each side |
+| *Dá saída de 1 A0001 do armazém A1, partiu-se* | A stock exit, with the reason in the observations |
 | *Faz um recibo ao cliente SOFRIO de 100 euros* | A customer receipt |
 | *Recebe tudo o que o cliente MICROSOFTPOR deve* | A receipt for the whole balance |
 | *Paga 200 euros ao fornecedor F0001* | A supplier payment |
@@ -273,6 +275,7 @@ for the whole company ([Licensing](LICENSING.md)).
 | *Cria o cliente Exemplo Lda, NIF 999999990* | A customer record |
 | *Muda o contribuinte do cliente SOFRIO para 999999990* | A change to the record |
 | *Cria o artigo AIT1018 'Cabo HDMI 2 m', unidade UN, IVA 23* | An article or service record |
+| *Muda o preço do artigo A0001 para 1050 euros e o stock mínimo para 12* | A change to the article record |
 | *Cria uma série nova 2027 para as notas de crédito* | A sales series |
 | *Cria uma oportunidade de venda para a SOFRIO, implementação do ERP, 5000 euros* | An opportunity in the CRM |
 | *Prepara um e-mail ao cliente SOFRIO com os pendentes vencidos* | A draft, which is never sent |
@@ -285,8 +288,36 @@ for the whole company ([Licensing](LICENSING.md)).
   some lines.
 - **Purchases.** Supplier invoices, orders, goods receipts and credit notes, with the date, the due
   date and the VAT of each line.
+- **Serial numbers.** If the article uses them, give one per unit: *"Faz uma fatura à SOFRIO com 1 A0004,
+  número de série 9"*. On a sale they must be in stock; on a purchase they are new; on a credit note, the
+  ones that left on the invoice. If you do not say them, the assistant shows the ones there are and asks,
+  without picking for you. Quotations and orders do not move stock and do not carry them.
 - **Current account, without articles.** For a credit or debit note of amounts only. If the VAT code
   is missing, the assistant shows the company's codes and asks.
+
+### Stock entries, exits and transfers
+
+For what is counted, broken or moved. What is bought from a supplier comes in with the purchase
+document, and what is delivered to a customer goes out with the sales one.
+
+- **What to say.** The article, the quantity and the warehouse; for a transfer, also where it goes.
+  Without a warehouse, the one on the article record is used and the card says so. On an entry you can
+  give the cost of each unit: at zero, the average cost of the article may drop.
+- **The card** shows, on each line, where it leaves from or goes to, and the stock there before and
+  after.
+- **Location.** The units leave from the article's usual location when it has enough. If it does not, and
+  the article is in others, the assistant shows what each one has and asks.
+- **Lot.** If the article works with lots and you do not say which, it shows the ones there are and asks.
+  A new lot is created on the article record.
+- **Serial numbers.** One per unit: new ones on an entry, ones in stock on an exit or a transfer. Those of
+  one line must all be in the same place.
+- **Not enough stock.** If the company does not let stock go below zero, the assistant says what there
+  is and does not prepare the document. If it does, the card warns.
+- **What it does not do.** Articles without stock movement or made of components, and transfers that
+  issue a transport document or leave the stock in transit: those are done in the ERP's editor.
+- **Type and series.** Unless you name them, it uses ES for entries, SS for exits and the company's
+  transfer type, in the default series for the date. If the series does not take the date, it shows
+  the ones that are open.
 
 ### Records
 
@@ -295,10 +326,15 @@ for the whole company ([Licensing](LICENSING.md)).
 - **Look up by tax number.** *"Completa a ficha do cliente SOFRIO a partir do NIF dele"* asks VIES and
   NIF.pt, says where each field came from and compares it with the record. It saves nothing: pick what
   you want to change and ask for the change.
-- **Change.** The name, tax number, address, town, postal code, country, phone and e-mail. Only the
+- **Change a customer or supplier.** The name, tax number, address, town, postal code, country, phone and e-mail. Only the
   fields you ask for, with the old and the new value on the card.
 - **Articles.** The unit and the VAT rate are needed; if they are missing, it asks. You can also give
   the family and the sales price.
+- **Change an article.** Description, family, subfamily, brand, model, barcode, VAT, the sales, purchase,
+  entry and exit units, weight, notes, inactive, sales prices 1 to 6, and the minimum, maximum and reorder
+  stock (of the article or of one warehouse). The card shows the old and the new value. In an article with
+  dimensions, the price, the stock and the barcode are changed on each variant. The code and the base unit
+  are not changed by the assistant: for the code, the ERP has the function *Alteração de Códigos*.
 
 ### Series, opportunities and e-mails
 
@@ -341,7 +377,8 @@ Microsoft Store; when they are missing, the message says which.
    - *A second opinion* from another model, when the lines do not add up or the first one does not
      answer.
 3. **The checks show on the card.** A point to confirm does not stop you; a problem (already in
-   the ERP, another company's, a quote instead of an invoice) asks you to say you saw it. The price
+   the ERP, another company's, a quote instead of an invoice, an IBAN that is not the one on the
+   supplier's record) asks you to say you saw it. The price
    is compared with the last purchase of that article from the same supplier, and the due date with
    the terms on the record.
 4. **Articles** are suggested from what you bought from that supplier before. Accept them one by one
@@ -377,8 +414,8 @@ it, posted documents too; what stops is reading new ones.
 
 - Open it with the tray button at the top of the chat, with `Ctrl+I` or with `/entrada`. The number
   on the button says how many documents wait.
-- The list has three groups: *Prontas a lançar* (ready), *Falta confirmar* (with what is missing)
-  and *Por ler* (not read yet). In each, what is due first is on top. The search box takes a
+- The list has three groups: *Prontas a lançar* (ready), *Falta confirmar* (with the problem or
+  what is missing) and *Por ler* (not read yet). In each, what is due first is on top. The search box takes a
   supplier, a number or an amount. With the keyboard, `↑` and `↓` move along the list and `Delete`
   takes the document off.
 - Click a document to open it in the chat, as it was left. *Deixar para depois* closes the card and
@@ -416,7 +453,7 @@ on a sample invoice.
 | *As linhas não somam a base do documento* | Compare with the page beside it, correct the line, or ask for a second opinion |
 | *A página e o código QR não dizem o mesmo* | The code rules. If the amounts differ, check with the supplier: the page may have been changed |
 | *Sem código QR legível* | On a Portuguese invoice, ask for the original PDF. On a foreign one it is normal |
-| *O IBAN não é o da ficha do fornecedor* | Phone the supplier, on a number you already had, before paying |
+| *O IBAN não é o da ficha do fornecedor* | Phone the supplier, on a number you already had, before paying. The document waits in *Falta confirmar* until you tick *Vi o problema*. If the new account is right, change it on the supplier's record and open the document again from the inbox. In a direct debit the IBAN may be your own company's |
 | *Este documento já está no ERP* | It was posted before; the card says under which number. Remove it (*Retirar*) |
 | *Falta saber que fornecedor é no ERP* | Choose the record or press *Criar fornecedor* |
 | *O ERP não respondeu* | Press *Verificar de novo* |
@@ -624,10 +661,9 @@ The most common messages and what to do about them are in [section 15](#15-troub
   data, not in that window.
 - Bills of exchange and bank remittances are done in the ERP; the assistant explains when
   a document is waiting for one of them.
-- Articles with serial numbers (such as A0004): an invoice, delivery note or credit note made by
-  the assistant cannot carry them and the ERP refuses to save it, so the assistant does not
-  prepare it and offers to write the line in the editor, where the ERP asks for the numbers.
-  Quotations and orders, which do not move stock, go through as usual.
+- Serial numbers go into the documents asked for in the chat. The card of an invoice read from a file has no
+  place for them, and a line the ERP adds by itself (an associated article) cannot ask for them: those
+  documents are done in the ERP's editor.
 - An AI model can be wrong. Check the values in *Origem dos dados* and on the card before saving.
 
 ## 12. Settings
@@ -670,7 +706,8 @@ The theme changes with the button at the top of the chat or with `Ctrl+Shift+T`.
 ## 13. Permissions
 
 An ERP supervisor decides what each person may do with the assistant, in *Definições ›
-Permissões*. Until someone sets a permission, everything is allowed.
+Permissões*. Until someone sets a permission, everything is allowed except personnel data
+(**Dados de recursos humanos**), which starts blocked for everyone, supervisors included.
 
 1. In **Para quem**, choose everyone, an ERP profile or one user.
 2. On each line choose **Permitido**, **Bloqueado** or **Segue o geral**. The line says what
@@ -678,21 +715,31 @@ Permissões*. Until someone sets a permission, everything is allowed.
 
 - The choice for the user counts more than the one for the profile, and the one for the profile
   more than the one for everyone. When two profiles of the same user disagree, blocked wins.
-- There are eleven permissions: sales documents; purchases and current account; receipts,
-  payments and encontros; records, articles, series and opportunities; filling in and clicking in
-  ERP windows; opening records and functions; free database queries; the document inbox; printing,
-  exporting and e-mail; sending pages to a model on the internet; and internet search.
+- There are thirteen permissions: sales documents; purchases and current account; stock entries, exits
+  and transfers; receipts, payments and encontros; records, articles, series and opportunities;
+  filling in and clicking in ERP windows; opening records and functions; free database queries; the
+  document inbox; printing, exporting and e-mail; personnel data; sending pages to a model on the
+  internet; and internet search.
+- Stock has its own permission: who looks after the warehouse does not need the one for purchases or
+  sales, and who books purchases is not, because of that, able to adjust the stock.
 - Each choice is saved at once, for the company that is open, and reaches the other computers in
   less than a minute. A save already on a confirmation card is checked again when you press
   the button on the card.
 - What is blocked also stays blocked in the ERP windows: without permission for sales documents,
   the assistant does not fill in the sales editor either.
+- Without **Dados de recursos humanos** the assistant does not query employees, salaries, absences or
+  holidays, does not say what an employee's account owes or is owed, and does not read or fill in the
+  human resources windows, even when you have one open. You go on using those windows yourself. The
+  refusal says that a supervisor can give access.
+- Some tables of other modules also say which employee did something (a technician, a machine
+  operator). A free query that reads them is refused too.
 - Only an ERP administrator, super administrator or technician can change permissions, and they can
-  always do everything. Everyone else sees their own, without being able to change them.
+  always do everything except use personnel data, which they have to allow for themselves in the same
+  tab. Everyone else sees their own, without being able to change them.
 - These permissions are about the assistant. What the user does directly in the ERP still depends
   only on the ERP's own permissions.
 - If the permissions cannot be read, saving, filling in windows and sending pages to the internet
-  stop until they can, and the assistant says why. Everything else follows the last permissions read
+  stop until they can, and so does personnel data. The assistant says why. Everything else follows the last permissions read
   on this computer. If none were ever read, everything on the list is blocked.
 
 ## 14. Skills and recipes
@@ -700,12 +747,19 @@ Permissões*. Until someone sets a permission, everything is allowed.
 ### Skills
 
 A skill is a procedure of the company written in a text file: which steps to follow, in what order,
-what to confirm. The assistant follows it when the request matches. One comes included, for
-prospecting: *"procura-me leads de empresas de software em Braga"*.
+what to confirm. The assistant follows it when the request matches. Five come included:
+
+| Ask | What you get |
+| --- | --- |
+| *"Prepara as cobranças da semana"* | Who owes what and for how long, whom to start with, and an e-mail draft for each customer you choose |
+| *"Que artigos estão em rutura de stock?"* | What is below the minimum, how much to order, and the order to the usual supplier ready to confirm |
+| *"Que encomendas por entregar temos?"* | The open customer orders, the days late and whether there is stock |
+| *"O que falta para o fecho do mês?"* | Documents to invoice, purchases with no invoice, overdue items, series about to end, missing numbers. A list only |
+| *"Procura-me leads de empresas de software em Braga"* | Companies, a customer record, an opportunity and an e-mail draft |
 
 To create one:
 
-1. In *Definições › Skills*, press **Nova skill** and give it a short name, such as `fecho-de-mes`.
+1. In *Definições › Skills*, press **Nova skill** and give it a short name, such as `controlo-de-caixa`.
 2. In the file that opens, write what it does and the steps, in your own words.
 3. Save the file and press **Recarregar** (reload).
 
@@ -766,7 +820,7 @@ requests that look things up or open windows are kept; those that ask for confir
 | *não tem série por omissão* | Name the series in the request: *"na série 2026"* |
 | *A série … não aceita documentos em …* | The series has ended or has not started. Name another, or ask an administrator to extend it |
 | *A série … tem N documento(s) sem assinatura* | The ERP takes no new documents in that series. Talk to the ERP technician |
-| *O artigo … usa números de série* | Ask for the line in the editor, where the ERP asks for the numbers |
+| *O artigo … usa números de série e a linha não…* | Answer with the numbers, one per unit. To see them, ask for the stock of the article |
 
 ### Files and history
 

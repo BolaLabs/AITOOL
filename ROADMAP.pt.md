@@ -23,6 +23,7 @@ outras, criar fichas e documentos é gratuito durante 90 dias, a contar de quand
 
 | Versão | O que trouxe |
 | --- | --- |
+| 2.29 | Entradas, saídas e transferências de stock, e números de série, a partir do chat; artigos alterados por escrito; quatro skills prontas; dados de pessoal bloqueados até um supervisor permitir; descontos em variantes de artigos e encomendas a fornecedor corrigidos |
 | 2.28 | Faturas de fornecedor lidas de um PDF, uma foto, um e-mail ou uma fatura eletrónica, com uma caixa de entrada partilhada (Pro); permissões por utilizador; lições e guia do utilizador dentro do assistente; chaves do AITOOL Pro e os 90 dias grátis; o que se escreve no chat já não fica no disco |
 | 2.27 | Um resumo do dia no ecrã inicial; a origem dos dados em cada resposta, com os valores que não estão neles; tabelas guardadas em Excel; o valor vencido a fornecedores certo; um prazo para guardar as conversas, escolhido por cada utilizador |
 | 2.26 | Notas de crédito e devoluções, por linhas ou da fatura inteira, com origem e motivo; documentos de conta corrente sem artigos (NCF, NCC); séries novas a partir de um cartão; outra data e aviso de limite de crédito no cartão; menos uma ida ao modelo por documento de venda e funções do ERP abertas mais depressa |

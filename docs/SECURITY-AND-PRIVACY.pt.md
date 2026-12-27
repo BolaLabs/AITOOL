@@ -52,7 +52,7 @@ próprio fornecedor oferecer.
 - **Conduzir o cliente ERP**: abrir funções navegando o friso (ribbon), abrir registos
   nos respetivos editores, listar e preencher campos e células de grelha em janelas
   abertas — incluindo os editores clássicos VB6, via UI Automation.
-- **Escrever**: criar e atualizar fichas de cliente/fornecedor, criar artigos, documentos
+- **Escrever**: criar e atualizar fichas de cliente/fornecedor e artigos, criar documentos
   de venda e de compra, documentos de conta corrente sem artigos, recibos, pagamentos a
   fornecedores, aprovações para pagamento (APR) e encontros de contas, criar oportunidades de venda no CRM e, só para administradores e
   técnicos, criar, prolongar ou reativar uma série de vendas — cada uma delas dependente do cartão de
@@ -135,7 +135,8 @@ iniciada. **As ferramentas que leem por SQL não**: `search_entities`, `query_do
 `query_account_balance`, `analyze_sales`, `check_stock`, `render_document` e `run_query`
 usam a ligação à base de dados do próprio ERP, e as permissões do PRIMAVERA são impostas
 pela aplicação, não pela base de dados. Um utilizador que não consegue ver saldos de
-fornecedores no ERP pode, ainda assim, pedi-los ao assistente.
+fornecedores no ERP pode, ainda assim, pedi-los ao assistente. Os dados de recursos humanos são a
+exceção: começam bloqueados para todos (ver [O que cada utilizador pode fazer](#o-que-cada-utilizador-pode-fazer)).
 
 Limite-o desativando essas ferramentas para a população que não as deve ter, ou apontando o
 addon para um login SQL só de leitura com o âmbito que aceitar.
@@ -227,8 +228,8 @@ bloqueasse as tabelas deixava a escrita passar e ficavam dois avisos num ficheir
 
 ### O que o trilho de auditoria cobre
 
-**Coberto**: commits através do modelo de objetos (criar/atualizar entidade, criar artigo,
-criar documento de venda, criar documento de compra, criar documento de conta corrente,
+**Coberto**: commits através do modelo de objetos (criar/atualizar entidade, criar/alterar artigo,
+criar documento de venda, criar documento de compra, criar documento de conta corrente, criar entrada, saída ou transferência de stock,
 recibos, pagamentos, aprovações para pagamento e encontros de contas através de `create_settlement`, criar oportunidade de venda,
 criar ou alterar série de vendas), commits recusados, falhas, e as
 ações de janela que alteram estado (escrita em campo, um ou vários; escrita em grelha, uma
@@ -273,8 +274,39 @@ gravações, o preenchimento de janelas e as páginas para a internet, e no rest
 permissões lidas nesse computador; se nenhuma foi lida, fica tudo bloqueado. Se só não se puderem
 ler os perfis do utilizador, vale para ele um bloqueio de todos ou de qualquer perfil. Tal como o
 âmbito acima, é um controlo de aplicação: quem puder escrever na base de dados da empresa pode mudar
-as linhas. Não limita o que o utilizador faz diretamente no ERP, nem os registos que uma consulta
-devolve.
+as linhas. Não limita o que o utilizador faz diretamente no ERP nem, fora os dados de recursos humanos,
+os registos que uma consulta devolve.
+
+#### Dados de recursos humanos
+
+A permissão «Dados de recursos humanos» (`hr_data`) é a única que começa bloqueada: sem tabela
+`AI_Permissions`, com ela vazia, quando não se consegue ler, e também para os supervisores. Um
+supervisor permite-a para todos, para um perfil ou para um utilizador, e tem de a permitir para si.
+Enquanto estiver bloqueada:
+
+- O `run_query` é recusado antes de a consulta correr quando ela lê uma tabela, vista, função ou
+  sinónimo com dados de pessoal, seja como for que o nome esteja escrito e onde quer que esteja na
+  consulta. Isso decide-se por uma lista das tabelas de pessoal do PRIMAVERA, pelas colunas da própria
+  base de dados da empresa (qualquer tabela ou vista que indique um funcionário) e pelo que cada
+  vista, função e sinónimo lê. Se a base de dados não deixar ver o que as vistas leem, nenhuma vista é
+  permitida; se nada se puder verificar, a consulta não corre. Uma vista que leia outra base de dados,
+  que não a do próprio ERP, também é recusada.
+- As contas de funcionários e de trabalhadores independentes estão nas mesmas tabelas das de clientes e
+  fornecedores (pendentes, histórico, liquidações e documentos de tesouraria). O `run_query` e o
+  `query_account_balance` deixam essas linhas no servidor e dizem-no na resposta.
+- O `interact_erp_window` não lê, não preenche nem carrega em botões de uma janela dos módulos de
+  recursos humanos, de uma lista de funcionários ou de um diálogo à frente de uma delas, e o modelo
+  recebe «janela de recursos humanos» em vez do título. Quando uma dessas janelas pergunta alguma coisa
+  ao fechar, o modelo fica a saber que há uma pergunta, não o que ela diz. Abrir e fechar essas janelas continua
+  possível: o ERP aplica as suas permissões, e nada do que mostram vai para o modelo.
+- Cada recusa fica em `AI_AuditLog`, sem os dados.
+
+O que fica de fora: os lançamentos da contabilidade e os movimentos de bancos, onde o pagamento de um
+salário é uma linha como as outras e tirá-la daria um saldo errado; as janelas de outros módulos
+(contas correntes, tesouraria, bancos) que tenha abertas na conta de um funcionário; tabelas feitas para a empresa que
+guardem salários em colunas com nomes que o addon não conhece; o que uma pré-visualização de relatório
+mostra no ecrã; e as conversas anteriores, que mantêm o que tinham. Uma tabela de outro módulo que indique um
+funcionário também é recusada, mesmo que a pergunta fosse sobre outra coisa.
 
 ## 7. Logs locais
 

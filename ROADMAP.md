@@ -23,6 +23,7 @@ others, creating records and documents is free for 90 days from when they start 
 
 | Version | What it brought |
 | --- | --- |
+| 2.29 | Stock entries, exits and transfers, and serial numbers, from the chat; articles changed by asking; four ready-made skills; personnel data blocked until a supervisor allows it; discounts on article variants and supplier orders corrected |
 | 2.28 | Supplier invoices read from a PDF, a photo, an e-mail or an electronic invoice, with a shared inbox (Pro); permissions for each user; lessons and the user guide inside the assistant; AITOOL Pro keys and the 90 free days; what was typed in the chat no longer stays on disk |
 | 2.27 | A daily summary on the start screen; the origin of the data under each answer, with the amounts that are not in it; tables saved as Excel files; the right overdue amount for suppliers; a period for keeping conversations, chosen by each user |
 | 2.26 | Credit notes and returns, by lines or for a whole invoice, with origin and reason; current-account documents without articles (NCF, NCC); new series from a card; another date and a credit-limit warning on the card; one model round less per sales document and quicker opening of ERP functions |

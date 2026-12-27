@@ -265,6 +265,8 @@ Licença*. Começam uma só vez e valem para toda a empresa ([Licenciamento](LIC
 | *Faz uma devolução de 1 A0001 da fatura FA 2023/2* | Uma nota de crédito ligada à fatura |
 | *Lança a fatura do fornecedor F0003, documento FT 2026/123, 5 A0002 a 300 euros* | Um documento de compra |
 | *Regista na conta corrente do F0003 a nota de crédito 77, de 100 euros mais IVA* | Um documento de valores, sem artigos |
+| *Transfere 3 B0001 do armazém A2 para o A1* | Uma transferência de stock, com o que fica em cada lado |
+| *Dá saída de 1 A0001 do armazém A1, partiu-se* | Uma saída de stock, com o motivo nas observações |
 | *Faz um recibo ao cliente SOFRIO de 100 euros* | Um recibo de cliente |
 | *Recebe tudo o que o cliente MICROSOFTPOR deve* | Um recibo do saldo todo |
 | *Paga 200 euros ao fornecedor F0001* | Um pagamento a fornecedor |
@@ -272,6 +274,7 @@ Licença*. Começam uma só vez e valem para toda a empresa ([Licenciamento](LIC
 | *Cria o cliente Exemplo Lda, NIF 999999990* | Uma ficha de cliente |
 | *Muda o contribuinte do cliente SOFRIO para 999999990* | Uma alteração à ficha |
 | *Cria o artigo AIT1018 'Cabo HDMI 2 m', unidade UN, IVA 23* | Uma ficha de artigo ou de serviço |
+| *Muda o preço do artigo A0001 para 1050 euros e o stock mínimo para 12* | Uma alteração à ficha do artigo |
 | *Cria uma série nova 2027 para as notas de crédito* | Uma série de venda |
 | *Cria uma oportunidade de venda para a SOFRIO, implementação do ERP, 5000 euros* | Uma oportunidade no CRM |
 | *Prepara um e-mail ao cliente SOFRIO com os pendentes vencidos* | Um rascunho, que nunca é enviado |
@@ -284,8 +287,34 @@ Licença*. Começam uma só vez e valem para toda a empresa ([Licenciamento](LIC
   algumas linhas.
 - **Compra.** Faturas, encomendas, guias de receção e notas de crédito de fornecedor, com a data, o
   vencimento e o IVA de cada linha.
+- **Números de série.** Se o artigo os usa, diga um por unidade: *"Faz uma fatura à SOFRIO com 1 A0004,
+  número de série 9"*. Numa venda têm de estar em stock; numa compra são novos; numa nota de crédito, os que
+  saíram na fatura. Se não os disser, o assistente mostra os que há e pergunta, sem escolher por si.
+  Orçamentos e encomendas não mexem no stock e não os levam.
 - **Conta corrente, sem artigos.** Para uma nota de crédito ou de débito só de valores. Se faltar o
   código de IVA, o assistente mostra os da empresa e pergunta.
+
+### Entradas, saídas e transferências de stock
+
+Para o que se conta, se parte ou muda de sítio. O que se compra a um fornecedor entra com o
+documento de compra, e o que se entrega a um cliente sai com o de venda.
+
+- **O que dizer.** O artigo, a quantidade e o armazém; numa transferência, também o de destino. Sem
+  armazém, é usado o da ficha do artigo, e o cartão avisa. Numa entrada pode dizer o custo de cada
+  unidade: a zero, o custo médio do artigo pode baixar.
+- **O cartão** mostra, em cada linha, de onde sai ou onde entra e o stock desse sítio antes e depois.
+- **Localização.** Sai da localização habitual do artigo, quando lá há que chegue. Se não há, e o artigo
+  está noutras, o assistente mostra o que cada uma tem e pergunta.
+- **Lote.** Se o artigo trabalha com lotes e não disser qual, mostra os que há e pergunta. Um lote novo
+  cria-se na ficha do artigo.
+- **Números de série.** Um por unidade: novos numa entrada, dos que estão em stock numa saída ou
+  transferência. Os de uma linha têm de estar todos no mesmo sítio.
+- **Stock que não chega.** Se a empresa não deixar o stock ficar negativo, o assistente diz o que há e
+  não prepara o documento. Se deixar, o cartão avisa.
+- **O que não faz.** Artigos sem movimento de stock ou feitos de componentes, e transferências que
+  emitem documento de transporte ou deixam o stock em trânsito: essas fazem-se no editor do ERP.
+- **Tipo e série.** Sem os dizer, usa ES para entradas, SS para saídas e o tipo de transferência da
+  empresa, na série por omissão da data. Se a série não aceitar a data, mostra as que estão abertas.
 
 ### Fichas
 
@@ -294,10 +323,15 @@ Licença*. Começam uma só vez e valem para toda a empresa ([Licenciamento](LIC
 - **Procurar pelo NIF.** *"Completa a ficha do cliente SOFRIO a partir do NIF dele"* consulta o VIES e
   o NIF.pt, diz de onde veio cada campo e compara com a ficha. Não grava nada: escolha o que quer
   mudar e peça a alteração.
-- **Alterar.** Muda o nome, o contribuinte, a morada, a localidade, o código postal, o país, o
+- **Alterar um cliente ou fornecedor.** Muda o nome, o contribuinte, a morada, a localidade, o código postal, o país, o
   telefone e o e-mail. Só os campos que pedir, com o valor antigo e o novo no cartão.
 - **Artigos.** Precisa da unidade e da taxa de IVA; se faltarem, pergunta. Pode indicar também a
   família e o preço de venda.
+- **Alterar um artigo.** Descrição, família, subfamília, marca, modelo, código de barras, IVA, unidades de
+  venda, compra, entrada e saída, peso, observações, inativo, PVP 1 a 6, e stock mínimo, máximo e de
+  reposição (do artigo ou de um armazém). O cartão mostra o valor antigo e o novo. Num artigo com
+  dimensões, o preço, o stock e o código de barras mudam-se em cada variante. O código e a unidade base
+  não se mudam pelo assistente: para o código, o ERP tem a função *Alteração de Códigos*.
 
 ### Séries, oportunidades e e-mails
 
@@ -339,8 +373,8 @@ são.
    - *Uma segunda opinião*, de outro modelo, quando as linhas não batem certo ou o primeiro não
      responde.
 3. **As verificações aparecem no cartão.** Um ponto a confirmar não impede de continuar; um
-   problema (já está no ERP, é de outra empresa, é um orçamento e não uma fatura) pede que
-   diga que o viu. O preço é comparado com a última compra desse artigo ao mesmo fornecedor, e o
+   problema (já está no ERP, é de outra empresa, é um orçamento e não uma fatura, traz um IBAN que
+   não é o da ficha do fornecedor) pede que diga que o viu. O preço é comparado com a última compra desse artigo ao mesmo fornecedor, e o
    vencimento com o prazo da ficha.
 4. **Os artigos** são sugeridos pelo que já comprou a esse fornecedor. Aceite-os um a um ou com
    *Aceitar as N sugestões*, ou procure por código ou nome. Ao escolher um artigo, pode usá-lo
@@ -375,9 +409,9 @@ está, incluindo os documentos já lançados; o que para é ler documentos novos
 
 - Abre com o botão da caixa no topo do chat, com `Ctrl+I` ou com `/entrada`. O número no botão diz
   quantos documentos estão por tratar.
-- A lista tem três grupos: *Prontas a lançar*, *Falta confirmar* (com o que falta) e *Por ler*. Em
-  cada um, o que vence primeiro está no topo. A caixa de procura aceita fornecedor, número ou valor.
-  Com o teclado, `↑` e `↓` percorrem a lista e `Delete` retira o documento.
+- A lista tem três grupos: *Prontas a lançar*, *Falta confirmar* (com o problema ou o que falta) e
+  *Por ler*. Em cada um, o que vence primeiro está no topo. A caixa de procura aceita fornecedor,
+  número ou valor. Com o teclado, `↑` e `↓` percorrem a lista e `Delete` retira o documento.
 - Carregue num documento para o abrir no chat, tal como ficou. *Deixar para depois* fecha o cartão
   sem perder nada.
 - Se um colega o tiver aberto, a lista diz quem. *Assumir* passa-o para si: o cartão fecha-se no
@@ -413,7 +447,7 @@ com uma fatura de exemplo.
 | *As linhas não somam a base do documento* | Compare com a página ao lado, corrija a linha, ou peça uma segunda opinião |
 | *A página e o código QR não dizem o mesmo* | O código manda. Se a diferença for nos valores, confirme com o fornecedor: a página pode ter sido alterada |
 | *Sem código QR legível* | Numa fatura portuguesa, peça o PDF original. Numa estrangeira é normal |
-| *O IBAN não é o da ficha do fornecedor* | Telefone ao fornecedor, para um número que já tinha, antes de pagar |
+| *O IBAN não é o da ficha do fornecedor* | Telefone ao fornecedor, para um número que já tinha, antes de pagar. O documento espera em *Falta confirmar* até marcar *Vi o problema*. Se a conta nova estiver certa, mude-a na ficha do fornecedor e volte a abrir o documento na caixa. Num débito direto o IBAN pode ser o da sua empresa |
 | *Este documento já está no ERP* | Já foi lançado; o cartão diz com que número. Retire-o |
 | *Falta saber que fornecedor é no ERP* | Escolha a ficha ou carregue em *Criar fornecedor* |
 | *O ERP não respondeu* | Carregue em *Verificar de novo* |
@@ -625,10 +659,9 @@ As mensagens mais comuns e o que fazer estão na [secção 15](#15-problemas-fre
   respondidas a partir dos dados, não nessa janela.
 - Letras e remessas bancárias fazem-se no ERP; o assistente explica quando um documento
   está à espera de uma delas.
-- Artigos com números de série (como o A0004): uma fatura, guia ou nota de crédito criada pelo
-  assistente não os pode indicar e o ERP recusa gravá-la, por isso o assistente não a prepara e
-  propõe fazer a linha no editor, onde o ERP pede os números. Orçamentos e encomendas, que não
-  mexem no stock, fazem-se normalmente.
+- Os números de série vão nos documentos pedidos no chat. O cartão de uma fatura lida de um ficheiro não
+  tem onde os escrever, e uma linha que o ERP junta sozinho (um artigo associado) não os pode pedir: esses
+  documentos fazem-se no editor do ERP.
 - Um modelo de IA pode errar. Confirme os valores em *Origem dos dados* e no cartão antes de gravar.
 
 ## 12. Definições
@@ -671,7 +704,8 @@ O tema muda-se no botão do topo do chat ou com `Ctrl+Shift+T`.
 ## 13. Permissões
 
 Um supervisor do ERP decide o que cada pessoa pode fazer com o assistente, em *Definições ›
-Permissões*. Enquanto ninguém definir uma permissão, tudo é permitido.
+Permissões*. Enquanto ninguém definir uma permissão, tudo é permitido menos os **Dados de recursos
+humanos**, que começam bloqueados para todos, também para os supervisores.
 
 1. Em **Para quem**, escolha todos, um perfil do ERP ou um utilizador.
 2. Em cada linha escolha **Permitido**, **Bloqueado** ou **Segue o geral**. A linha diz qual é o
@@ -679,21 +713,30 @@ Permissões*. Enquanto ninguém definir uma permissão, tudo é permitido.
 
 - A escolha do utilizador conta mais do que a do perfil, e a do perfil mais do que a de todos.
   Quando dois perfis do mesmo utilizador não concordam, fica bloqueado.
-- São onze permissões: documentos de venda; compras e conta corrente; recibos, pagamentos e
-  encontros; fichas, artigos, séries e oportunidades; preencher e clicar em janelas do ERP; abrir
-  fichas e funções; consultas livres à base de dados; caixa de entrada de documentos; imprimir,
-  exportar e e-mail; enviar páginas a um modelo na internet; e pesquisa na internet.
+- São treze permissões: documentos de venda; compras e conta corrente; entradas, saídas e
+  transferências de stock; recibos, pagamentos e encontros; fichas, artigos, séries e oportunidades;
+  preencher e clicar em janelas do ERP; abrir fichas e funções; consultas livres à base de dados;
+  caixa de entrada de documentos; imprimir, exportar e e-mail; dados de recursos humanos; enviar
+  páginas a um modelo na internet; e pesquisa na internet.
+- O stock tem permissão própria: quem trata do armazém não precisa da de compras nem da de vendas,
+  e quem lança compras não fica, por isso, a poder acertar o stock.
 - Cada escolha fica guardada de imediato, para a empresa que está aberta, e chega aos outros
   computadores em menos de um minuto. Uma gravação que já esteja num cartão de confirmação volta a
   ser verificada quando carrega no botão do cartão.
 - O que está bloqueado também fica bloqueado nas janelas do ERP: sem permissão para documentos de
   venda, o assistente também não preenche o editor de vendas.
+- Sem **Dados de recursos humanos** o assistente não consulta pessoal, salários, faltas nem férias, não
+  diz o que está pendente na conta de um funcionário, e não lê nem preenche as janelas de recursos
+  humanos, mesmo que tenha uma aberta. O utilizador continua a usar essas janelas. A recusa diz que um
+  supervisor pode dar acesso.
+- Há tabelas de outros módulos que também dizem que funcionário fez alguma coisa (um técnico, um
+  operador de máquina). Uma consulta livre que as leia também é recusada.
 - Só um administrador, super administrador ou técnico do ERP pode mudar permissões, e pode sempre
-  tudo. Os outros veem as suas, sem as poder mudar.
+  tudo, menos usar dados de recursos humanos: tem de os permitir para si no mesmo separador. Os outros veem as suas, sem as poder mudar.
 - Estas permissões são sobre o assistente. O que o utilizador faz diretamente no ERP continua a
   depender só das permissões do ERP.
 - Se as permissões não puderem ser lidas, param as gravações, o preenchimento de janelas e o envio
-  de páginas para a internet até voltarem a ler-se, e o assistente diz porquê. No resto valem as
+  de páginas para a internet até voltarem a ler-se, e param também os dados de recursos humanos. O assistente diz porquê. No resto valem as
   últimas permissões lidas neste computador. Se ainda nenhuma foi lida, tudo o que está na lista
   fica bloqueado.
 
@@ -702,12 +745,19 @@ Permissões*. Enquanto ninguém definir uma permissão, tudo é permitido.
 ### Skills
 
 Uma skill é um procedimento da empresa escrito num ficheiro de texto: que passos seguir, por que
-ordem, o que confirmar. O assistente segue-a quando o pedido corresponde. Vem uma incluída, para
-prospeção: *"procura-me leads de empresas de software em Braga"*.
+ordem, o que confirmar. O assistente segue-a quando o pedido corresponde. Vêm cinco incluídas:
+
+| Peça | O que recebe |
+| --- | --- |
+| *"Prepara as cobranças da semana"* | Quem deve, quanto e há quanto tempo, por quem começar e um rascunho de e-mail para cada cliente que escolher |
+| *"Que artigos estão em rutura de stock?"* | O que está abaixo do mínimo, quanto encomendar e a encomenda ao fornecedor habitual pronta a confirmar |
+| *"Que encomendas por entregar temos?"* | As encomendas de clientes abertas, os dias de atraso e se há stock |
+| *"O que falta para o fecho do mês?"* | Documentos por faturar, compras sem fatura, pendentes vencidos, séries a terminar e números em falta. É só uma lista |
+| *"Procura-me leads de empresas de software em Braga"* | Empresas, uma ficha de cliente, uma oportunidade e um rascunho de e-mail |
 
 Para criar uma:
 
-1. Em *Definições › Skills*, carregue em **Nova skill** e dê-lhe um nome curto, como `fecho-de-mes`.
+1. Em *Definições › Skills*, carregue em **Nova skill** e dê-lhe um nome curto, como `controlo-de-caixa`.
 2. No ficheiro que se abre, escreva o que ela faz e os passos, por palavras suas.
 3. Guarde o ficheiro e carregue em **Recarregar**.
 
@@ -768,7 +818,7 @@ são guardados pedidos que consultam ou abrem janelas; os que pedem confirmaçã
 | *não tem série por omissão* | Diga a série no pedido: *"na série 2026"* |
 | *A série … não aceita documentos em …* | A série acabou ou ainda não começou. Diga outra, ou peça a um administrador que a prolongue |
 | *A série … tem N documento(s) sem assinatura* | O ERP não aceita documentos novos nessa série. Fale com o técnico do ERP |
-| *O artigo … usa números de série* | Peça a linha no editor, onde o ERP pergunta os números |
+| *O artigo … usa números de série e a linha não…* | Responda com os números, um por unidade. Para os ver, pergunte pelo stock do artigo |
 
 ### Ficheiros e histórico
 

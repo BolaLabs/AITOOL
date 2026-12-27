@@ -139,16 +139,16 @@ o addon a um login SQL só de leitura. Detalhes: [Segurança e privacidade](docs
 - Paga ao fornecedor diretamente. O painel da sessão mostra tokens e custo por pedido; um modelo económico
   como o `gpt-6-luna` faz o trabalho do dia a dia no ERP por uma fração de um modelo topo de gama.
 
-## Novidades da 2.28
+## Novidades da 2.29
 
 | | |
 | --- | --- |
-| **Faturas de fornecedor** · Pro | Largue no chat um PDF, uma foto, um e-mail ou uma fatura eletrónica: o QR da AT e as linhas são lidos, as contas são conferidas com o ERP, e o documento de compra espera pelo seu clique |
-| **Caixa de entrada partilhada** · Pro | Cada documento fica na base de dados da empresa com o que lhe falta; um colega continua de onde ficou |
-| **Permissões** | Um supervisor do ERP escolhe o que cada utilizador, ou cada perfil, pode fazer com o assistente |
-| **Aprender dentro do assistente** | "Aprender" tem cerca de sessenta lições curtas e o guia do utilizador inteiro, sem precisar de internet |
-| **Separador Licença** | O plano, os dias que faltam e a chave do AITOOL Pro, conferida no computador sem ligação |
-| **Correção de privacidade** | As versões anteriores deixavam em texto simples, no perfil Windows do utilizador, o que se escrevia no chat; a 2.28 apaga-o |
+| **Stock a partir do chat** | Entradas, saídas e transferências entre armazéns, com o stock antes e depois no cartão · **grava** |
+| **Números de série** | Vendas, compras, notas de crédito e documentos de stock levam os números que indicar, conferidos com os que há em stock |
+| **Alterar um artigo** | Preço, descrição, família, IVA, código de barras, unidades e limites de stock, com cada campo antes e depois no cartão · **grava** |
+| **Quatro skills prontas** | Cobranças da semana, artigos em rutura, encomendas por entregar e o que falta para fechar o mês |
+| **Dados de pessoal bloqueados por omissão** | Funcionários, salários e faltas só respondem a quem um supervisor do ERP permitir |
+| **Corrigido** | O desconto pedido para uma variante já não se perde, uma encomenda a fornecedor já não é preparada como fatura, e uma fatura com o IBAN trocado espera que alguém a veja |
 
 Todas as versões: [CHANGELOG.md](CHANGELOG.md).
 
@@ -168,7 +168,7 @@ local compatível com a OpenAI, como o LM Studio.
 Instalação silenciosa e passos manuais: [INSTALL.pt.md](INSTALL.pt.md).
 
 <details>
-<summary><b>As 31 ferramentas</b></summary>
+<summary><b>As 33 ferramentas</b></summary>
 
 | Ferramenta | O que faz |
 | --- | --- |
@@ -178,7 +178,7 @@ Instalação silenciosa e passos manuais: [INSTALL.pt.md](INSTALL.pt.md).
 | `query_account_balance` | Saldo de conta corrente de cliente ou fornecedor, com antiguidade |
 | `query_documents` | Procura documentos de venda e de compra por tipo, entidade ou data |
 | `analyze_sales` | Vendas por cliente, artigo ou período; top-N e comparação, líquidas de notas de crédito e devoluções |
-| `check_stock` | Stock atual, mínimo e máximo de um artigo por armazém |
+| `check_stock` | Stock atual, mínimo e máximo de um artigo por armazém, e os números de série em stock |
 | `render_document` | Cabeçalho e linhas de um documento comercial, num cartão interativo |
 | `run_query` | SQL só de leitura escrito pelo modelo: só `SELECT`/`WITH`, escritas e DDL bloqueadas |
 | `open_record` | Abre um registo (ficha, documento, extrato) no seu editor nativo do ERP |
@@ -195,8 +195,10 @@ Instalação silenciosa e passos manuais: [INSTALL.pt.md](INSTALL.pt.md).
 | `received_invoice` · Pro | Lê e corrige uma fatura de fornecedor largada no chat (PDF, foto, e-mail ou XML): código QR, linhas, verificações, artigos |
 | `create_settlement` | Recibos, pagamentos a fornecedores, aprovações para pagamento e encontros de contas, a partir do cartão |
 | `create_account_document` | Notas de crédito e de débito de conta corrente, só com valores e IVA (a nota de crédito de um fornecedor), a partir do cartão |
+| `create_stock_document` | Entradas, saídas e transferências de stock entre armazéns, com o stock antes e depois, a partir do cartão |
 | `update_entity` | Altera campos de uma ficha de cliente ou fornecedor, gravada a partir do cartão |
 | `create_article` | Cria um artigo com unidade, código de IVA e preço; o código de IVA nunca é adivinhado |
+| `update_article` | Altera um artigo: descrição, família, IVA, código de barras, unidades, preços de venda e limites de stock, a partir do cartão |
 | `update_sales_series` | Cria uma série de vendas, ou prolonga e reativa uma que acabou (administradores e técnicos) |
 | `create_opportunity` | Cria uma oportunidade de venda no CRM para um cliente existente |
 | `draft_email` | Prepara um rascunho de e-mail que abre no seu cliente de e-mail; nada é enviado |

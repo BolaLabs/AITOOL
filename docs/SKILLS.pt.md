@@ -73,9 +73,9 @@ parar e perguntar.
 
 ## O que uma skill não pode fazer
 
-- Saltar a confirmação de uma gravação. As nove ferramentas que escrevem (`create_entity`,
-  `update_entity`, `create_article`, `create_sales_document`, `create_purchase_document`,
-  `create_settlement`, `create_account_document`, `create_opportunity` e `update_sales_series`) pré-visualizam sempre, e
+- Saltar a confirmação de uma gravação. As onze ferramentas que escrevem (`create_entity`,
+  `update_entity`, `create_article`, `update_article`, `create_sales_document`, `create_purchase_document`,
+  `create_settlement`, `create_account_document`, `create_stock_document`, `create_opportunity` e `update_sales_series`) pré-visualizam sempre, e
   a confirmação é sempre o cartão: a gravação precisa de um token de uso único que a aplicação emite ao
   desenhar esse cartão e que o clique do utilizador devolve. Uma skill que mande o assistente
   gravar diretamente, ou aceitar um "sim" escrito, não muda nada — a chamada é recusada e
@@ -93,7 +93,15 @@ parar e perguntar.
 | Skill | O que faz |
 |---|---|
 | `prospecao-de-leads` | Pesquisa web de empresas-alvo → verificação de cliente existente → ficha de cliente (pré-visualização, cartão) → oportunidade de venda no CRM (pré-visualização, cartão) → rascunho de e-mail para revisão |
+| `cobrancas-da-semana` | Valores vencidos por cliente e antiguidade, com prioridade → escolhe os clientes → confirmação do saldo → um rascunho de e-mail por cliente. Não envia nada |
+| `rutura-de-stock` | Artigos abaixo do stock mínimo → quantidade sugerida, já sem o que vem a caminho → encomenda ao fornecedor habitual (pré-visualização, cartão), uma de cada vez |
+| `encomendas-por-entregar` | Encomendas de clientes abertas → dias de atraso e se o stock chega, da mais antiga para a mais recente. Só consulta |
+| `preparar-fecho-do-mes` | Guias e encomendas por faturar, guias de fornecedor sem fatura, pendentes vencidos, séries a terminar e faltas de numeração. Só consulta: não faz lançamentos nem fecha períodos |
 | `_modelo` | O modelo por trás de "Nova skill" (e o que se copia à mão); não aparece como skill nem é oferecido ao assistente |
+
+Os gatilhos são expressões inteiras («cobranças da semana», «rutura de stock», «encomendas por entregar»,
+«fecho do mês»), para que uma pergunta simples como «quais os pendentes?» continue a ir para a
+ferramenta normal. Use uma com as palavras dos gatilhos ou pelo nome: «usa a skill cobrancas-da-semana».
 
 ## Skills a partir do que o assistente aprendeu
 

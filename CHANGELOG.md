@@ -8,6 +8,109 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.29.0] - 2026-12-27
+
+### Highlights
+
+- Stock from the chat: "Transfere 3 B0001 do armazém A2 para o A1" or "Dá saída de 1 A0001, partiu-se" shows the
+  stock before and after on a card, and the document is saved only from its button. Articles with serial numbers now
+  work in sales, purchases and stock: you give the numbers, or choose from the list.
+- Change an article by asking, "Muda o preço do artigo A0001 para 1050 euros", with each field before and after on the
+  card.
+- Four ready-made skills: "Prepara as cobranças da semana", "Que artigos estão em rutura de stock?", "Que encomendas
+  por entregar temos?" and "O que falta para o fecho do mês?".
+- Personnel data starts blocked for everyone, ERP supervisors included. If someone in your company asks the assistant
+  about employees or salaries, a supervisor has to allow it in Definições › Permissões.
+- Corrected: the discount asked for a variant of an article with dimensions was lost without a warning, in sales and in
+  purchases; "Faz uma encomenda ao fornecedor" prepared an invoice; and a supplier invoice with a changed IBAN was
+  listed as ready to post. Update every ERP that has AITOOL.
+
+### Added
+
+- Change an article by asking: "Muda o preço do artigo A0001 para 1050 euros e o stock mínimo para 12",
+  "Passa o A0005 para a família M01", "Inativa o artigo A0007.PRETO". Description, family, subfamily, brand,
+  model, barcode, VAT, units, weight, notes, inactive, PVP 1 to 6 and the minimum, maximum and reorder stock,
+  of the article or of one warehouse. The card shows each field before and after, and only what you asked for
+  is saved, through the ERP's own validation. If somebody changed the record since the card appeared, nothing
+  is saved and a new card shows the values of now.
+- In an article with dimensions, the price, the stock limits and the barcode belong to each variant: asked for
+  on the parent, the assistant names the variants instead of saving something no document would use.
+- "Muda o código do artigo A0001" is answered with the function the ERP has for it, «Alteração de Códigos». The
+  base unit is not changed either, and the assistant says why.
+- The assistant now knows where the ERP keeps stock movements, serial numbers, bank accounts, accounting entries,
+  projects (obras) and fixed assets, for questions such as "Que movimentos teve o artigo A0002?", "Que números de série do A0004 estão
+  em stock e em que armazém?", "Qual é o saldo de cada conta bancária?", "Que gastos tivemos em 2016?". A question about
+  stock movements used to fail on a table that does not exist.
+- Four ready-made skills. "Prepara as cobranças da semana" lists what is overdue by customer and age and drafts an
+  e-mail for each one you choose, without sending it. "Que artigos estão em rutura de stock?" suggests how much to
+  order, less what is already on its way, and prepares the order to the usual supplier for you to confirm. "Que
+  encomendas por entregar temos?" shows the open customer orders, the days late and whether there is stock. "O que
+  falta para o fecho do mês?" lists documents to invoice, purchases with no invoice, overdue items, series about to
+  end and missing numbers, and changes nothing. Any of them can be switched off in Definições › Skills.
+- Stock entries, exits and transfers from the chat, without opening the editor: "Transfere 3 B0001 do
+  armazém A2 para o A1", "Dá saída de 1 A0001 do armazém A1, partiu-se", "Dá entrada de 5 A0001 no
+  armazém A1 a 12 euros". The card shows, on each line, the warehouse, the location and the stock there
+  before and after, and the document is saved only from its button. The document type and the series come
+  from the ERP. The units leave from the article's usual location when it has enough; otherwise, and always
+  for the lot, the assistant shows what there is and asks, instead of choosing. It says why, and prepares nothing, when the warehouse does not
+  exist, when the article does not move stock, is made of components or has variants and none was named,
+  when there is not enough stock and the company does not let it go below zero, and when the transfer type
+  issues a transport document, which only the ERP's editor does well.
+- A permission of its own for stock, "Entradas, saídas e transferências de stock", so that who looks after the warehouse
+  does not need the one for purchases or sales. **Look at it if your company already blocks things:** like
+  any permission nobody has set, it starts allowed. It also covers the ERP's own windows for internal documents and
+  transfers, which until now followed only "preencher e clicar em janelas do ERP".
+- Articles with serial numbers in the documents the assistant prepares: "Faz uma fatura à SOFRIO com 1
+  A0004, número de série 9", "Dá entrada de 2 A0004 no armazém A1, números de série 20 e 21". It works in
+  sales, purchases, credit notes and stock documents, which until now were refused. The assistant checks that there is one number per
+  unit, that none is repeated, that what comes in is not in stock already and that what goes out is there,
+  in the right warehouse; the card shows the numbers. If you do not say them, it lists the ones in stock and
+  asks: it never picks one for you. Asking for the stock of such an article also shows its numbers and where
+  each one is. An invoice read from a file still sends these articles to the chat, or to the purchases editor.
+- Permission «Dados de recursos humanos», in Definições › Permissões: who may ask the assistant about
+  employees, salaries, absences and holidays. It starts blocked for everyone, ERP supervisors
+  included, also in a company that never opened that tab. A supervisor allows it for everyone, for a
+  profile or for one person, themselves included. While it is blocked, "Que faltas teve o funcionário
+  001 este mês?" gets a refusal that says who can give access, the account of an employee is left out
+  of the balances and of the queries about pending items, and the assistant does not read or fill in the human resources windows you have
+  open. You go on using them. Free queries that read a table of another module with the employee in it
+  are refused too.
+
+### Changed
+
+- When the answer has a number that is not in what was read, the line *Origem dos dados* under it now names the
+  number in amber, "Por confirmar: 18 899,26", instead of counting how many were found. A good table with one
+  wrong digit in the sentence below it used to pass unnoticed. A sum by group counts as read, so the two yearly
+  totals of "Compara as vendas de 2025 e 2026 por mês num gráfico" are confirmed.
+- The note under a table cut at its first lines now speaks to you. It used to show the instruction meant for the
+  model, "faz outra query com SUM ou COUNT".
+
+### Fixed
+
+- A supplier invoice whose IBAN is not the one on the supplier's record was listed in the inbox under
+  *Prontas a lançar*, as if nothing was wrong. It now waits in *Falta confirmar*, with "O IBAN não é o da
+  ficha do fornecedor" on the line, until someone opens it and ticks that they saw the problem. The same
+  goes for a document where none of its accounts is on the record. The list also names any other problem
+  that holds a document, instead of "Há um problema por esclarecer".
+- *Pedir uma chave* and *Renovar no site*, in Definições › Licença, opened the home page of the site. They
+  now open the contact form of who supplied this copy of AITOOL, with the subject already chosen.
+- Dropping on the inbox a document that somebody had withdrawn said "já está na caixa de entrada", over an empty
+  inbox. It now says that it was withdrawn, with *Repor* right there.
+- "Faz uma encomenda ao fornecedor F0001 com 15 CMP-PR001" prepared an invoice, and asked for the serial numbers
+  of goods nobody had received yet. It now prepares the supplier order type the company uses most, and the card
+  says which one.
+- "Faz uma FR série C à SOFRIO com 2 A0001", with the document said by its type code and followed by the series, was
+  taken for a request about the series: the assistant went to the sales editor, slower and without the card. It now
+  prepares the document like "uma fatura-recibo", and "número de série" is never read as the series of a document.
+- "Qual o preço do A0004 para o cliente SOFRIO?" answered that the article has no price, when the invoice of the same
+  request charged it. The price is now the one of the price line on the customer's record, and the assistant also
+  says the discount the record gives.
+- A sales or purchase line for which the ERP has no price said nothing on the card and went in at zero. The card
+  now warns, so that you can cancel and give the price.
+- The discount asked for a variant of an article with dimensions ("7 CMP-HDD001.SATA2-250 com 10% de desconto") was
+  lost, in sales and in purchases, unless the price was given too. The description, and the VAT rate read from a supplier
+  invoice, went to the wrong line in the same way. The card also announced the variant itself as a line added by the ERP.
+
 ## [2.28.0] - 2026-12-26
 
 ### Highlights

@@ -180,7 +180,7 @@ END
 
 -- What each user may do with the assistant (Definições > Permissões). SubjectKind is 'everyone',
 -- 'profile' or 'user'; Subject is the code of the ERP profile or user, empty for everyone. While
--- the table is empty nothing is restricted.
+-- the table is empty nothing is restricted but personnel data (hr_data), which starts blocked.
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'AI_Permissions')
 BEGIN
     CREATE TABLE AI_Permissions (

@@ -72,9 +72,9 @@ which tool answers each step, what to do with the result, where to stop and ask.
 
 ## What a skill cannot do
 
-- Skip the confirmation of a save. The nine tools that write (`create_entity`,
-  `update_entity`, `create_article`, `create_sales_document`, `create_purchase_document`,
-  `create_settlement`, `create_account_document`, `create_opportunity` and `update_sales_series`) always preview first,
+- Skip the confirmation of a save. The eleven tools that write (`create_entity`,
+  `update_entity`, `create_article`, `update_article`, `create_sales_document`, `create_purchase_document`,
+  `create_settlement`, `create_account_document`, `create_stock_document`, `create_opportunity` and `update_sales_series`) always preview first,
   and the confirmation is always the card: the commit needs a single-use token the application issues when it draws
   that card and the user's click returns. A skill that tells the assistant to save directly,
   or to accept a typed "sim", changes nothing — the call is refused and audited.
@@ -89,7 +89,15 @@ which tool answers each step, what to do with the result, where to stop and ask.
 | Skill | What it does |
 |---|---|
 | `prospecao-de-leads` | Web search for target companies → existing customer check → customer record (preview, card) → CRM sales opportunity (preview, card) → e-mail draft for review |
+| `cobrancas-da-semana` | Overdue amounts by customer and age, with a priority → you choose the customers → balance check → one e-mail draft per customer. Sends nothing |
+| `rutura-de-stock` | Articles below the minimum stock → suggested quantity, less what is already on order → purchase order to the usual supplier (preview, card), one at a time |
+| `encomendas-por-entregar` | Open customer orders → days late, and whether the stock covers them, oldest first. Reads only |
+| `preparar-fecho-do-mes` | Delivery notes and orders not invoiced, supplier delivery notes with no invoice, overdue items, series about to end, gaps in the numbering. Reads only: no accounting entry, no closing |
 | `_modelo` | The template behind "Nova skill" (and the one to copy by hand); not listed as a skill, never offered to the assistant |
+
+Their phrases are whole expressions ("cobranças da semana", "rutura de stock", "encomendas por entregar",
+"fecho do mês"), so that a plain question such as "quais os pendentes?" still goes to the normal tool.
+Use one with the wording of its triggers, or by name: "usa a skill cobrancas-da-semana".
 
 ## Skills from what the assistant learned
 

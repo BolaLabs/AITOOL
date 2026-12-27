@@ -32,7 +32,7 @@ the sections below.
 | `Assistant:MaxToolIterations` | Tool-call rounds per turn (1-15) | `15` |
 | `Assistant:StreamingEnabled` | Server-sent streaming | on |
 | `Assistant:ChatRetention` | How long each ERP user keeps their conversations, as `login=days,login=days` with `30`, `90`, `180` or `365` days after the last message. A login that is not there, or any other value, keeps everything. Pinned conversations and the audit log are not touched | empty |
-| Per-tool toggles | Enable/disable each of the 31 tools (`Assistant:DisabledTools`) | all on |
+| Per-tool toggles | Enable/disable each of the 33 tools (`Assistant:DisabledTools`) | all on |
 | `ErpTools:Enabled` | Kill switch for the entire tool layer | on |
 | Web search | Providers (`tavily`, `brave`, `serper`, `exa`, self-hosted `searxng`) + keys in the encrypted store; fan-out or fallback mode | `tavily` |
 | Received documents | `Documents:Send` (`perguntar`, `sempre` or `nunca` send the pages to the model), `Documents:Provider`, `Documents:Model` and `Documents:BaseUrl` (empty: the chat's), and `Documents:SecondProvider`, `SecondModel`, `SecondBaseUrl` for the second opinion (empty: none). Providers: `openrouter`, `mistral`, `google`, `openai`, `anthropic`, `ollama`, `lmstudio`, `proprio`. Keys are in the encrypted store, and the one of a `proprio` server is kept for that server only. `Documents:Inbox` (`sim` or `nao`): keep attached documents in the company's shared inbox | `perguntar`, empty, `sim` |

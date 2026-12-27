@@ -51,7 +51,7 @@ bulk export. There is no data-residency control beyond the provider's own.
 - **Drive the ERP client**: open functions by navigating the ribbon, open records in their
   editors, list and fill fields and grid cells in open windows — including the classic VB6
   editors, via UI Automation.
-- **Write**: create and update customer/supplier files, create articles, create sales and
+- **Write**: create and update customer/supplier files and articles, create sales and
   purchase documents, current-account documents without articles, customer receipts, supplier
   payments, payment approvals (APR) and encontros de contas, create CRM sales opportunities, and, for administrators and
   technicians only, create, extend or reactivate a sales series — each one gated on the confirmation
@@ -130,7 +130,8 @@ Tools that go through the ERP object model act as the logged-in ERP user. **Tool
 through SQL do not**: `search_entities`, `query_documents`, `query_account_balance`,
 `analyze_sales`, `check_stock`, `render_document` and `run_query` use the ERP's own database
 connection, and PRIMAVERA's permissions are enforced by the application, not by the database.
-A user who cannot see supplier balances in the ERP can still ask the assistant for them.
+A user who cannot see supplier balances in the ERP can still ask the assistant for them. Personnel
+data is the exception: it starts blocked for everyone (see [What each user may do](#what-each-user-may-do)).
 
 Bound it by disabling those tools for the population that should not have them, or by
 pointing the addon at a read-only SQL login scoped to what you accept.
@@ -216,8 +217,8 @@ left two warnings in a local file as the only trace.
 
 ### What the audit trail covers
 
-**Covered**: commits through the object model (create/update entity, create article, create
-sales document, create purchase document, create current-account document, receipts, payments,
+**Covered**: commits through the object model (create/update entity, create/update article, create
+sales document, create purchase document, create current-account document, create stock entry, exit or transfer, receipts, payments,
 payment approvals and encontros de contas through `create_settlement`, create sales opportunity, create or update sales series),
 refused commits, failures, and the mutating window actions (field write, one or several;
 grid write, a cell or a row; button click, window close, close-all-windows, and their
@@ -259,8 +260,38 @@ there and cannot be read, writes, filling in windows and pages to the internet s
 else follows the last permissions read on that computer; when none were read, all of it is blocked.
 If only the profiles of the user cannot be read, a block for everyone or for any profile applies to
 them. Like the scoping above, this is an application control: whoever can write to the company
-database can change the rows. It does not restrict what the user does directly in the ERP, nor
-which records a query returns.
+database can change the rows. It does not restrict what the user does directly in the ERP, nor,
+apart from personnel data, which records a query returns.
+
+#### Personnel data
+
+The permission «Dados de recursos humanos» (`hr_data`) is the only one that starts blocked: with no
+`AI_Permissions` table, with an empty one, when it cannot be read, and for supervisors too. A
+supervisor allows it for everyone, a profile or one user, and has to allow it for themselves. While it
+is blocked:
+
+- `run_query` is refused before the query runs when it reads a table, view, function or synonym with
+  personnel data, however the name is written and wherever it is in the query. That is decided by a
+  list of PRIMAVERA's personnel tables, by the columns of the company's own database (any table or
+  view that names an employee) and by what each view, function and synonym reads. If the database does
+  not let the addon see what the views read, no view is allowed; if it cannot be checked at all, the
+  query does not run. A view that reads another database, other than the ERP's own, is refused too.
+- The accounts of employees and independent workers are in the same tables as those of customers and
+  suppliers (pending items, history, settlements and treasury documents). `run_query` and
+  `query_account_balance` leave those rows in the server and say so in the answer.
+- `interact_erp_window` does not read, fill in or click in a window of the human resources modules, a
+  list of employees, or a dialog in front of one, and the model is given «janela de recursos humanos»
+  instead of the title. When one of those windows asks something as it closes, the model is told that
+  there is a question, not what it says. Opening and closing those windows stays possible: the ERP applies its own
+  permissions, and nothing they show goes to the model.
+- Every refusal goes to `AI_AuditLog`, without the data.
+
+What it does not cover: accounting entries and bank movements, where a salary payment is a row like the
+others and leaving it out would give a wrong balance; the windows of other modules (current accounts,
+treasury, banks) that you have open on the account of an employee; tables made for the company that hold salaries
+under column names the addon does not know; what a report preview shows on the screen; and
+conversations from before, which keep what they had. A table of another module that names an employee is refused as well,
+even when the question was about something else.
 
 ## 7. Local logs
 
