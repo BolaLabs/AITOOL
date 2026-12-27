@@ -73,8 +73,9 @@ steps:
   `dotnet test tests\AITOOL.Tests\AITOOL.Tests.csproj`. They also run in CI.
 - The static guards in `scripts/checks/`. Five run against a compiled build and cover
   the SQL guard, the write guards, the audit matrix, the permissions, the window automation and
-  the fast decisions; four of them take a mandatory `-BuildOutput`. Three run on the source
-  tree instead, covering the `Lib/` closure, the EN/PT mirrors and version coherence.
+  the fast decisions; four of them take a mandatory `-BuildOutput`. Six run on the source
+  tree instead, covering the `Lib/` closure, the EN/PT mirrors, version coherence, the names of
+  the suppliers, what the documents say about the licence and the licences of the packages.
   Invocations are in the README of that folder, in the source repository.
 - The scenarios in `scripts/e2e/golden-set.md` against a live ERP, for anything touching
   tools, ERP automation, streaming or cancellation.
@@ -89,13 +90,14 @@ steps:
 
 #### Documentation languages
 
-English is canonical. Four documents ship with a Portuguese mirror — `README.pt.md`,
-`INSTALL.pt.md`, `docs/SECURITY-AND-PRIVACY.pt.md` and `docs/SKILLS.pt.md` — and the licence
-has one in `LICENSE.pt`; everything else is English-only.
+English is canonical. Seven documents ship with a Portuguese mirror — `README.pt.md`,
+`INSTALL.pt.md`, `ROADMAP.pt.md`, `docs/SECURITY-AND-PRIVACY.pt.md`, `docs/SKILLS.pt.md`,
+`docs/USER-GUIDE.pt.md` and `docs/LICENSING.pt.md` — and the licence has one in `LICENSE.pt`;
+everything else is English-only.
 Day-to-day PRs only need to touch the English file; the mirrors are brought back in sync
 at release time, and `scripts/checks/Test-DocsSync.ps1` (run automatically by
 `Installer/build-installer.ps1`) fails the release build while a mirror lags its
-original. If your PR edits one of the four mirrored files and you can update the
+original. If your PR edits one of the mirrored files and you can update the
 translation in the same PR, do — otherwise the release step catches it.
 
 ---
@@ -120,7 +122,7 @@ Problemas de segurança seguem por [SECURITY.md](SECURITY.md), não pelo tracker
 ### Sugerir algo
 
 As GitHub Discussions são o sítio para ideias, dúvidas e "seria possível". O
-[ROADMAP.md](ROADMAP.md) lista o que já está planeado.
+[ROADMAP.pt.md](ROADMAP.pt.md) lista o que já está planeado.
 
 ### Desenvolvimento (acesso ao código)
 
@@ -158,14 +160,15 @@ PRIMAVERA v10.
 
 #### Verificação
 
-Não há projetos de teste, e é deliberado: quase tudo o que interessa depende de um ERP a
-correr. A verificação tem três passos:
+Quase tudo o que interessa depende de um ERP a correr, por isso os testes unitários cobrem só as
+classes que não precisam dele. A verificação tem quatro passos:
 
 - Build limpo com 0 erros.
+- Os testes unitários: `dotnet test tests\AITOOL.Tests\AITOOL.Tests.csproj`.
 - Os guards estáticos em `scripts/checks/`. Cinco correm sobre um build e cobrem a guarda de
   SQL, as guardas de escrita, a matriz de auditoria, as permissões, a automação das janelas e as
-  decisões rápidas (quatro exigem `-BuildOutput`); três correm sobre a árvore de código (closure de `Lib/`, espelhos
-  EN/PT, coerência de versões). As invocações estão no README dessa pasta, no repositório do
+  decisões rápidas (quatro exigem `-BuildOutput`); seis correm sobre a árvore de código (closure de `Lib/`, espelhos
+  EN/PT, coerência de versões, nomes dos fornecedores, o que os documentos dizem da licença e as licenças dos pacotes). As invocações estão no README dessa pasta, no repositório do
   código.
 - Os cenários de `scripts/e2e/golden-set.md` contra um ERP real, para tudo o que toque em
   tools, automação do ERP, streaming ou cancelamento.
@@ -180,13 +183,14 @@ correr. A verificação tem três passos:
 
 #### Idiomas da documentação
 
-O inglês é canónico. Quatro documentos têm espelho em português — `README.pt.md`,
-`INSTALL.pt.md`, `docs/SECURITY-AND-PRIVACY.pt.md` e `docs/SKILLS.pt.md` — e a licença
-tem o seu em `LICENSE.pt`; o resto é só em inglês. No
+O inglês é canónico. Sete documentos têm espelho em português — `README.pt.md`,
+`INSTALL.pt.md`, `ROADMAP.pt.md`, `docs/SECURITY-AND-PRIVACY.pt.md`, `docs/SKILLS.pt.md`,
+`docs/USER-GUIDE.pt.md` e `docs/LICENSING.pt.md` — e a licença tem o seu em `LICENSE.pt`; o
+resto é só em inglês. No
 dia a dia basta tocar no ficheiro inglês; os espelhos sincronizam-se na release,
 e o `scripts/checks/Test-DocsSync.ps1` (corrido automaticamente pelo
 `Installer/build-installer.ps1`) chumba o build da release enquanto um espelho
-estiver atrasado. Se o PR mexe num dos quatro ficheiros espelhados e der para
+estiver atrasado. Se o PR mexe num dos ficheiros espelhados e der para
 atualizar a tradução no mesmo PR, melhor — senão, a release apanha.
 
 ---

@@ -14,7 +14,9 @@ What you ship (the build output for `AITOOL`):
 
 - `AITOOL.dll` (your code + embedded chat UI + embedded OSS deps).
 - `AITOOL.Reader.exe` and its `.config`: the program AITOOL starts to open received documents.
-- `ReportEngine.dll`, which is excluded from the Costura bundle and always ships loose.
+- `ReportEngine.dll`, which is excluded from the Costura bundle and always ships loose. It has
+  a bundle of its own: 16 SAP Crystal Reports .NET assemblies (`CrystalDecisions.*`), the
+  interop assemblies they name and the DevExpress assemblies it uses.
 - The loose, Costura-excluded dependencies that sit next to it: `AITOOL.Core.dll`, `Shared.Config.dll`, `OpenAI.dll`,
   `FluentResults.dll`, `NLog.dll`, `Dapper.dll`, `System.Data.SqlClient.dll`,
   `System.Text.Json.dll`, `System.Text.Encodings.Web.dll`,
@@ -22,6 +24,8 @@ What you ship (the build output for `AITOOL`):
   `FlaUI.Core.dll`, `FlaUI.UIA3.dll`, `Interop.UIAutomationClient.dll`, and the loose
   DevExpress/first-party set produced by the build (see the Costura configuration in
   `FodyWeavers.xml`).
+- `sql\AI_Schema.sql`, the script a database administrator runs where the ERP's login may not
+  create tables, and `THIRD-PARTY-NOTICES.md`.
 
 **DevExpress is shipped, and deliberately so.** The setup carries 49 DevExpress 21.2.3
 assemblies, about 171 MB of the roughly 250 MB staged (the setup itself compresses to
@@ -36,8 +40,12 @@ repository requires your own DevExpress WinForms licence** for anything beyond t
 assemblies a licensed PRIMAVERA installation already provides — a DevExpress subscription is
 a separate commercial product and this repository grants no rights to it.
 
-What you do **not** ship: the PRIMAVERA/Cegid SDK or the WebView2 runtime — these come from
-the host machine. The `Lib/` folder is compile-time only and is not part of any output; see
+**The Crystal Reports .NET assemblies are shipped inside `ReportEngine.dll`.** They remain the
+property of SAP and are governed by SAP's terms. The Crystal Reports runtime itself, with the
+native print engine, is not part of the setup.
+
+What you do **not** ship: the PRIMAVERA/Cegid SDK, the Crystal Reports runtime or the WebView2
+runtime — these come from the host machine. The `Lib/` folder is compile-time only and is not part of any output; see
 [Lib/README.md](Lib/README.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 This model is suitable for the Cegid/PRIMAVERA extension portal and can be published now.
@@ -68,14 +76,16 @@ from a licensed installation. The cost is that the build then depends on where P
 installed, which breaks CI and every new contributor's first clone — the exact problem
 `Lib/` exists to avoid.
 
-Nothing else blocks publication of the binary. The repository contains no secrets (`appsettings.*.json`
-are gitignored; only `.example` variants are tracked) and the ReportEngine module carries no
-commercial binaries of its own.
+The repository contains no secrets (`appsettings.*.json` are gitignored; only `.example`
+variants are tracked). `ReportEngine/Lib/` holds 18 reference copies of the Crystal Reports
+assemblies, which belong to SAP; the build does not read them. The compiled `ReportEngine.dll`
+does carry those assemblies, taken from the Crystal installation of the build machine; see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Building
 
 Building from source is available to source licensees under a written agreement — see
 [COMMERCIAL.md](COMMERCIAL.md). No ERP installation is required to compile (references
 resolve from `Lib/`); a licensed PRIMAVERA v10 (SG100) environment is required to deploy
-and run. The short version for the README reader is in
-[README.md](README.md#build-source-licensees).
+and run. How to ask for access is in
+[CONTRIBUTING.md](CONTRIBUTING.md#development-source-access).

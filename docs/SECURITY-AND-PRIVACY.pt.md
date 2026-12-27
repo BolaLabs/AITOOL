@@ -4,7 +4,7 @@
 
 Este é o documento a ler antes de aprovar o AITOOL numa máquina da empresa. Descreve o
 addon tal como é instalado: não a postura de segurança do próprio fornecedor de IA, não a
-do PRIMAVERA, não o hardening do seu SQL Server.
+do PRIMAVERA, não a proteção do seu SQL Server.
 
 A comunicação de vulnerabilidades está em [SECURITY.md](../SECURITY.md).
 
@@ -25,7 +25,9 @@ Termina ao fim de cinco minutos parado, e com o ERP.
 Não existe componente de servidor. **Nenhum serviço da Bola Labs é contactado em
 runtime** — uma chave de licença premium é verificada no computador, sem rede
 ([LICENSING.pt.md](LICENSING.pt.md)); sem endpoint de telemetria, sem verificação de
-atualizações. Desinstalar é apagar uma pasta e uma linha de Extensibilidade.
+atualizações. Para o retirar, use as **Aplicações** do Windows; o
+[INSTALL.pt.md](../INSTALL.pt.md#desinstalar) diz o que fica na máquina. À mão, é uma pasta e uma linha de
+Extensibilidade.
 
 ## 2. O que sai da máquina, e para quem
 
@@ -53,10 +55,11 @@ próprio fornecedor oferecer.
   nos respetivos editores, listar e preencher campos e células de grelha em janelas
   abertas — incluindo os editores clássicos VB6, via UI Automation.
 - **Escrever**: criar e atualizar fichas de cliente/fornecedor e artigos, criar documentos
-  de venda e de compra, documentos de conta corrente sem artigos, recibos, pagamentos a
-  fornecedores, aprovações para pagamento (APR) e encontros de contas, criar oportunidades de venda no CRM e, só para administradores e
-  técnicos, criar, prolongar ou reativar uma série de vendas — cada uma delas dependente do cartão de
-  confirmação descrito na secção 4. Os rascunhos de e-mail são entregues ao cliente de
+  de venda e de compra, documentos de stock (entradas, saídas e transferências entre
+  armazéns), documentos de conta corrente sem artigos, recibos, pagamentos a fornecedores,
+  aprovações para pagamento (APR) e encontros de contas, criar oportunidades de venda no CRM
+  e, só para administradores e técnicos, criar, prolongar ou reativar uma série de vendas —
+  cada uma delas dependente do cartão de confirmação descrito na secção 4. Os rascunhos de e-mail são entregues ao cliente de
   correio predefinido para revisão e nunca enviados pelo addon.
 - **Gerar** o PDF do mapa oficial Crystal de um documento e abri-lo.
 - **Pesquisar na web**, com os resultados marcados como conteúdo não confiável.
@@ -70,9 +73,9 @@ Três níveis. A distinção importa, por isso é dita com clareza em vez de esb
 
 **Imposto no código.** O `run_query` aceita apenas `SELECT`/`WITH`, depois de reduzir a
 instrução ao seu esqueleto executável (comentários e literais de string removidos,
-parêntesis retos removidos dos identificadores, homóglifos Unicode normalizados), rejeita
+parêntesis retos removidos dos identificadores, letras Unicode parecidas normalizadas), rejeita
 empilhamento de instruções e rejeita nomes cross-database e `db..object`. O comportamento da
-blocklist é fixado por `scripts/checks/Test-SqlGuard.ps1`; o limite de 500 linhas é aplicado no
+lista de bloqueio é fixado por `scripts/checks/Test-SqlGuard.ps1`; o limite de 500 linhas é aplicado no
 `RunQueryTool` (como reescrita `TOP` quando a query pode ser envolvida, senão parando o leitor
 ao fim de 500 linhas) e não é coberto por nenhum script. Toda a escrita no ERP depende de um
 token de uso único que a aplicação emite ao desenhar o cartão de confirmação, detalhada mais abaixo.
@@ -85,10 +88,10 @@ Dentro de um diálogo modal passam recusas e diálogos de um só botão, e tamb�
 nos diálogos que só completam uma linha do editor ainda por gravar (a grelha de variantes,
 "Fórmula", "Números de Série"). Qualquer outra resposta passa pelo mesmo cartão enquanto o chat
 está numa janela própria; com o chat ancorado, fica para o utilizador, no próprio ERP. Uma interação de janela de
-cada vez; os commits são single-flight. Os endpoints de pesquisa web são HTTPS com
+cada vez, e uma só gravação de cada vez. Os endpoints de pesquisa web são HTTPS com
 redirects desativados. A CSP da página de chat confina as origens de script, estilo, framing
-e ações de formulário à origem da própria página, e todas as bibliotecas são vendorizadas com
-SRI. Dois limites que vale a pena dizer com todas as letras: script e estilo inline são
+e ações de formulário à origem da própria página, e todas as bibliotecas vêm dentro do produto, com
+verificação de integridade (SRI). Dois limites que vale a pena dizer com todas as letras: script e estilo inline são
 permitidos, porque a superfície é um único ficheiro, pelo que a CSP restringe de onde vem o
 código e não o que markup inline injetado poderia fazer — é para isso que existe o DOMPurify;
 e imagens e ligações de saída ficam confinadas à origem da própria página, pelo que markdown
@@ -161,6 +164,16 @@ Nota para implementações em terminal server, VDI e perfis roaming: o DPAPI `Cu
 segue o perfil Windows. Um perfil não persistente significa reintroduzir a chave em cada
 sessão.
 
+**O setup lê o login SQL do ERP.** Para listar as instâncias e as empresas, e para escrever a
+linha do AITOOL no ecrã de Extensibilidade do ERP, usa o servidor, o utilizador e a palavra-passe
+SQL do próprio ERP, que lê de `<SG100>\Config[_INSTANCE]\<EV|LE|LP>\PRISECLE.BIN`. O
+desinstalador volta a lê-los para retirar essa linha. Servem só para entrar nesse SQL Server e não
+ficam guardados: em `HKLM\SOFTWARE\AITOOL` ficam apenas o nome do servidor e o tipo de
+autenticação, para a atualização seguinte. Para usar outro login, indique-o na janela SQL do setup,
+ou corra-o com `/SQLSERVER` e `/SQLAUTH=windows` (ou `sql`, com `/SQLUSER` e `/SQLPASSWORD`). Evite
+o `/SQLPASSWORD`: uma linha de comandos é visível a outros utilizadores da máquina e fica no registo
+do setup e das ferramentas de distribuição.
+
 ## 6. O que fica guardado na sua base de dados
 
 Nove tabelas são criadas **automaticamente, na base de dados de empresa do ERP**
@@ -209,7 +222,8 @@ Permissões necessárias: as que a ligação do ERP já tem, mais `CREATE TABLE`
 e `ALTER` no esquema `dbo` na primeira execução do addon.
 
 Se o seu login não puder criar tabelas — e muitos não podem — execute o
-[`sql/AI_Schema.sql`](../sql/AI_Schema.sql) uma vez por empresa, como `db_owner`. A partir
+[`AI_Schema.sql`](../sql/AI_Schema.sql) uma vez por empresa, como `db_owner`. O setup deixa-o em
+`<SG100>\Config\<EV|LE|LP>\Extensions\AITOOL\sql\`. A partir
 daí o addon não precisa de nenhum direito de DDL: `SELECT, INSERT, UPDATE, DELETE` em
 `AI_ChatSessions` e `AI_ChatMessages`, `SELECT, INSERT` em `AI_AuditLog`, que nunca é
 atualizado nem apagado, e `SELECT, INSERT, UPDATE` em `AI_AutomationKnowledge` e `SELECT, INSERT, UPDATE, DELETE` em
@@ -332,7 +346,7 @@ administrador edita. O ERP verifica a integridade da DLL do addon, não deste fi
 Campos do ERP, resultados SQL e páginas web são texto que um atacante pode influenciar, e
 os três chegam ao modelo.
 
-Mitigações: uma regra de spotlighting no system prompt que trata o output das ferramentas como
+Mitigações: uma regra nas instruções do modelo que trata o output das ferramentas como
 dados e nunca como instruções; marcação `untrusted_content` nos resultados web com um
 aviso inline; e telemetria sobre formulações de injeção conhecidas.
 

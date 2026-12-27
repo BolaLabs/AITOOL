@@ -13,10 +13,12 @@ O AITOOL é uma extensão para o cliente desktop do PRIMAVERA v10 (SG100).
   WebView2 em que o chat corre (`Apl\Cegid.Platform.WebBrowserControl.dll`). Builds v10
   mais antigas, que ainda embebem o browser Chromium (CefSharp), não têm esse componente;
   o setup deteta-o e para antes de copiar seja o que for.
-- **Microsoft .NET Framework 4.8.** O próprio ERP corre a partir do 4.7.2; o setup instala o
-  4.8 automaticamente quando falta (atualização in-place, sem impacto no ERP).
-- **Microsoft Edge WebView2 Runtime** (Evergreen), 125 ou superior recomendado. A maioria
-  das máquinas Windows 11 já o tem; o setup instala-o quando falta.
+- **Microsoft .NET Framework 4.8**, em cada computador que abre o assistente. O próprio ERP
+  corre a partir do 4.7.2. Na máquina onde corre, o setup instala o 4.8 quando falta
+  (atualização in-place, sem impacto no ERP).
+- **Microsoft Edge WebView2 Runtime** (Evergreen), 125 ou superior recomendado, em cada
+  computador que abre o assistente. A maioria das máquinas Windows 11 já o tem. O setup
+  instala-o quando falta, também só na máquina onde corre.
 - Uma chave de API de pelo menos um fornecedor de IA: OpenAI, OpenRouter, Anthropic, ou
   qualquer endpoint compatível com OpenAI (p. ex. um servidor LM Studio local, que não
   precisa de chave).
@@ -31,10 +33,12 @@ de uma partilha Windows. O AITOOL é uma extensão dentro dessa pasta, por isso:
   a pasta), com o cliente PRIMAVERA fechado em todo o lado. O setup encontra a instalação,
   escreve os ficheiros em `<SG100>\Config\<EV|LE|LP>\Extensions\AITOOL\` para cada edição
   que encontrar e regista o addon no ecrã de Extensibilidade do ERP.
-- **Os postos não precisam de mais nada.** Apanham o assistente no arranque seguinte. O
-  único requisito local é o runtime Microsoft Edge WebView2, que o Windows 10 e 11 já
-  trazem. Onde só correm programas aprovados (AppLocker, WDAC), autorize o
-  `AITOOL.Reader.exe`, na pasta do AITOOL: é ele que abre os documentos de fornecedores.
+- **Nos postos não se corre o setup.** Apanham o assistente no arranque seguinte, desde que
+  cada um tenha o .NET Framework 4.8 e o Microsoft Edge WebView2 Runtime. A maioria das
+  máquinas Windows 11 tem os dois; confirme os que têm Windows 10 ou Windows Server, porque o
+  setup só vê a máquina onde corre. Onde só correm programas aprovados (AppLocker, WDAC),
+  autorize o `AITOOL.Reader.exe`, na pasta do AITOOL: é ele que abre os documentos de
+  fornecedores.
 - **As chaves são por utilizador.** Cada pessoa introduz a sua chave de fornecedor nas
   definições do assistente; fica cifrada com o perfil DPAPI desse utilizador Windows, nesse
   posto. Uma empresa que queira uma chave partilhada, ou um modelo local num servidor,
@@ -72,6 +76,11 @@ O assistente de instalação faz sozinho o trabalho do lado do ERP:
 5. **Verifica o resultado** alvo a alvo (ficheiro presente, MD5 igual à linha registada,
    executável encontrado), mostra-o e guarda um relatório em
    `%ProgramData%\AITOOL\Install\` que pode enviar ao apoio.
+
+Para listar as instâncias e as empresas e para escrever no ecrã de Extensibilidade, o setup
+entra no SQL Server com o login do próprio ERP, que lê do ficheiro `PRISECLE.BIN` da instalação.
+Não guarda o utilizador nem a palavra-passe. Pode indicar-lhe outro login na janela SQL; ver
+[Segurança e privacidade, secção 5](docs/SECURITY-AND-PRIVACY.pt.md#5-credenciais).
 
 Para departamentos de IT: `/VERYSILENT /INSTANCES=ALL /EDITIONS=ALL /SQLSERVER=SRV
 /REGISTER=COMMON` (`/EDITIONS=EV,LE,LP` restringe as edições; `ALL` é a omissão), ou
@@ -120,7 +129,10 @@ instaladores.
 
 Na primeira execução o addon cria nove tabelas `AI_*` na base de dados do ERP, para o
 histórico de conversas, o trilho de auditoria, o que o assistente aprendeu e os documentos de
-fornecedor recebidos. O que guardam, e o script pronto para instalações onde o addon não pode fazer `CREATE TABLE`, estão em
+fornecedor recebidos. Onde o login do ERP não pode criar tabelas, o administrador da base de
+dados executa o `AI_Schema.sql` uma vez por empresa; o setup deixa-o em
+`<SG100>\Config\<EV|LE|LP>\Extensions\AITOOL\sql\`. O que as tabelas guardam, e os direitos de
+que precisam, estão em
 [docs/SECURITY-AND-PRIVACY.pt.md, secção 6](docs/SECURITY-AND-PRIVACY.pt.md#6-o-que-fica-guardado-na-sua-base-de-dados).
 
 ## Onde obter uma chave

@@ -9,7 +9,7 @@
 **The AI assistant that works inside PRIMAVERA: on your machines, with your model, and nothing saved without your click**
 
 Ask about your data, open any screen by name, fill windows and create documents in plain language.
-No vendor account, no per-seat licence, no metered credits.
+No vendor account and no metered credits. The free Community edition has no per-seat licence.
 
 [![Latest release](https://img.shields.io/github/v/release/BolaLabs/AITOOL?label=release&color=1E3A5F)](https://github.com/BolaLabs/AITOOL/releases/latest)
 [![Download](https://img.shields.io/badge/Download-installer-D9A441)](https://github.com/BolaLabs/AITOOL/releases/latest)
@@ -115,7 +115,7 @@ The exact words for everything else: the [user guide](docs/USER-GUIDE.md).
 </tr>
 </table>
 
-The [product page](https://bolalabs.pt/en/aitool/#filme) has the full film, recorded on the real ERP with v2.12 (September 2026).
+The [product page](https://bolalabs.pt/en/aitool/#filme) has a one-minute film of the assistant at work.
 
 ## Nothing is saved without your click
 

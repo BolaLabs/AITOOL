@@ -29,7 +29,7 @@ body:
     id: version
     attributes:
       label: AITOOL / Primavera version
-      placeholder: "AITOOL 2.13.0 · Primavera 10.0020.3514 Executive · instância DEFAULT (Settings → Diagnóstico, first line)"
+      placeholder: "AITOOL 2.29.2 · Primavera 10.0020.3514 Executive · instância DEFAULT (Settings → Diagnóstico, first line)"
     validations:
       required: true
   - type: textarea

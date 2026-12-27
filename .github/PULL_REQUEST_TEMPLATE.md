@@ -6,7 +6,7 @@
 
 ## Checklist
 
-- [ ] The English file is the one edited; if the document has a Portuguese mirror (`README.pt.md`, `INSTALL.pt.md`, `docs/SECURITY-AND-PRIVACY.pt.md`, `docs/SKILLS.pt.md`), it is updated too, or the PR says it is not
+- [ ] The English file is the one edited; if the document has a Portuguese mirror (`README.pt.md`, `INSTALL.pt.md`, `ROADMAP.pt.md`, `docs/SECURITY-AND-PRIVACY.pt.md`, `docs/SKILLS.pt.md`, `docs/USER-GUIDE.pt.md`, `docs/LICENSING.pt.md`), it is updated too, or the PR says it is not
 - [ ] Relative links point at files that exist in this repository
 - [ ] Version numbers, tool counts and feature claims match the current release (`CHANGELOG.md`)
 - [ ] No secrets, customer names or log excerpts with personal data

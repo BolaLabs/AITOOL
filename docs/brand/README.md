@@ -26,7 +26,7 @@ de verificação — se algo aparecer partido, o asset está partido.
 
 O símbolo é um monograma **A·i**: um "A" desenhado como cursor a apontar para
 cima, com um ponto dourado que é ao mesmo tempo o "i" e o utilizador no centro
-da conversa. Lê-se como assistente que eleva — não como mais um chatbot.
+da conversa. Lê-se como assistente que aponta o caminho — não como mais um chatbot.
 
 O universo de apoio é o **núcleo orbital**: um centro dourado com arcos e
 satélites, que representa o agente a orquestrar as ferramentas à volta do ERP.

@@ -66,7 +66,7 @@ key, which holds:
 | Organisation | The name the licence was issued to |
 | NIF | The company or companies it covers (an accounting office plan lists several) |
 | Plan | Pro, Gabinete, Parceiro or a trial |
-| Seats | Workstations included |
+| Seats | Workstations included in the plan. AITOOL shows the number; it does not count or block workstations |
 | Features | The premium features it enables |
 | Validity | End of the paid period plus 7 days |
 

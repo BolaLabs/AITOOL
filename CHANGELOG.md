@@ -8,6 +8,48 @@ Unreleased work is tracked under **Unreleased** until it is tagged.
 
 ## [Unreleased]
 
+## [2.29.2] - 2026-12-27
+
+### Highlights
+
+- **PDFs that failed now come out.** *Gera o PDF do orçamento ORC 2023/2* works again when the series has no map, with a
+  data sheet that is easy to read, and internal documents print with the map of the company.
+- **The database script comes with the installation.** Where the ERP's login may not create tables, the messages ask
+  the database administrator to run `AI_Schema.sql`. The file is now in the AITOOL folder, and the messages say where.
+- **The third-party notices are installed too**, as the licence says.
+- **The licence says which SAP files AITOOL carries.** The report module embeds the .NET assemblies of SAP Crystal
+  Reports; the texts said that no SAP binary was distributed.
+
+### Added
+
+- `sql\AI_Schema.sql` and `THIRD-PARTY-NOTICES.md` are installed next to the extension.
+
+### Changed
+
+- The licence (now version 1.4) says that the report module embeds the .NET assemblies of SAP Crystal Reports, which
+  remain the property of SAP and are governed by SAP's terms. Nothing else changes in it, and nothing was added to or
+  removed from the reports.
+- The library that makes the PDF data sheets, PDFsharp, is back at the version with a permissive licence (MIT). The one
+  in versions 2.23.0 to 2.29.1 was under AGPL-3.0.
+- The third-party notices list what the setup really carries: the SAP files, the IBM Plex fonts, every .NET library and
+  the libraries inside Mermaid. They now have the copyright of each one and the full text of the licences.
+- The messages about missing `AI_*` tables, and the user guide, give the folder where the script is.
+- In Windows **Apps** and in the setup, the product is now called "AITOOL — Assistente de IA para o PRIMAVERA".
+
+### Fixed
+
+- *Gera o PDF do orçamento ORC 2023/2*, when the series has no map, failed in versions 2.23.0 to 2.29.1 with "Não foi
+  possível gerar o PDF". The data sheet is made again, and it is now readable: Portuguese dates and amounts, long
+  descriptions in full, totals at the end, and on every page that it is not the official document.
+- The PDF of an internal document (a stock entry, a production plan, an internal request) never used the map of its
+  series: the assistant said that the series had none, even when it did. It now prints with the company's map.
+- Windows showed version 0.0.0.0 in the properties of `AITOOL.Core.dll` and `Shared.Config.dll`. They now show the
+  version of the product.
+- The installation guide said that workstations need nothing else. Each one needs the .NET Framework 4.8 and the
+  WebView2 Runtime, and the setup only checks the machine where it runs.
+- The security documents did not say that the setup reads the SQL login of the ERP, that the assistant saves stock
+  documents, and that the DevExpress files come with the setup. They do now.
+
 ## [2.29.1] - 2026-12-27
 
 ### Highlights

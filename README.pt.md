@@ -9,7 +9,7 @@
 **O assistente de IA que trabalha dentro do PRIMAVERA: nas suas máquinas, com o seu modelo, e nada gravado sem o seu clique**
 
 Pergunte pelos seus dados, abra qualquer ecrã pelo nome, preencha janelas e crie documentos em linguagem corrente.
-Sem conta no fabricante, sem licença por posto, sem créditos a contar.
+Sem conta no fabricante e sem créditos a contar. A edição Community, gratuita, não tem licença por posto.
 
 [![Última versão](https://img.shields.io/github/v/release/BolaLabs/AITOOL?label=vers%C3%A3o&color=1E3A5F)](https://github.com/BolaLabs/AITOOL/releases/latest)
 [![Descarregar](https://img.shields.io/badge/Descarregar-instalador-D9A441)](https://github.com/BolaLabs/AITOOL/releases/latest)
@@ -115,7 +115,7 @@ As palavras exatas para tudo o resto: o [guia do utilizador](docs/USER-GUIDE.pt.
 </tr>
 </table>
 
-A [página do produto](https://bolalabs.pt/pt/aitool/#filme) tem o filme completo, gravado no ERP real com a v2.12 (setembro de 2026).
+A [página do produto](https://bolalabs.pt/pt/aitool/#filme) tem um filme de um minuto com o assistente a trabalhar.
 
 ## Nada é gravado sem o seu clique
 

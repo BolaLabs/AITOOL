@@ -1,5 +1,5 @@
 Licença Community do AITOOL
-Versão 1.3, dezembro de 2026
+Versão 1.4, dezembro de 2026
 
 Copyright (c) 2025-2026 Bruno Marques - Bola Labs. Todos os direitos reservados.
 
@@ -70,11 +70,14 @@ open source.
 4. Componentes de terceiros
 
    O Software corre dentro de uma instalação PRIMAVERA v10 que tem de licenciar
-   à Cegid separadamente; nenhum binário da Cegid ou da SAP é distribuído com
-   ele. O instalador transporta o runtime DevExpress ao abrigo dos termos de
-   redistribuição da DevExpress, e o Software incorpora componentes open source
-   sob as respetivas licenças, listados em THIRD-PARTY-NOTICES.md. Essas
-   licenças continuam a aplicar-se a esses componentes.
+   à Cegid separadamente; nenhum binário da Cegid é distribuído com ele. O
+   instalador transporta o runtime DevExpress ao abrigo dos termos de
+   redistribuição da DevExpress. O módulo de mapas incorpora os assemblies .NET
+   do SAP Crystal Reports, que continuam a ser propriedade da SAP e se regem
+   pelos termos da SAP. O Software incorpora também componentes open source sob
+   as respetivas licenças. Todos estão listados em THIRD-PARTY-NOTICES.md, que é
+   instalado com o Software. Esses termos e licenças continuam a aplicar-se a
+   esses componentes.
 
 5. Dados e rede
 

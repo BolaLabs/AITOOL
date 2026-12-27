@@ -1,60 +1,70 @@
 # Third-Party Notices
 
 AITOOL is licensed under the [AITOOL Community License](LICENSE). **That licence covers only
-the software authored by Bruno Marques / BolaLabs.** It does **not** apply
-to, and grants no rights in, the third-party components listed below (including the
-Primavera/Cegid ERP SDK, DevExpress and other commercial libraries), each of which
-remains governed by its own license. No Cegid or SAP binary is redistributed by this
-project — those are provided by the Primavera host environment at runtime, or are
-build-time prerequisites you must obtain under your own license. The one commercial
-component the setup does carry is the DevExpress WinForms runtime, under DevExpress's
-redistribution terms; see [DISTRIBUTION.md](DISTRIBUTION.md).
+AITOOL itself.** It does **not** apply to, and grants no rights in, the third-party
+components listed below (including the Primavera/Cegid ERP SDK, DevExpress, SAP Crystal
+Reports and other commercial libraries), each of which remains governed by its own license.
 
-This is a good-faith inventory; each component is authoritative for its own terms.
+No Cegid binary is distributed with AITOOL: the licensed Primavera installation provides
+them at runtime. The setup carries two commercial components: the DevExpress WinForms
+runtime, under DevExpress's redistribution terms, and the .NET assemblies of SAP Crystal
+Reports, embedded in the report module (`ReportEngine.dll`), which remain the property of
+SAP and are governed by SAP's terms. See [DISTRIBUTION.md](DISTRIBUTION.md).
 
-## Host-provided / build prerequisites (commercial)
+This file is installed with AITOOL, in the folder of the extension. It is a good-faith
+inventory; each component is authoritative for its own terms.
+
+## Commercial components and host prerequisites
 
 | Component | Owner | Role | How it is obtained |
 | ----------- | ------- | ------ | -------------------- |
 | Primavera / Cegid ERP SDK (`Primavera.Extensibility.*`, `*US100.dll`, `Std*100.dll`, …) | Cegid / PRIMAVERA | ERP integration (BSO/PSO, entities, navigation) | **At runtime:** provided by the licensed Primavera v10 (SG100) installation the addon is loaded into. **At build time:** 116 reference assemblies are vendored in `Lib/`, **as is and with no warranty**, so the solution compiles without an ERP present. Every reference is `<Private>False</Private>` — nothing is copied to the output, packaged, or loaded from those copies. They are not covered by this repository's license and it grants no rights to them; building from this repository requires your own valid Primavera/Cegid licensing. See [Lib/README.md](Lib/README.md). |
-| DevExpress WinForms 21.2.3 | Developer Express Inc. | UI controls (grid, ribbon, editors) | **At runtime:** the setup installs 49 DevExpress assemblies alongside the addon, under DevExpress's redistribution terms — a Primavera installation supplies most but not all of the ones this addon uses. Same version as the host, so nothing in the ERP process is downgraded. **At build time:** not vendored; developing against this repository requires your own DevExpress WinForms licence. |
+| DevExpress WinForms 21.2.3 | Developer Express Inc. | UI controls (grid, ribbon, editors) | **At runtime:** the setup installs 49 DevExpress assemblies alongside the addon, under DevExpress's redistribution terms — a Primavera installation supplies most but not all of the ones this addon uses. Same version as the host, so nothing in the ERP process is downgraded. `ReportEngine.dll` also embeds its own copies of the DevExpress assemblies it uses. **At build time:** not vendored; developing against this repository requires your own DevExpress WinForms licence. |
+| SAP Crystal Reports (`CrystalDecisions.*`) | SAP | Official report PDFs and printing | **At runtime:** 16 .NET assemblies are embedded in `ReportEngine.dll`; see the next section. The Crystal Reports runtime itself (the native print engine) is not distributed with AITOOL. **At build time:** requires SAP Crystal Reports for Visual Studio under your own licence. |
 | Microsoft Edge WebView2 Runtime | Microsoft | Embedded chat web UI | Installed on the end-user machine (Evergreen WebView2 Runtime). Not redistributed by AITOOL. |
 
-## ReportEngine module (commercial — only if that module is shipped)
+## Report module (`ReportEngine.dll`)
 
-The `ReportEngine` project references four SAP Crystal Reports assemblies
-(`CrystalReports.Engine`, `ReportSource`, `Shared`, `Windows.Forms`) plus DevExpress
-v21.2. These carry redistribution-restrictive licenses and are **not** relicensed by
-AITOOL's Community License. If `ReportEngine` is not part of a given distribution, the Crystal
-half of this section does not apply.
+The build embeds these files in `ReportEngine.dll`. They are **not** relicensed by AITOOL's
+Community License.
 
-`ReportEngine/Lib/` holds 18 reference copies of the Crystal Reports closure, **as is and
-with no warranty**, so the compile surface is legible without installing the runtime first.
-Nothing resolves from that folder — the project has no `HintPath` and Crystal is resolved
-from the GAC — and nothing from it is staged into the setup. Building or customising
-reports requires SAP Crystal Reports for Visual Studio under your own licence. The README in
-`ReportEngine/Lib/` (source repository only) lists those files.
+| Files | Owner |
+| ------- | ------- |
+| `CrystalDecisions.CrystalReports.Engine`, `CrystalDecisions.ReportSource`, `CrystalDecisions.Shared`, `CrystalDecisions.Windows.Forms` and 12 `CrystalDecisions.ReportAppServer.*` (`ClientDoc`, `CommLayer`, `CommonControls`, `CommonObjectModel`, `Controllers`, `CubeDefModel`, `DataDefModel`, `DataSetConversion`, `ObjectFactory`, `Prompting`, `ReportDefModel`, `XmlSerialize`) | SAP. They remain the property of SAP and are governed by SAP's terms. |
+| `ShockwaveFlashObjects`, `AxShockwaveFlashObjects` | Interop assemblies for the Adobe Flash control, named by the Crystal report viewer and taken from the same SAP installation. The Flash control itself is not included. |
+| `stdole` | Microsoft. Interop assembly for OLE Automation. |
+
+The source repository also keeps 18 reference copies of these files in `ReportEngine/Lib/`,
+**as is and with no warranty**, so the compile surface is legible without installing the
+Crystal runtime first. The build does not read that folder: it takes Crystal from the
+installation on the build machine. The README in `ReportEngine/Lib/` lists the files.
 
 ## Open-source dependencies (NuGet)
 
 Resolved via NuGet at build time (the OpenAI SDK is a vendored project; its upstream notice is in `OpenAI.SDK/LICENSE`) and bundled with the addon. Each is governed by its own
-license; consult the package for authoritative terms.
+license; the texts are at the end of this file.
 
-| Package | Purpose | License (typical) |
-| --------- | --------- | ------------------- |
-| OpenAI .NET SDK (Betalgo-derived, vendored in `/OpenAI.SDK`, Copyright (c) 2022 Betalgo) | OpenAI / OpenAI-compatible client | MIT |
-| Dapper | Lightweight SQL data access | Apache-2.0 |
-| NLog | Logging | BSD-3-Clause |
-| Sentry / Sentry.NLog | Error monitoring | MIT |
-| PDFsharp | PDF rendering of ERP documents | MIT |
-| ZXing.Net | Reads the QR code of supplier invoices on the computer | Apache-2.0 |
-| Costura.Fody / Fody | Assembly embedding at build | MIT |
-| FluentResults | Result pattern | MIT |
-| FlaUI.Core / FlaUI.UIA3 | UI Automation used to drive the ERP's own windows | MIT |
-| Interop.UIAutomationClient | COM interop assembly for the Windows UI Automation API, pulled in by FlaUI.UIA3 | MIT (FlaUI) |
-| System.Management | WMI queries (process and window discovery) | MIT |
-| System.Text.Json, System.Net.Http.Json, System.Text.Encodings.Web, System.Data.SqlClient, Microsoft.Extensions.* , Microsoft.Bcl.AsyncInterfaces, System.Resources.Extensions | Runtime/framework support | MIT |
-| Microsoft.SourceLink.GitHub | Build-time only (source link metadata); not shipped | MIT |
+| Package | Purpose | License | Copyright |
+| --------- | --------- | --------- | --------- |
+| OpenAI .NET SDK (Betalgo-derived, vendored in `/OpenAI.SDK`) | OpenAI / OpenAI-compatible client | MIT | Copyright (c) 2022 Betalgo |
+| Dapper | Lightweight SQL data access | Apache-2.0 | Copyright 2019 Stack Exchange, Inc. |
+| NLog | Logging | BSD-3-Clause | Copyright (c) 2004-2024 Jaroslaw Kowalski <jaak@jkowalski.net>, Kim Christensen, Julian Verdurmen |
+| Sentry / Sentry.NLog | Error monitoring | MIT | Copyright (c) 2018 Sentry |
+| PDFsharp 6.2.4 | PDF rendering of ERP documents | MIT | Copyright (c) 2001-2026 empira Software GmbH, Troisdorf (Cologne Area), Germany |
+| ZXing.Net | Reads the QR code of supplier invoices on the computer | Apache-2.0 | Copyright 2012 ZXing.Net authors; Copyright 2007 ZXing authors |
+| Costura.Fody / Fody | Assembly embedding at build; the small `Costura` loader is part of `AITOOL.dll` and `ReportEngine.dll` | MIT | Copyright (c) 2012 Simon Cropp and contributors; Copyright (c) The Fody Team and contributors |
+| FluentResults | Result pattern | MIT | Copyright (c) 2021 Michael Altmann |
+| FlaUI.Core / FlaUI.UIA3 | UI Automation used to drive the ERP's own windows | MIT | Copyright (c) 2016-2024 |
+| Interop.UIAutomationClient | COM interop assembly for the Windows UI Automation API, pulled in by FlaUI.UIA3 | MIT | Copyright (c) 2019 Roman |
+| Microsoft .NET libraries: Microsoft.Extensions.\*, Microsoft.Bcl.AsyncInterfaces, Microsoft.Bcl.HashCode, System.Buffers, System.CodeDom, System.Collections.Immutable, System.Data.SqlClient, System.Diagnostics.DiagnosticSource, System.Formats.Nrbf, System.IO.Hashing, System.IO.Pipelines, System.Memory, System.Net.Http.Json, System.Numerics.Vectors, System.Reflection.Metadata, System.Resources.Extensions, System.Runtime.CompilerServices.Unsafe, System.Security.Cryptography.Pkcs, System.Text.Encodings.Web, System.Text.Json, System.Threading.Tasks.Extensions | Runtime/framework support | MIT | Copyright (c) .NET Foundation and Contributors; (c) Microsoft Corporation. The .NET packages have [notices of their own](https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT) |
+| Microsoft.SourceLink.GitHub | Build-time only (source link metadata); not shipped | MIT | Copyright (c) .NET Foundation and Contributors |
+
+The build also copies some assemblies of the .NET Framework 4.8 itself, which belong to
+Microsoft and are covered by the .NET Framework terms: `System.Net.Http`,
+`System.Windows.Forms`, `System.Xml` and `System.Xml.Linq` as loose files, and
+`Microsoft.CSharp`, `Microsoft.VisualBasic`, `System.Data`, `System.Data.DataSetExtensions`,
+`System.Drawing`, `System.Runtime.Serialization`, `System.ServiceModel`, `System.Web`,
+`System.Xaml`, `System.Xml.Linq` and `WindowsFormsIntegration` embedded in `AITOOL.dll`.
 
 ## Installer
 
@@ -69,12 +79,45 @@ Bundled as files under `UI/Resources/Chat/vendor/` (and copied next to the addon
 deploy time) so the chat renders fully offline. Versions are pinned and each file's
 Subresource Integrity (SRI) hash is enforced by `index.html`.
 
-| Component | Version | Purpose | License |
-| ----------- | --------- | --------- | --------- |
-| [marked](https://github.com/markedjs/marked) | 11.0.0 | Markdown rendering | MIT |
-| [DOMPurify](https://github.com/cure53/DOMPurify) | 3.0.6 | HTML sanitization (XSS protection) | Apache-2.0 OR MPL-2.0 (dual) |
-| [highlight.js](https://github.com/highlightjs/highlight.js) (+ Atom One Dark theme) | 11.9.0 | Code syntax highlighting | BSD-3-Clause |
-| [Mermaid](https://github.com/mermaid-js/mermaid) | 10.9.0 | Diagram rendering (lazy-loaded) | MIT |
+| Component | Version | Purpose | License | Copyright |
+| ----------- | --------- | --------- | --------- | --------- |
+| [marked](https://github.com/markedjs/marked) | 11.0.0 | Markdown rendering | MIT; Markdown itself, BSD-3-Clause | Copyright (c) 2018+, MarkedJS; Copyright (c) 2011-2018, Christopher Jeffrey; Markdown: Copyright © 2004, John Gruber |
+| [DOMPurify](https://github.com/cure53/DOMPurify) | 3.0.6 | HTML sanitization (XSS protection) | Apache-2.0 OR MPL-2.0 (dual), used under Apache-2.0 | Copyright 2023 Dr.-Ing. Mario Heiderich, Cure53 |
+| [highlight.js](https://github.com/highlightjs/highlight.js) (+ Atom One Dark theme) | 11.9.0 | Code syntax highlighting | BSD-3-Clause | Copyright (c) 2006, Ivan Sagalaev |
+| [Mermaid](https://github.com/mermaid-js/mermaid) | 10.9.0 | Diagram rendering (lazy-loaded) | MIT; see below for the libraries inside the file | Copyright (c) 2014 - 2022 Knut Sveidqvist |
+| [IBM Plex Sans](https://github.com/IBM/plex) (variable font) | 3.201 | Text of the chat | SIL Open Font License 1.1 | Copyright 2019 IBM Corp. |
+| [IBM Plex Mono](https://github.com/IBM/plex) (400 and 500) | 2.3 | Code in the chat | SIL Open Font License 1.1 | Copyright 2017 IBM Corp. |
+
+### Libraries inside the Mermaid file
+
+`mermaid.min.js` is the file Mermaid publishes, unchanged. It carries the libraries Mermaid
+depends on:
+
+| Library | License | Copyright |
+| --------- | --------- | --------- |
+| elkjs (Eclipse Layout Kernel) | EPL-2.0 | Copyright (c) 2017 Kiel University and others. The source code is available under the [Eclipse Public License 2.0](https://www.eclipse.org/legal/epl-2.0/) at [github.com/kieler/elkjs](https://github.com/kieler/elkjs) |
+| d3 and its modules, internmap | ISC | Copyright 2010-2023 Mike Bostock |
+| d3-delaunay, delaunator | ISC | Copyright 2018-2021 Observable, Inc.; Copyright 2021 Mapbox; Copyright (c) 2017, Mapbox |
+| d3-geo, part from GeographicLib | MIT | Copyright 2008-2012 Charles Karney |
+| d3-scale-chromatic, colours from ColorBrewer | Apache-2.0 | Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University |
+| d3-ease, d3-sankey | BSD-3-Clause | Copyright 2010-2021 Mike Bostock; Copyright 2001 Robert Penner; Copyright 2015, Mike Bostock |
+| DOMPurify 3.0.9 | Apache-2.0 OR MPL-2.0 (dual), used under Apache-2.0 | Copyright Dr.-Ing. Mario Heiderich, Cure53 |
+| web-worker | Apache-2.0 | Copyright 2020 Google LLC |
+| cytoscape, cytoscape-cose-bilkent | MIT | Copyright (c) 2016-2023, The Cytoscape Consortium |
+| cose-base, layout-base | MIT | Copyright (c) 2019 - present, iVis@Bilkent |
+| dagre-d3-es, from dagre and dagre-d3 | MIT | Copyright (c) 2012-2014 Chris Pettitt; Copyright (c) 2022-2024 Thibaut Lassalle, David Newell, Alois Klink, Sidharth Vinod and dagre-es contributors |
+| dayjs | MIT | Copyright (c) 2018-present, iamkun |
+| js-yaml 4.1.0 | MIT | Copyright (C) 2011-2015 by Vitaly Puzrin |
+| katex | MIT | Copyright (c) 2013-2020 Khan Academy and other contributors |
+| khroma | MIT | Copyright (c) 2019-present Fabio Spampinato, Andrew Maney |
+| lodash-es | MIT | Copyright OpenJS Foundation and other contributors; based on Underscore.js, copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors |
+| mdast-util-from-markdown, mdast-util-to-string, micromark, unist-util-stringify-position, character-entities, decode-named-character-reference | MIT | Copyright (c) Titus Wormer |
+| non-layered-tidy-tree-layout | MIT | Copyright (c) 2019 Michael Wong |
+| @braintree/sanitize-url | MIT | Copyright (c) 2017 Braintree |
+| robust-predicates | Unlicense (public domain) | Vladimir Agafonkin |
+| stylis | MIT | Copyright (c) 2016-present Sultan Tarimo |
+| ts-dedent | MIT | Copyright (c) 2018 Tamino Martinius |
+| uuid | MIT | Copyright (c) 2010-2020 Robert Kieffer and other contributors |
 
 ## Anthropic / OpenAI / OpenRouter APIs
 
@@ -82,3 +125,381 @@ AITOOL is a client of third-party AI APIs (OpenAI, OpenRouter, Anthropic, or any
 OpenAI-compatible endpoint you configure). Use of those services is governed by the
 respective provider's terms and data-usage policies. See [SECURITY.md](SECURITY.md)
 for what data is sent.
+
+## Licence texts
+
+Each text applies to the components that name it above, with their copyright lines.
+
+### MIT License
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER 
+DEALINGS IN THE SOFTWARE.
+```
+
+### BSD 3-Clause License
+
+In NLog the third condition names Jaroslaw Kowalski instead of the copyright holder, in d3-ease
+and d3-sankey the author, and in Markdown the name "Markdown".
+
+```text
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### ISC License
+
+```text
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+```
+
+### Apache License 2.0
+
+```text
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```
+
+### SIL Open Font License 1.1
+
+```text
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```

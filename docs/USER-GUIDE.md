@@ -1,7 +1,7 @@
 ﻿# AITOOL user guide
 
-For people who use the assistant inside PRIMAVERA v10 every day: accounting, sales, purchasing,
-back office. Installation is in [INSTALL.md](../INSTALL.md); what the product is and how it is
+For people who use the assistant inside PRIMAVERA v10 every day: sales, purchasing,
+stock, current accounts. Installation is in [INSTALL.md](../INSTALL.md); what the product is and how it is
 built, in the [README](../README.md).
 
 The examples come from DEMOV10, Cegid's demo company. Replace codes such as `SOFRIO`, `F0003` or
@@ -814,7 +814,7 @@ requests that look things up or open windows are kept; those that ask for confir
 | *Ler faturas de fornecedor faz parte do AITOOL Pro* | No active key for this company. Paste it in *Definições › Licença* |
 | *Para criar ou alterar fichas e documentos, comece primeiro os 90 dias grátis desta empresa* | Nobody started the 90 days of this company yet. Press **Começar os 90 dias** above the message box and ask again |
 | *Só quem pode criar fichas ou documentos com o assistente começa os 90 dias* | Your permissions do not let you create anything with the assistant. Ask an ERP supervisor |
-| *Não foi possível guardar o início na base de dados desta empresa* | No day counts. Whoever runs the database has to run [`sql/AI_Schema.sql`](../sql/AI_Schema.sql) and give the ERP login the rights it lists |
+| *Não foi possível guardar o início na base de dados desta empresa* | No day counts. Whoever runs the database has to run `AI_Schema.sql` and give the ERP login the rights it lists. The file is in `SG100\Config\EV\Extensions\AITOOL\sql` (`LE` or `LP` instead of `EV`, depending on the edition) |
 | *Criar ou alterar fichas e documentos precisa agora do AITOOL Pro* | The 90 days or the licence of this company ended. Ask for a key in *Definições › Licença*. Meanwhile, ask the assistant to fill in the ERP window and save it yourself |
 | *À espera do ERP* | See whether the ERP has a window open and answer it. The card then says whether it was saved; do not repeat the request |
 | *Aguarde o fim da resposta para confirmar* | The assistant is still answering. Wait for it to end |
@@ -830,7 +830,7 @@ requests that look things up or open windows are kept; those that ask for confir
 | *Este PDF é uma folha de dados* | The series has no report assigned in the ERP, or the report file is missing. Ask whoever manages the ERP to assign it |
 | *Não foi possível guardar o ficheiro* | If it is open in Excel, close it and try again |
 | *Sem permissão para guardar nessa pasta* | Choose another folder |
-| *O histórico desta conversa não vai ser guardado* (DB_002) | The chat still works. Ask the database administrator to run `sql/AI_Schema.sql` |
+| *O histórico desta conversa não vai ser guardado* (DB_002) | The chat still works. Ask the database administrator to run `AI_Schema.sql`, which is in `SG100\Config\EV\Extensions\AITOOL\sql` (`LE` or `LP` instead of `EV`, depending on the edition) |
 | *Os componentes de formatação do chat não carregaram* (UI_003) | Reinstall AITOOL |
 
 ### The assistant does not open

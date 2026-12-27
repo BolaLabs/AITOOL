@@ -93,17 +93,28 @@ This project follows these security practices:
   no telemetry endpoint of ours.
 - Pointing the addon at a local OpenAI-compatible endpoint keeps all of it on the machine.
 
+### The setup and the ERP's SQL login
+
+- The setup reads the SQL server, user and password of the ERP itself, from
+  `<SG100>\Config[_INSTANCE]\<EV|LE|LP>\PRISECLE.BIN`, to list the instances and companies and to
+  write the line of AITOOL in the Extensibility screen. The uninstaller reads them again to remove
+  that line.
+- They are used only to sign in to that SQL Server and are not stored. Only the server name and
+  the kind of authentication stay in `HKLM\SOFTWARE\AITOOL`.
+- Another login can be used instead: see
+  [docs/SECURITY-AND-PRIVACY.md](docs/SECURITY-AND-PRIVACY.md#5-credentials).
+
 ### ERP access
 
 - **Writes exist and are deliberate.** The assistant can create customer and supplier
-  records, articles, sales and purchase documents, customer receipts, supplier payments,
-  payment approvals (APR), encontros de contas and CRM sales opportunities, update records,
-  extend a sales series (administrators and technicians only), and drive ERP windows. E-mail
-  drafts open in the default mail client and are never sent by the addon. It cannot post
-  accounting entries, void or delete documents, or write directly to ERP tables — writes go
-  through the PRIMAVERA BSO object model
-  (`ErpCreationService`), so the ERP's own validation runs and document numbers are
-  ERP-assigned. Commits are single-flight.
+  records, articles, sales and purchase documents, stock documents (entries, exits and
+  transfers between warehouses), current-account documents without articles, customer receipts,
+  supplier payments, payment approvals (APR), encontros de contas and CRM sales opportunities,
+  update records, extend a sales series (administrators and technicians only), and drive ERP
+  windows. E-mail drafts open in the default mail client and are never sent by the addon. It
+  cannot post accounting entries, void or delete documents, or write directly to ERP tables —
+  writes go through the PRIMAVERA BSO object model (`ErpCreationService`), so the ERP's own
+  validation runs and document numbers are ERP-assigned. Commits are single-flight.
 - **How confirmation actually works.** Write tools take a `confirm` flag. With it false the
   ERP validates the draft and returns a preview without saving. The application renders that
   preview as a confirmation card and, while doing so, issues a single-use token: valid for 15
@@ -190,7 +201,8 @@ This project uses the following third-party components:
 |-----------|------------------------|
 | OpenAI SDK (Betalgo) | API keys stored securely |
 | WebView2 | Runs in Edge sandbox; navigation is default-deny |
-| DevExpress | Provided by the ERP (21.2); checked by the setup, not shipped |
+| DevExpress WinForms 21.2.3 | Same version as the ERP. The setup installs 49 of its assemblies next to the addon, for the ones a PRIMAVERA installation may lack |
+| SAP Crystal Reports | Its .NET assemblies are embedded in `ReportEngine.dll`; the report engine itself is the one installed with the ERP |
 | FlaUI (UIA3) | Drives the ERP's own windows; every mutating action is audited |
 | System.Data.SqlClient | Runs on the ERP's connection; `run_query` is read-only by application guard |
 | Costura.Fody | Embeds dependencies into the assembly at build time |

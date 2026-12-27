@@ -1,7 +1,7 @@
 ﻿# Guia do utilizador do AITOOL
 
-Para quem usa o assistente dentro do PRIMAVERA v10 todos os dias: contabilidade, vendas,
-compras, back office. A instalação está no [INSTALL.pt.md](../INSTALL.pt.md); o que o produto
+Para quem usa o assistente dentro do PRIMAVERA v10 todos os dias: vendas, compras,
+stocks, contas correntes. A instalação está no [INSTALL.pt.md](../INSTALL.pt.md); o que o produto
 é e como está construído, no [README](../README.pt.md).
 
 Os exemplos são da DEMOV10, a empresa de demonstração da Cegid. Troque códigos como `SOFRIO`,
@@ -108,7 +108,7 @@ quando o ERP tem uma consulta sua (os pendentes, por exemplo), dessa consulta.
 | *Procura os clientes de Braga* | As fichas encontradas por nome, código, NIF ou localidade |
 | *Mostra os dados deste cliente* | O que está na ficha aberta no ERP |
 | *Que tipos de documento de venda existem?* | A lista da empresa, com o que cada um é |
-| *Que séries tem a FA?* | As séries, a que está por defeito e a validade de cada uma |
+| *Que séries tem a FA?* | As séries, a que está por omissão e a validade de cada uma |
 
 Qualquer outra pergunta sobre os dados da empresa também serve. As vendas são sem IVA e já
 descontam as notas de crédito.
@@ -147,7 +147,7 @@ não o documento oficial.
 ### Resumo do dia
 
 O ecrã inicial mostra o que está vencido de clientes e a fornecedores, os
-artigos abaixo do stock mínimo, as séries de venda por defeito a terminar e as faturas de
+artigos abaixo do stock mínimo, as séries de venda por omissão a terminar e as faturas de
 fornecedor por tratar. Clique numa linha para pedir o detalhe. Estes números vão do ERP para o
 ecrã e não seguem para o modelo de IA; só seguem os dados lidos para responder quando pergunta.
 **Ocultar** desliga o resumo nesse posto e **Mostrar o resumo do dia** volta a ligá-lo.
@@ -810,7 +810,7 @@ são guardados pedidos que consultam ou abrem janelas; os que pedem confirmaçã
 | *Ler faturas de fornecedor faz parte do AITOOL Pro* | Falta uma chave ativa para esta empresa. Cole-a em *Definições › Licença* |
 | *Para criar ou alterar fichas e documentos, comece primeiro os 90 dias grátis desta empresa* | Ainda ninguém começou os 90 dias desta empresa. Carregue em **Começar os 90 dias** por cima da caixa de mensagem e repita o pedido |
 | *Só quem pode criar fichas ou documentos com o assistente começa os 90 dias* | As suas permissões não o deixam criar nada com o assistente. Fale com um supervisor do ERP |
-| *Não foi possível guardar o início na base de dados desta empresa* | Nenhum dia conta. Quem gere a base de dados tem de executar o [`sql/AI_Schema.sql`](../sql/AI_Schema.sql) e dar ao login do ERP os direitos que lá estão |
+| *Não foi possível guardar o início na base de dados desta empresa* | Nenhum dia conta. Quem gere a base de dados tem de executar o `AI_Schema.sql` e dar ao login do ERP os direitos que lá estão. O ficheiro está em `SG100\Config\EV\Extensions\AITOOL\sql` (`LE` ou `LP` em vez de `EV`, conforme a edição) |
 | *Criar ou alterar fichas e documentos precisa agora do AITOOL Pro* | Os 90 dias ou a licença desta empresa terminaram. Peça uma chave em *Definições › Licença*. Até lá, peça ao assistente que preencha a janela do ERP e grave-a o utilizador |
 | *À espera do ERP* | Veja se o ERP tem uma janela aberta e responda-lhe. O cartão diz depois se ficou gravado; não repita o pedido |
 | *Aguarde o fim da resposta para confirmar* | O assistente ainda está a responder. Espere que acabe |
@@ -826,7 +826,7 @@ são guardados pedidos que consultam ou abrem janelas; os que pedem confirmaçã
 | *Este PDF é uma folha de dados* | A série não tem mapa atribuído no ERP, ou falta o ficheiro do mapa. Peça a quem gere o ERP que o atribua |
 | *Não foi possível guardar o ficheiro* | Se estiver aberto no Excel, feche-o e tente de novo |
 | *Sem permissão para guardar nessa pasta* | Escolha outra pasta |
-| *O histórico desta conversa não vai ser guardado* (DB_002) | O chat funciona na mesma. Peça ao administrador da base de dados que execute `sql/AI_Schema.sql` |
+| *O histórico desta conversa não vai ser guardado* (DB_002) | O chat funciona na mesma. Peça ao administrador da base de dados que execute o `AI_Schema.sql`, que está em `SG100\Config\EV\Extensions\AITOOL\sql` (`LE` ou `LP` em vez de `EV`, conforme a edição) |
 | *Os componentes de formatação do chat não carregaram* (UI_003) | Reinstale o AITOOL |
 
 ### O assistente não abre

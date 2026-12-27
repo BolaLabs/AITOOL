@@ -140,10 +140,11 @@ Choices that look odd from the outside and are deliberate:
   the .NET object model cannot see. Automation tries the in-process object model first and
   falls back to UI Automation (FlaUI/UIA3) on a dedicated worker thread — slower, but it makes
   native windows scriptable too.
-- **No test projects.** Verification is a clean build plus a run inside the ERP. Nearly every
-  meaningful behavior depends on a licensed live host — BSO/PSO objects, DevExpress editors,
-  WebView2 — so unit tests here would mostly exercise mocks of exactly the parts that break.
-  A trade-off, not a virtue.
+- **Unit tests only where the ERP is not needed.** `tests/AITOOL.Tests` (xUnit, outside the
+  solution) compiles the classes that need no ERP, DevExpress or Crystal straight from their
+  source files, and runs in CI. The rest depends on a licensed live host — BSO/PSO objects,
+  DevExpress editors, WebView2 — and mocks would exercise exactly the parts that break, so it is
+  verified with a clean build, the guard scripts and a run inside the ERP.
 - **Vendored OpenAI SDK.** A Betalgo-based client lives in-repo (`OpenAI.SDK`) instead of a
   NuGet dependency: it needed .NET Framework 4.8 compatibility, native Anthropic support and
   streaming/tool-calling behavior tuned for this addon, without upstream drift. It stays
@@ -302,10 +303,11 @@ Escolhas que parecem estranhas vistas de fora e são deliberadas:
   era VB6 que o modelo de objetos .NET não vê. A automação tenta primeiro o modelo de
   objetos in-process e recorre a UI Automation (FlaUI/UIA3) numa worker thread dedicada —
   mais lento, mas torna as janelas nativas automatizáveis também.
-- **Sem projetos de teste.** A verificação é um build limpo mais uma execução dentro do ERP.
-  Quase todos os comportamentos relevantes dependem de um host vivo licenciado — objetos
-  BSO/PSO, editores DevExpress, WebView2 — pelo que testes unitários aqui exercitariam
-  sobretudo mocks exatamente das partes que se partem. Um trade-off, não uma virtude.
+- **Testes unitários só onde o ERP não faz falta.** O `tests/AITOOL.Tests` (xUnit, fora da
+  solução) compila as classes que não precisam de ERP, DevExpress nem Crystal diretamente dos
+  ficheiros de origem, e corre na CI. O resto depende de um host vivo licenciado — objetos
+  BSO/PSO, editores DevExpress, WebView2 — e mocks exercitariam exatamente as partes que se
+  partem, por isso verifica-se com um build limpo, os guards e uma execução dentro do ERP.
 - **OpenAI SDK vendored.** Um cliente baseado no Betalgo vive no repositório (`OpenAI.SDK`)
   em vez de uma dependência NuGet: precisava de compatibilidade com .NET Framework 4.8, de
   suporte Anthropic nativo e de comportamento de streaming/tool calling afinado para este

@@ -10,8 +10,9 @@
     Run against the company database (PRI<CompanyCode>), once per company.
     Idempotent: safe to run again after an upgrade.
 
-    Usage:
-        sqlcmd -S <server> -d PRI<CompanyCode> -i sql\AI_Schema.sql
+    The setup leaves it next to the addon, in <SG100>\Config\<EV|LE|LP>\Extensions\AITOOL\sql\.
+    From that folder:
+        sqlcmd -S <server> -d PRI<CompanyCode> -i AI_Schema.sql
 */
 
 SET NOCOUNT ON;

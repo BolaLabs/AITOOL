@@ -66,7 +66,7 @@ contém:
 | Organização | O nome para quem a licença foi emitida |
 | NIF | A empresa ou empresas que cobre (o plano Gabinete lista várias) |
 | Plano | Pro, Gabinete, Parceiro ou experiência |
-| Postos | Postos de trabalho incluídos |
+| Postos | Postos de trabalho incluídos no plano. O AITOOL mostra o número; não conta nem bloqueia postos |
 | Funcionalidades | As funcionalidades premium que ativa |
 | Validade | Fim do período pago mais 7 dias |
 

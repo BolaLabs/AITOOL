@@ -24,8 +24,8 @@ idle minutes, and with the ERP.
 
 There is no server component. **No Bola Labs service is contacted at runtime** — a premium
 licence key is verified on the machine, offline ([LICENSING.md](LICENSING.md)); no telemetry
-endpoint, no update check. Uninstalling is deleting one folder and one
-Extensibility row.
+endpoint, no update check. To remove it, use Windows **Apps**; [INSTALL.md](../INSTALL.md#uninstall)
+says what stays on the machine. By hand, it is one folder and one Extensibility row.
 
 ## 2. What leaves the machine, and to whom
 
@@ -52,10 +52,11 @@ bulk export. There is no data-residency control beyond the provider's own.
   editors, list and fill fields and grid cells in open windows — including the classic VB6
   editors, via UI Automation.
 - **Write**: create and update customer/supplier files and articles, create sales and
-  purchase documents, current-account documents without articles, customer receipts, supplier
-  payments, payment approvals (APR) and encontros de contas, create CRM sales opportunities, and, for administrators and
-  technicians only, create, extend or reactivate a sales series — each one gated on the confirmation
-  card described in section 4.
+  purchase documents, stock documents (entries, exits and transfers between warehouses),
+  current-account documents without articles, customer receipts, supplier payments, payment
+  approvals (APR) and encontros de contas, create CRM sales opportunities, and, for
+  administrators and technicians only, create, extend or reactivate a sales series — each one
+  gated on the confirmation card described in section 4.
   E-mail drafts are handed to the default mail client for review and never sent by the addon.
 - **Generate** the official Crystal report PDF of a document and open it.
 - **Search the web**, with results marked as untrusted content.
@@ -153,6 +154,16 @@ Environment-variable fallbacks exist for unattended setups: `OPENAI_API_KEY`,
 Note for terminal-server, VDI and roaming-profile deployments: DPAPI `CurrentUser` follows
 the Windows profile. A non-persistent profile means the key is re-entered every session.
 
+**The setup reads the SQL login of the ERP.** To list the instances and companies, and to write
+the line of AITOOL in the ERP's Extensibility screen, it takes the SQL server, user and password
+the ERP itself uses from `<SG100>\Config[_INSTANCE]\<EV|LE|LP>\PRISECLE.BIN`. The uninstaller
+reads them again to remove that line. They are used only to sign in to that SQL Server and are not
+stored: only the server name and the kind of authentication stay in `HKLM\SOFTWARE\AITOOL`, for the
+next update. To use another login, enter it in the SQL window of the setup, or run it with
+`/SQLSERVER` and `/SQLAUTH=windows` (or `sql`, with `/SQLUSER` and `/SQLPASSWORD`). Avoid
+`/SQLPASSWORD`: a command line is visible to other users of the machine and stays in the log of the
+setup and of deployment tools.
+
 ## 6. What is stored in your database
 
 Nine tables are created **automatically, in the ERP company database** (`PRI<CodEmp>`) on
@@ -199,7 +210,8 @@ Required permissions: whatever the ERP connection already has, plus `CREATE TABL
 database and `ALTER` on the `dbo` schema the first time the addon runs.
 
 If your login is not allowed to create tables — and many are not — run
-[`sql/AI_Schema.sql`](../sql/AI_Schema.sql) once per company as `db_owner`. After that the
+[`AI_Schema.sql`](../sql/AI_Schema.sql) once per company as `db_owner`. The setup leaves it in
+`<SG100>\Config\<EV|LE|LP>\Extensions\AITOOL\sql\`. After that the
 addon needs no DDL rights at all: `SELECT, INSERT, UPDATE, DELETE` on `AI_ChatSessions` and
 `AI_ChatMessages`, `SELECT, INSERT` on `AI_AuditLog`, which is never updated or deleted, and
 `SELECT, INSERT, UPDATE` on `AI_AutomationKnowledge` and `SELECT, INSERT, UPDATE, DELETE` on
